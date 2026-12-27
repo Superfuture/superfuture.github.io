@@ -130,9 +130,9 @@
 
   body { overflow-x: hidden; }
 
-  /* Desktop uses the native browser PDF viewer (with #view=FitH).
-     iOS Safari ignores FitH and overflows, so on mobile we swap in
-     Google Docs Viewer in an iframe - it auto-scales the PDF to fit. */
+  /* Desktop + mobile both use the Mozilla PDF.js viewer. Desktop pins #zoom=page-width
+     so the page fills the frame edge-to-edge (no right-side whitespace); the native
+     browser viewer ignored #view=FitH and left the portrait page narrow + off-center. */
   .pdf-section { display: block; }
   .pdf-mobile-viewer { display: none; }
   @media (max-width: 767px) {
@@ -254,7 +254,7 @@
              style="border-color:hsl(var(--stroke)); background:hsl(var(--surface)); height: 85vh; min-height: 600px;">
       <iframe id="pdfFrame"
               class="pdf-frame"
-              src="primiani-resume.pdf#view=FitH&toolbar=1&navpanes=0"
+              src="https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fsuperfuture.github.io%2Fprimiani-resume.pdf#zoom=page-width"
               title="Joey Primiani Résumé"
               loading="eager"></iframe>
     </section>
