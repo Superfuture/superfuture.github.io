@@ -283,11 +283,13 @@
 
   /* Scroll perf: skip rendering off-screen sections until they approach the viewport.
      Each section reserves a typical height so the scrollbar doesn't jump. */
-  /* NOTE: #contact AND #playground are intentionally excluded - their real height
-     is well under the reserved contain-intrinsic-size (1200px), so when they scroll
-     off-screen and re-inflate to that reservation they leave a phantom gap on mobile.
-     (The playground became short after the experiments grid replaced the tall parallax.) */
-  #work, #recognition, #book, #testimonials, #about {
+  /* NOTE: #contact, #playground AND #about are intentionally excluded. The fixed
+     contain-intrinsic-size (1200px) reservation shows as a blank placeholder until the
+     section paints, which on mobile reads as a large gap + a janky jump as you scroll in.
+     #about sits right under the now-short playground and is cheap to render (text + one
+     image), so we render it eagerly for a smooth, gap-free transition. #work keeps the
+     optimization because its case-study grid is the one heavy enough to benefit. */
+  #work, #recognition, #book, #testimonials {
     content-visibility: auto;
     contain-intrinsic-size: 1px 1200px;
   }
