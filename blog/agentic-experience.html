@@ -77,6 +77,7 @@
   .prose a:hover { color:#4E85BF; }
   #themeToggle svg { width:18px; height:18px; } #themeToggle .ico-moon { display:none; }
   html[data-theme="light"] #themeToggle .ico-sun { display:none; } html[data-theme="light"] #themeToggle .ico-moon { display:inline; }
+.blog-bolt-a{top:25px}@media(min-width:768px){.blog-bolt-a{top:37px}}
 .blog-bolt{color:#f5f5f5}html[data-theme="light"] .blog-bolt{color:#0a0a0a}
   .agentfig .dotmain{ fill:#89AACC; }
   .agentfig .sat{ fill:hsl(var(--text) / 0.5); animation:agentsat 1.9s ease-in infinite; }
@@ -90,7 +91,7 @@
 </head>
 <body>
 
-<a href="/work/blog/" aria-label="Writing — blog home" style="position:fixed;top:20px;left:24px;z-index:60;opacity:0.92;line-height:0" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" class="blog-bolt"><path d="M14 2 L5 13.5 L11 13.5 L10 22 L19 9.5 L13 9.5 L14 2 Z" fill="currentColor"/></svg></a>
+<a href="/work/blog/" aria-label="Writing — blog home" class="blog-bolt-a" style="position:fixed;left:24px;z-index:60;opacity:0.92;line-height:0" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" class="blog-bolt"><path d="M14 2 L5 13.5 L11 13.5 L10 22 L19 9.5 L13 9.5 L14 2 Z" fill="currentColor"/></svg></a>
 
 <nav class="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-6 px-4">
   <div class="inline-flex items-center rounded-full backdrop-blur-md border border-white/10 px-2 py-2" style="background:hsl(var(--surface) / 0.85)">
@@ -111,17 +112,19 @@
     <div class="text-xs uppercase tracking-[0.2em] mb-4" style="color:hsl(var(--muted))"><a href="/work/blog/" style="color:inherit">Writing</a> · December 29, 2026 · AI</div>
     <h1 class="font-display text-[clamp(2.1rem,7vw,3.25rem)] tracking-tight mb-6" style="line-height:1.12">One agent, or a thousand?</h1>
     <div class="text-sm mb-10 pb-8" style="color:hsl(var(--muted)); border-bottom:1px solid hsl(var(--stroke))">By Joey Primiani</div>
-      <figure class="agentfig not-prose mb-12 mt-2" aria-hidden="true">
-        <svg viewBox="0 0 520 180" width="100%" style="max-width:460px;display:block;margin:0 auto">
-          <circle class="halo" cx="110" cy="100" r="12"/>
-          <circle cx="110" cy="100" r="11" class="dotmain"/>
-          <g transform="translate(410 100)">
-            <g class="beams" stroke="#89AACC" stroke-width="1.5" fill="none" stroke-linecap="round">
-              <line x1="0" y1="0" x2="0" y2="-46"/><line x1="0" y1="0" x2="33" y2="-33"/><line x1="0" y1="0" x2="46" y2="0"/><line x1="0" y1="0" x2="33" y2="33"/><line x1="0" y1="0" x2="0" y2="46"/><line x1="0" y1="0" x2="-33" y2="33"/><line x1="0" y1="0" x2="-46" y2="0"/><line x1="0" y1="0" x2="-33" y2="-33"/>
-            </g>
-            <circle cx="0" cy="-46" r="5" class="sat"/><circle cx="33" cy="-33" r="5" class="sat"/><circle cx="46" cy="0" r="5" class="sat"/><circle cx="33" cy="33" r="5" class="sat"/><circle cx="0" cy="46" r="5" class="sat"/><circle cx="-33" cy="33" r="5" class="sat"/><circle cx="-46" cy="0" r="5" class="sat"/><circle cx="-33" cy="-33" r="5" class="sat"/>
-            <circle cx="0" cy="0" r="9" class="dotmain"/>
+      <figure class="agentfig not-prose mb-12 mt-3" aria-hidden="true">
+        <svg viewBox="0 0 640 210" width="100%" style="max-width:520px;display:block;margin:0 auto">
+          <g transform="translate(150 86)"><circle cx="0" cy="-44" r="5" class="many"/><circle cx="31" cy="-31" r="5" class="many"/><circle cx="44" cy="0" r="5" class="many"/><circle cx="31" cy="31" r="5" class="many"/><circle cx="0" cy="44" r="5" class="many"/><circle cx="-31" cy="31" r="5" class="many"/><circle cx="-44" cy="0" r="5" class="many"/><circle cx="-31" cy="-31" r="5" class="many"/><circle cx="0" cy="0" r="10" class="manyhub"/></g>
+          <text x="150" y="180" text-anchor="middle" class="agentlbl2">Managing many</text>
+          <g transform="translate(490 86)">
+            <g class="conns" stroke="#89AACC" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="2.5 4"><line x1="0" y1="0" x2="0" y2="-44"/><line x1="0" y1="0" x2="31" y2="-31"/><line x1="0" y1="0" x2="44" y2="0"/><line x1="0" y1="0" x2="31" y2="31"/><line x1="0" y1="0" x2="0" y2="44"/><line x1="0" y1="0" x2="-31" y2="31"/><line x1="0" y1="0" x2="-44" y2="0"/><line x1="0" y1="0" x2="-31" y2="-31"/></g>
+            <g class="beams" stroke="#89AACC" stroke-width="2" fill="none" stroke-linecap="round"><line x1="0" y1="0" x2="0" y2="-44"/><line x1="0" y1="0" x2="31" y2="-31"/><line x1="0" y1="0" x2="44" y2="0"/><line x1="0" y1="0" x2="31" y2="31"/><line x1="0" y1="0" x2="0" y2="44"/><line x1="0" y1="0" x2="-31" y2="31"/><line x1="0" y1="0" x2="-44" y2="0"/><line x1="0" y1="0" x2="-31" y2="-31"/></g>
+            <circle cx="0" cy="-44" r="5" class="sat"/><circle cx="31" cy="-31" r="5" class="sat"/><circle cx="44" cy="0" r="5" class="sat"/><circle cx="31" cy="31" r="5" class="sat"/><circle cx="0" cy="44" r="5" class="sat"/><circle cx="-31" cy="31" r="5" class="sat"/><circle cx="-44" cy="0" r="5" class="sat"/><circle cx="-31" cy="-31" r="5" class="sat"/>
+            <circle cx="0" cy="0" r="22" class="hubglow"/>
+            <circle class="halo" cx="0" cy="0" r="13"/>
+            <circle cx="0" cy="0" r="10" class="dotmain"/>
           </g>
+          <text x="490" y="180" text-anchor="middle" class="agentlbl2">Connecting with one</text>
         </svg>
       </figure>
     <div class="prose">
