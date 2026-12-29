@@ -29,7 +29,7 @@
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Joey Primiani, Portfolio '26">
+<meta property="og:title" content="Joey Primiani, Portfolio">
 <meta property="og:description" content="Senior Product Designer at LinkedIn. 15+ years building mobile systems at LinkedIn, Wing @ Google X, and Studio XO. Author of Think. Prompt. Create.">
 <meta property="og:url" content="https://officialjp.com/work/">
 <meta property="og:image" content="https://officialjp.com/work/og-image.png?v=3">
@@ -40,7 +40,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@jp">
 <meta name="twitter:creator" content="@jp">
-<meta name="twitter:title" content="Joey Primiani, Portfolio '26">
+<meta name="twitter:title" content="Joey Primiani, Portfolio">
 <meta name="twitter:description" content="Senior Product Designer at LinkedIn. 15+ years of frontier mobile systems. Author of Think. Prompt. Create.">
 <meta name="twitter:image" content="https://officialjp.com/work/og-image.png?v=3">
 
@@ -1578,7 +1578,7 @@
   <div class="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t to-transparent" style="--tw-gradient-from:hsl(var(--bg)); --tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to,transparent); background:linear-gradient(to top, hsl(var(--bg)), transparent);"></div>
 
   <div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
-    <div class="blur-in text-xs uppercase tracking-[0.3em] mb-8 hidden sm:block" style="color:hsl(var(--muted))">Portfolio '26</div>
+    <div class="blur-in text-xs uppercase tracking-[0.3em] mb-8 hidden sm:block" style="color:hsl(var(--muted))">Portfolio '<span data-yy>26</span></div>
     <h1 class="name-reveal text-[clamp(2.4rem,11.5vw,3.75rem)] md:text-8xl lg:text-9xl font-display italic tracking-tight mb-6" style="color:hsl(var(--text)); line-height:1.3; padding-bottom:0.18em">Joey Primiani</h1>
     <p class="blur-in text-base md:text-lg mb-4" style="color:hsl(var(--text) / .9)">
       <span id="roleArticle">A</span> <span id="roleWord" class="font-display italic animate-role-fade-in inline-block" style="color:hsl(var(--text))">Designer</span> based in Los Angeles.
@@ -2040,7 +2040,7 @@
         <a href="https://github.com/superfuture" class="hover:text-[color:hsl(var(--text))] transition-colors">GitHub</a>
       </div>
       <div class="text-xs uppercase tracking-[0.3em] text-center" style="color:hsl(var(--muted)); opacity:.8">Designed &amp; vibe-coded with Claude Code</div>
-      <div class="text-xs uppercase tracking-[0.3em]" style="color:hsl(var(--muted))">© 2026 Joey Primiani</div>
+      <div class="text-xs uppercase tracking-[0.3em]" style="color:hsl(var(--muted))">© <span data-yyyy>2026</span> Joey Primiani</div>
     </div>
   </div>
 </section>
@@ -3081,5 +3081,11 @@ if (typeof bootAskJoey === 'function') { try { bootAskJoey(); } catch(e) { conso
 })();
 </script>
 
+<script>
+(function(){ var y = new Date().getFullYear();
+  document.querySelectorAll("[data-yyyy]").forEach(function(el){ el.textContent = y; });
+  document.querySelectorAll("[data-yy]").forEach(function(el){ el.textContent = String(y).slice(-2); });
+})();
+</script>
 </body>
 </html>
