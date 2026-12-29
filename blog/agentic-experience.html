@@ -79,13 +79,17 @@
   html[data-theme="light"] #themeToggle .ico-sun { display:none; } html[data-theme="light"] #themeToggle .ico-moon { display:inline; }
 .blog-bolt-a{top:25px}@media(min-width:768px){.blog-bolt-a{top:37px}}
 .blog-bolt{color:#f5f5f5}html[data-theme="light"] .blog-bolt{color:#0a0a0a}
+  .agentlbl2{ font-family:Inter,sans-serif; font-size:13px; letter-spacing:0.005em; fill:hsl(var(--muted)); }
   .agentfig .dotmain{ fill:#89AACC; }
-  .agentfig .sat{ fill:hsl(var(--text) / 0.5); animation:agentsat 1.9s ease-in infinite; }
-  .agentfig .beams line{ stroke-dasharray:5 150; animation:agentbeam 1.9s ease-in infinite; }
-  .agentfig .halo{ fill:#89AACC; transform-box:fill-box; transform-origin:center; animation:agentpulse 2.6s ease-out infinite; }
-  @keyframes agentbeam{ 0%{ stroke-dashoffset:9; opacity:0 } 18%{ opacity:1 } 82%{ opacity:1 } 100%{ stroke-dashoffset:-52; opacity:0 } }
-  @keyframes agentsat{ 0%,72%{ opacity:.42 } 88%{ opacity:1 } 100%{ opacity:.42 } }
-  @keyframes agentpulse{ 0%{ transform:scale(1); opacity:.45 } 70%{ transform:scale(2.6); opacity:0 } 100%{ opacity:0 } }
+  .agentfig .many{ fill:hsl(var(--text) / 0.34); }
+  .agentfig .manyhub{ fill:hsl(var(--text) / 0.52); }
+  .agentfig .hubglow{ fill:hsl(var(--text) / 0.08); }
+  .agentfig .sat{ fill:hsl(var(--text) / 0.5); animation:agentsat 2s ease-in infinite; }
+  .agentfig .beams line{ stroke-dasharray:5 150; animation:agentbeam 2s ease-in infinite; }
+  .agentfig .halo{ fill:#89AACC; transform-box:fill-box; transform-origin:center; animation:agentpulse 2s ease-out infinite; }
+  @keyframes agentbeam{ 0%{ stroke-dashoffset:9; opacity:0 } 18%{ opacity:1 } 80%{ opacity:1 } 100%{ stroke-dashoffset:-50; opacity:0 } }
+  @keyframes agentsat{ 0%,74%{ opacity:.42 } 90%{ opacity:1 } 100%{ opacity:.42 } }
+  @keyframes agentpulse{ 0%,55%{ transform:scale(.8); opacity:0 } 72%{ opacity:.5 } 100%{ transform:scale(2.3); opacity:0 } }
   @media (prefers-reduced-motion:reduce){ .agentfig .beams line, .agentfig .sat, .agentfig .halo{ animation:none } }
 </style>
 </head>
