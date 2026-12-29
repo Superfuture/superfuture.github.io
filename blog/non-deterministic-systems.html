@@ -79,6 +79,12 @@
   html[data-theme="light"] #themeToggle .ico-sun { display:none; } html[data-theme="light"] #themeToggle .ico-moon { display:inline; }
 .blog-bolt-a{top:25px}@media(min-width:768px){.blog-bolt-a{top:37px}}
 .blog-bolt{color:#f5f5f5}html[data-theme="light"] .blog-bolt{color:#0a0a0a}
+  .agentfig .dotmain{ fill:#89AACC; }
+  .agentfig .sat{ fill:hsl(var(--text) / 0.62); }
+  .agentfig .conns path{ opacity:0.4; }
+  .agentfig .beams path{ stroke-dasharray:6 120; animation:agentbeam 2.8s ease-in infinite; }
+  @keyframes agentbeam{ 0%,6%{ stroke-dashoffset:8; opacity:0 } 16%{ opacity:1 } 72%{ opacity:1 } 100%{ stroke-dashoffset:-108; opacity:0 } }
+  @media(prefers-reduced-motion:reduce){ .agentfig .beams path{ animation:none } }
 </style>
 </head>
 <body>
