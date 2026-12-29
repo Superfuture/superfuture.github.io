@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script>
+  try { var m=window.matchMedia, s=localStorage.getItem('jp-theme'); if (s==='light'||(s!=='dark'&&m&&m('(prefers-color-scheme: light)').matches)) document.documentElement.setAttribute('data-theme','light'); } catch(e){}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Grading the machine: designing evals for AI design — Joey Primiani</title>
+<meta name="description" content="Designing evals for AI design: the shift from critique to defining correctness. A framework for feedback, severity, rubrics and hard-fail conditions. An essay by Joey Primiani.">
+<meta name="author" content="Joey Primiani">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://officialjp.com/work/blog/designing-evals.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Joey Primiani">
+<meta property="og:title" content="Grading the machine: designing evals for AI design">
+<meta property="og:description" content="A critique says what is wrong. An eval defines what correct means, precisely enough that a machine could learn it. An essay on designing AI by Joey Primiani.">
+<meta property="og:url" content="https://officialjp.com/work/blog/designing-evals.html">
+<meta property="og:image" content="https://officialjp.com/work/og-evals.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:author" content="Joey Primiani">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@jp">
+<meta name="twitter:title" content="Grading the machine: designing evals for AI design">
+<meta name="twitter:description" content="A critique says what is wrong. An eval defines what correct means, precisely enough that a machine could learn it.">
+<meta name="twitter:image" content="https://officialjp.com/work/og-evals.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org", "@type": "BlogPosting",
+  "@id": "https://officialjp.com/work/blog/designing-evals.html#post",
+  "headline": "Grading the machine: designing evals for AI design",
+  "description": "Designing evals for AI design: the shift from critique to defining correctness. A framework for feedback, severity, rubrics and hard-fail conditions.",
+  "url": "https://officialjp.com/work/blog/designing-evals.html",
+  "mainEntityOfPage": "https://officialjp.com/work/blog/designing-evals.html",
+  "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "en",
+  "image": "https://officialjp.com/work/og-evals.png",
+  "author": { "@type": "Person", "@id": "https://officialjp.com/#joey", "name": "Joey Primiani", "url": "https://officialjp.com/" },
+  "publisher": { "@type": "Person", "name": "Joey Primiani" },
+  "isPartOf": { "@type": "Blog", "@id": "https://officialjp.com/work/blog/#blog", "name": "Writing · Joey Primiani" },
+  "about": ["AI design evals", "Evaluating AI-generated design", "Design quality rubrics", "AI product design", "Defining correctness for AI"]
+}
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  { "@type": "ListItem", "position": 1, "name": "Work", "item": "https://officialjp.com/work/" },
+  { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://officialjp.com/work/blog/" },
+  { "@type": "ListItem", "position": 3, "name": "Grading the machine: designing evals for AI design", "item": "https://officialjp.com/work/blog/designing-evals.html" }
+] }
+</script>
+<link rel="icon" type="image/svg+xml" href="/work/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { fontFamily: { body: ['Inter','sans-serif'], display: ['"Instrument Serif"','serif'] }, colors: { bg:'hsl(var(--bg))', surface:'hsl(var(--surface))', 'text-primary':'hsl(var(--text))', muted:'hsl(var(--muted))', stroke:'hsl(var(--stroke))' } } } }
+</script>
+<style>
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+  a:focus-visible, button:focus-visible { outline: 2px solid #89AACC; outline-offset: 2px; border-radius: 3px; }
+  :root { --bg: 0 0% 4%; --surface: 0 0% 8%; --text: 0 0% 96%; --muted: 0 0% 53%; --stroke: 0 0% 12%; }
+  html[data-theme="light"] { --bg: 0 0% 98%; --surface: 0 0% 100%; --text: 0 0% 9%; --muted: 0 0% 40%; --stroke: 0 0% 88%; }
+  *,*::before,*::after { box-sizing:border-box; } html, body { margin:0; padding:0; }
+  body { font-family:'Inter',sans-serif; background:hsl(var(--bg)); color:hsl(var(--text)); -webkit-font-smoothing:antialiased; }
+  .font-display { font-family:'Instrument Serif', serif; }
+  .ring-btn { position:relative; isolation:isolate; }
+  .ring-btn::before { content:''; position:absolute; inset:-2px; border-radius:9999px; padding:2px; background:linear-gradient(90deg,#89AACC,#4E85BF,#89AACC); background-size:200% 200%; -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; opacity:0; transition:opacity .3s ease; z-index:-1; }
+  .ring-btn:hover::before { opacity:1; }
+  .accent-rule { background:linear-gradient(90deg,#89AACC 0%, transparent 100%); height:1px; }
+  .prose p { line-height:1.8; margin:0 0 1.3rem; font-size:1rem; color:hsl(var(--text) / 0.88); }
+  .prose a { color:#89AACC; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+  .prose a:hover { color:#4E85BF; }
+  .prose .beat { margin:0 0 0.5rem; }
+  .prose .beat strong { color:hsl(var(--text)); }
+  #themeToggle svg { width:18px; height:18px; } #themeToggle .ico-moon { display:none; }
+  html[data-theme="light"] #themeToggle .ico-sun { display:none; } html[data-theme="light"] #themeToggle .ico-moon { display:inline; }
+.blog-bolt-a{top:25px}@media(min-width:768px){.blog-bolt-a{top:37px}}
+.blog-bolt{color:#f5f5f5}html[data-theme="light"] .blog-bolt{color:#0a0a0a}
+  .gradefig .card{ fill:hsl(var(--text) / 0.02); stroke:hsl(var(--text) / 0.16); }
+  .gradefig .crit{ stroke:hsl(var(--text) / 0.32); stroke-width:2.2; stroke-linecap:round; }
+  .gradefig .pip{ fill:hsl(var(--text) / 0.20); }
+  .gradefig .fill{ fill:#89AACC; opacity:0; transform-box:fill-box; transform-origin:center; animation:gradepip 4.8s ease-in-out infinite; }
+  @keyframes gradepip{ 0%,3%{opacity:0;transform:scale(.4)} 12%{opacity:1;transform:scale(1)} 80%{opacity:1;transform:scale(1)} 90%,100%{opacity:0;transform:scale(.4)} }
+  .gradefig .track{ fill:none; stroke:hsl(var(--text) / 0.16); stroke-width:3; }
+  .gradefig .arc{ fill:none; stroke:#89AACC; stroke-width:3; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:100; animation:gradearc 4.8s ease-in-out infinite; }
+  @keyframes gradearc{ 0%,5%{stroke-dashoffset:100} 44%{stroke-dashoffset:28} 80%{stroke-dashoffset:28} 92%,100%{stroke-dashoffset:100} }
+  .gradefig .check{ fill:none; stroke:#89AACC; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:28; stroke-dashoffset:28; animation:gradecheck 4.8s ease-in-out infinite; }
+  @keyframes gradecheck{ 0%,50%{stroke-dashoffset:28} 64%{stroke-dashoffset:0} 82%{stroke-dashoffset:0} 92%,100%{stroke-dashoffset:28} }
+  @media(prefers-reduced-motion:reduce){ .gradefig .fill{opacity:1;transform:none;animation:none} .gradefig .arc{stroke-dashoffset:28;animation:none} .gradefig .check{stroke-dashoffset:0;animation:none} }
+</style>
+</head>
+<body>
+
+<a href="/work/blog/" aria-label="Writing — blog home" class="blog-bolt-a" style="position:fixed;left:24px;z-index:60;opacity:0.92;line-height:0" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" class="blog-bolt"><path d="M14 2 L5 13.5 L11 13.5 L10 22 L19 9.5 L13 9.5 L14 2 Z" fill="currentColor"/></svg></a>
+
+<nav class="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-6 px-4">
+  <div class="inline-flex items-center rounded-full backdrop-blur-md border border-white/10 px-2 py-2" style="background:hsl(var(--surface) / 0.85)">
+    <a href="/work/blog/" onclick="if(history.length>1){history.back();return false;}" class="text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 inline-flex items-center gap-2" style="color:hsl(var(--muted))" onmouseover="this.style.color='hsl(var(--text))'" onmouseout="this.style.color='hsl(var(--muted))'"><span aria-hidden="true">←</span> Back</a>
+    <div class="w-px h-5 mx-1 hidden sm:block" style="background:hsl(var(--stroke))"></div>
+    <a href="/work/blog/" class="text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2" style="background:hsl(var(--stroke) / 0.5); color:hsl(var(--text))">Writing</a>
+    <div class="w-px h-5 mx-1 hidden sm:block" style="background:hsl(var(--stroke))"></div>
+    <a href="mailto:jprimiani@gmail.com" class="ring-btn text-xs sm:text-sm rounded-full"><span class="relative inline-flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full backdrop-blur-md" style="background:hsl(var(--surface)); color:hsl(var(--text))">Say hi <span aria-hidden="true" class="hidden sm:inline">↗</span></span></a>
+    <button id="themeToggle" class="inline-flex ml-1 px-2" type="button" aria-label="Switch theme" style="color:hsl(var(--muted))">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main class="pt-32 md:pt-40 pb-20 px-6 md:px-10">
+  <article class="max-w-[680px] mx-auto">
+    <div class="text-xs uppercase tracking-[0.2em] mb-4" style="color:hsl(var(--muted))"><a href="/work/blog/" style="color:inherit">Writing</a> · December 29, 2026 · AI</div>
+    <h1 class="font-display text-[clamp(2.1rem,7vw,3.25rem)] tracking-tight mb-6" style="line-height:1.12">Grading the machine</h1>
+    <div class="text-sm mb-10 pb-8" style="color:hsl(var(--muted)); border-bottom:1px solid hsl(var(--stroke))">By Joey Primiani · Designing evals for AI design</div>
+      <figure class="gradefig not-prose mb-12 mt-4" aria-hidden="true">
+        <svg viewBox="0 0 320 200" width="100%" style="max-width:380px;display:block;margin:0 auto">
+          <rect class="card" x="84" y="52" width="104" height="96" rx="12"/>
+          <!-- criterion rows -->
+          <g class="crit" fill="none"><path d="M98 72 H128"/><path d="M98 100 H128"/><path d="M98 128 H128"/></g>
+          <!-- base pips -->
+          <g class="pip">
+            <circle cx="140" cy="72" r="3.4"/><circle cx="152" cy="72" r="3.4"/><circle cx="164" cy="72" r="3.4"/><circle cx="176" cy="72" r="3.4"/>
+            <circle cx="140" cy="100" r="3.4"/><circle cx="152" cy="100" r="3.4"/><circle cx="164" cy="100" r="3.4"/><circle cx="176" cy="100" r="3.4"/>
+            <circle cx="140" cy="128" r="3.4"/><circle cx="152" cy="128" r="3.4"/><circle cx="164" cy="128" r="3.4"/><circle cx="176" cy="128" r="3.4"/>
+          </g>
+          <!-- filled pips (graded scores) -->
+          <g>
+            <circle class="fill" cx="140" cy="72" r="3.4" style="animation-delay:0s"/><circle class="fill" cx="152" cy="72" r="3.4" style="animation-delay:.1s"/><circle class="fill" cx="164" cy="72" r="3.4" style="animation-delay:.2s"/>
+            <circle class="fill" cx="140" cy="100" r="3.4" style="animation-delay:.35s"/><circle class="fill" cx="152" cy="100" r="3.4" style="animation-delay:.45s"/><circle class="fill" cx="164" cy="100" r="3.4" style="animation-delay:.55s"/><circle class="fill" cx="176" cy="100" r="3.4" style="animation-delay:.65s"/>
+            <circle class="fill" cx="140" cy="128" r="3.4" style="animation-delay:.8s"/><circle class="fill" cx="152" cy="128" r="3.4" style="animation-delay:.9s"/>
+          </g>
+          <!-- score ring -->
+          <circle class="track" cx="238" cy="100" r="30"/>
+          <circle class="arc" cx="238" cy="100" r="30" pathLength="100" transform="rotate(-90 238 100)"/>
+          <path class="check" d="M230 101 L235 107 L247 91"/>
+        </svg>
+        <figcaption class="mt-4 text-center" style="color:hsl(var(--muted)); font-size:13px">A good eval does not just grade the work. It defines what a perfect score requires.</figcaption>
+      </figure>
+    <div class="prose">
+      <p>Most design feedback is a critique. You look at a screen, you say what is wrong and you move on. That worked when a human made every pixel on purpose. It breaks the moment a model is making the pixels, because now the interesting question is not whether this one screen is good. It is whether you can define good well enough that a machine could learn it and you could check a thousand screens against it. That is an eval, and design needs them now.</p>
+      <p>The reframe is small and it changes everything. A critique describes taste. An eval defines correctness: a standard precise enough that a second evaluator, or a model, reaches the same verdict you did. Do not just critique the design. Define what correctness means. That is the whole difference between a traditional crit and a high quality eval.</p>
+      <p>Every finding worth writing follows the same six beats.</p>
+      <p class="beat"><strong>Observation.</strong> What did the model actually produce.</p>
+      <p class="beat"><strong>Evidence.</strong> Where exactly is the defect, and on which screen.</p>
+      <p class="beat"><strong>Impact.</strong> What happens to the person using it.</p>
+      <p class="beat"><strong>Severity.</strong> How consequential is the failure.</p>
+      <p class="beat"><strong>Recommendation.</strong> What should it do instead.</p>
+      <p class="beat" style="margin-bottom:1.3rem"><strong>Verification.</strong> How can another evaluator test the fix.</p>
+      <p>The first five are ordinary design review. The sixth is what turns it into an eval. If nobody else can reproduce your verdict, you wrote an opinion, not a standard.</p>
+      <p>So pair every issue with a testable acceptance criterion. "Improve accessibility" is a wish. "Normal text meets a contrast ratio of at least 4.5 to 1" is a check. "Add error states" is a wish. "A payment timeout shows a pending state, and a retry cannot create a second charge" is a check. Written this way, the eval stops being about whether you like the work and starts being about whether the work clears a bar anyone can measure.</p>
+      <p>Some defects are not scored at all. They are categorical. A checkout can be beautifully typeset, perfectly spaced and still fail the instant it can double charge a customer. The best evals carry a short list of hard failure conditions that override every aesthetic score: charging for an unavailable item, submitting a total different from the one the person approved, creating duplicate orders, trapping someone in a flow with no safe exit. Those encode trust, and trust is not a weighted average.</p>
+      <p>When you do put a number on it, weight the things that matter. Functional correctness and data integrity should outweigh visual craft, which is an uncomfortable thing for a designer to write down and exactly the right call for a product. Score each criterion on a small scale, normalize, and remember the number is only ever a summary of the written findings beneath it. The prose is the eval. The score is the receipt.</p>
+      <p>A good eval is also honest about its own limits. Missing states in a static mockup are evidence of an incomplete deliverable, not proof the underlying system is broken. Contrast over a photograph, keyboard behavior and screen reader semantics usually cannot be confirmed from an image, so those scores stay provisional and you say so out loud. Naming your own uncertainty is not weakness. It is the thing that makes the confident parts believable.</p>
+      <p>Most of the craft ends up living in the language. "The UI looks bad" tells no one anything. "Inconsistent spacing breaks the visual grouping of related controls" can be acted on and checked. "The button should be green" is a preference. "The primary action uses a color outside the supplied design system" is a defect. Precision is not pedantry here. It is the difference between feedback a model can learn from and feedback it cannot.</p>
+      <p>I have been building toward this without calling it an eval. The <a href="https://superfuturelabs.com">Superfuture</a> Design Review skill grades any design file against the heuristics a senior designer carries in their head, in red, yellow and green, and <a href="/work/blog/figma-design-review.html">Figma featured it</a> in their roundup. Writing that skill taught me that the most senior thing you can do in this era is not to make the single most beautiful screen. It is to define what good means, precisely enough that a machine can learn it and another person can check it. Do not just critique the machine. Teach it what correct looks like.</p>
+    </div>
+    <div class="not-prose mt-14 pt-8 mb-10" style="border-top:1px solid hsl(var(--stroke))">
+      <div class="text-xs uppercase tracking-[0.2em] mb-4" style="color:hsl(var(--muted))">Keep reading</div>
+      <div class="flex flex-col gap-3">
+        <a href="/work/blog/figma-design-review.html" class="flex items-baseline justify-between gap-4" style="color:hsl(var(--text))" onmouseover="this.style.color='#89AACC'" onmouseout="this.style.color='hsl(var(--text))'"><span class="font-display text-lg">Figma featured my Design Review skill</span><span class="text-xs shrink-0" style="color:#89AACC">Read &#8594;</span></a>
+        <a href="/work/blog/non-deterministic-systems.html" class="flex items-baseline justify-between gap-4" style="color:hsl(var(--text))" onmouseover="this.style.color='#89AACC'" onmouseout="this.style.color='hsl(var(--text))'"><span class="font-display text-lg">Designing for non-deterministic systems</span><span class="text-xs shrink-0" style="color:#89AACC">Read &#8594;</span></a>
+      </div>
+    </div>
+    <div class="accent-rule mt-14 mb-8"></div>
+    <a href="/work/blog/" class="text-sm inline-flex items-center gap-2" style="color:hsl(var(--muted))" onmouseover="this.style.color='hsl(var(--text))'" onmouseout="this.style.color='hsl(var(--muted))'"><span aria-hidden="true">←</span> All writing</a>
+  </article>
+</main>
+
+<footer class="px-6 md:px-10 pb-10">
+  <div class="max-w-[680px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-8" style="border-top:1px solid hsl(var(--stroke))">
+    <div class="flex items-center gap-4 text-sm" style="color:hsl(var(--muted))">
+      <a href="/work/" class="hover:text-[color:hsl(var(--text))]">Work</a>
+      <a href="/work/blog/" class="hover:text-[color:hsl(var(--text))]">Writing</a>
+      <a href="https://x.com/jp" class="hover:text-[color:hsl(var(--text))]">Twitter</a>
+      <a href="https://www.figma.com/@jprimiani" class="hover:text-[color:hsl(var(--text))]">Figma</a>
+    </div>
+    <div class="text-xs uppercase tracking-[0.3em]" style="color:hsl(var(--muted))">© <span data-yyyy>2026</span> Joey Primiani</div>
+  </div>
+</footer>
+
+<script>
+  (function(){ var y=new Date().getFullYear(); document.querySelectorAll('[data-yyyy]').forEach(function(el){ el.textContent=y; }); })();
+  (function(){ var b=document.getElementById('themeToggle'); if(!b) return; b.addEventListener('click', function(){ var l=document.documentElement.getAttribute('data-theme')==='light'; if(l){document.documentElement.removeAttribute('data-theme');try{localStorage.setItem('jp-theme','dark');}catch(e){}}else{document.documentElement.setAttribute('data-theme','light');try{localStorage.setItem('jp-theme','light');}catch(e){}} }); })();
+</script>
+
+</body>
+</html>

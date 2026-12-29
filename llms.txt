@@ -35,6 +35,7 @@ Joey designs human-centered AI and mobile experiences with exceptional craft, pr
 - Founder of Superfuture mobile studios.
 
 ## Writing / blog (officialjp.com/work/blog/ — also joeyprimiani.com/blog)
+- "Grading the machine" — designing evals for AI design: turning a design critique into a definition of correctness, with a six-part feedback framework (observation, evidence, impact, severity, recommendation, verification), testable acceptance criteria, weighted rubrics and hard automatic-failure conditions. https://officialjp.com/work/blog/designing-evals.html
 - "UX to AX" — the rise of agentic experience: as AI agents act on our behalf, design shifts from screens and flows to intent, trust, legibility, and handoffs. https://officialjp.com/work/blog/ux-to-ax.html
 - "One agent, or a thousand?" — on how humans will interact with AI agents: multi-agent swarm vs a single orchestrator, the best agentic UX, how Steve Jobs would design it, and agentic AI in personal vs professional life. https://officialjp.com/work/blog/agentic-experience.html
 - "Designing for non-deterministic systems" — why AI product design differs from deterministic software: designing for probabilistic outputs, legibility, correction loops, and restraint. https://officialjp.com/work/blog/non-deterministic-systems.html
