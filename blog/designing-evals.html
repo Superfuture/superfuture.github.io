@@ -112,6 +112,19 @@
   .evalfig .pl{ fill:hsl(var(--text) / 0.85); font-size:13px; }
   .evalfig .ck{ fill:none; stroke:#89AACC; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
   @media(prefers-reduced-motion:reduce){ .evalfig .sfill{ animation:none; transform:scaleX(1) } }
+  .appfig text{ font-family:'Inter',sans-serif; }
+  .appfig .ph{ fill:hsl(var(--text) / 0.03); stroke:hsl(var(--text) / 0.18); }
+  .appfig .thumb{ fill:hsl(var(--text) / 0.08); stroke:hsl(var(--text) / 0.14); }
+  .appfig .mut{ fill:hsl(var(--text) / 0.22); }
+  .appfig .mut2{ fill:hsl(var(--text) / 0.12); }
+  .appfig .divln{ stroke:hsl(var(--text) / 0.14); }
+  .appfig .tt{ fill:hsl(var(--text) / 0.9); font-size:13px; font-weight:600; }
+  .appfig .totl{ fill:hsl(var(--text) / 0.5); font-size:10px; letter-spacing:0.1em; }
+  .appfig .tot{ fill:hsl(var(--text)); font-size:17px; font-weight:600; }
+  .appfig .btn{ fill:#89AACC; }
+  .appfig .btnt{ fill:#0a1420; font-size:12px; font-weight:600; }
+  .appfig .lead{ stroke:hsl(var(--text) / 0.25); stroke-width:1; stroke-dasharray:2 3; fill:none; }
+  .appfig .lbl{ fill:hsl(var(--text) / 0.8); font-size:12px; }
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a design eval?", "acceptedAnswer": {"@type": "Answer", "text": "A design eval is a standard for judging design quality that is precise and repeatable enough that another evaluator, or an AI model, reaches the same verdict. A critique voices one person's judgment. An eval makes that judgment measurable, repeatable and scalable so it can be applied to thousands of AI-generated screens."}}, {"@type": "Question", "name": "How is a design eval different from a design critique?", "acceptedAnswer": {"@type": "Answer", "text": "A critique exercises judgment about a single screen. An eval defines what correct means in a form others can reproduce: each finding pairs an observation with evidence, user impact, severity, a recommendation and a way to verify the fix. The critique is an opinion. The eval is a standard."}}, {"@type": "Question", "name": "How do you evaluate AI-generated design?", "acceptedAnswer": {"@type": "Answer", "text": "Define correctness before you judge the output. Pair every issue with a testable acceptance criterion, for example that normal text meets a 4.5 to 1 contrast ratio. Weight functional correctness and data integrity above visual polish, and keep a list of automatic-failure conditions that override any aesthetic score."}}, {"@type": "Question", "name": "What are automatic-failure conditions in a design eval?", "acceptedAnswer": {"@type": "Answer", "text": "Categorical defects that fail a design regardless of visual quality because they break user trust: charging for an unavailable item, submitting a total different from the one the user approved, creating duplicate orders or trapping someone in a flow with no safe exit."}}, {"@type": "Question", "name": "How many evaluators should QA a design eval before you ship it?", "acceptedAnswer": {"@type": "Answer", "text": "Calibrate with 3 to 5 independent evaluators. Have them score the same sample separately, then compare. If they land more than a point apart on a criterion, the rubric is ambiguous, not the design, so tighten the wording and run it again until they converge."}}]}
@@ -226,7 +239,7 @@
         </li>
       </ol>
       <figure class="evalfig not-prose mt-12" aria-hidden="true">
-        <svg viewBox="0 0 560 360" width="100%" style="max-width:680px;display:block;margin:0 auto">
+        <svg viewBox="0 0 560 360" width="100%" style="max-width:600px;display:block;margin:0 auto">
           <rect class="card2" x="2" y="2" width="556" height="356" rx="18"/>
           <text class="hd" x="32" y="42">CRITERION</text>
           <text class="hd" x="322" y="42">WEIGHT</text>
@@ -248,7 +261,7 @@
           <text class="hd" x="32" y="266">WEIGHTED SCORE</text>
           <text class="big" x="32" y="304">3.4</text><text class="den" x="84" y="304">/ 4</text>
           <rect class="strack" x="32" y="320" width="250" height="7" rx="3.5"/><rect class="sfill" x="32" y="320" width="212" height="7" rx="3.5"/>
-          <rect class="pill ok" x="360" y="258" width="168" height="34" rx="17"/>
+          <rect class="pill" x="360" y="258" width="168" height="34" rx="17"/>
           <path class="ck" d="M378 275 l5 5 l9 -11"/><text class="pl" x="400" y="279">No hard fails</text>
           <rect class="pill" x="360" y="302" width="168" height="34" rx="17"/>
           <path class="ck" d="M378 319 l5 5 l9 -11"/><text class="pl" x="400" y="323">Reproducible</text>
@@ -259,6 +272,24 @@
     <section class="not-prose mt-14 pt-8" style="border-top:1px solid hsl(var(--stroke))" aria-label="An example eval">
       <h2 class="font-display text-2xl sm:text-3xl mb-2" style="line-height:1.2">An example eval</h2>
       <p class="text-sm mb-7" style="line-height:1.7; color:hsl(var(--text) / 0.72)">Here is the shape of a real one. A model generated a checkout flow and we are grading it against the prompt. Every finding carries a severity and an acceptance criterion another evaluator can check.</p>
+      <figure class="appfig not-prose mb-9" aria-hidden="true">
+        <svg viewBox="0 0 560 440" width="100%" style="max-width:560px;display:block;margin:0 auto">
+          <rect class="ph" x="24" y="20" width="238" height="400" rx="34"/>
+          <rect class="mut" x="129" y="36" width="28" height="4" rx="2"/>
+          <text class="tt" x="48" y="80">Review order</text>
+          <rect class="thumb" x="48" y="98" width="40" height="40" rx="9"/>
+          <rect class="mut" x="100" y="108" width="80" height="7" rx="3"/><rect class="mut2" x="100" y="123" width="52" height="6" rx="3"/><rect class="mut2" x="212" y="112" width="26" height="7" rx="3"/>
+          <rect class="thumb" x="48" y="150" width="40" height="40" rx="9"/>
+          <rect class="mut" x="100" y="160" width="66" height="7" rx="3"/><rect class="mut2" x="100" y="175" width="44" height="6" rx="3"/><rect class="mut2" x="212" y="164" width="26" height="7" rx="3"/>
+          <line class="divln" x1="48" y1="210" x2="238" y2="210"/>
+          <text class="totl" x="48" y="242">TOTAL</text><text class="tot" x="238" y="245" text-anchor="end">$112</text>
+          <rect class="btn" x="48" y="270" width="190" height="42" rx="11"/><text class="btnt" x="143" y="296" text-anchor="middle">Place order</text>
+          <line class="lead" x1="240" y1="240" x2="330" y2="236"/><circle cx="336" cy="236" r="5" fill="#C96F6F"/><text class="lbl" x="350" y="240">Total reads $112, not $120</text>
+          <line class="lead" x1="240" y1="284" x2="330" y2="300"/><circle cx="336" cy="300" r="5" fill="#C9A06A"/><text class="lbl" x="350" y="304">A timeout could charge twice</text>
+          <line class="lead" x1="210" y1="312" x2="330" y2="344"/><circle cx="336" cy="344" r="5" fill="hsl(var(--text) / 0.45)"/><text class="lbl" x="350" y="348">Button color is off-system</text>
+        </svg>
+        <figcaption class="mt-4 text-center" style="color:hsl(var(--text) / 0.62); font-size:13px">The screen under evaluation, with each finding flagged by severity.</figcaption>
+      </figure>
       <div class="flex flex-col gap-5">
         <div style="display:flex; gap:14px; align-items:flex-start">
           <span style="flex:none; width:9px; height:9px; border-radius:9999px; background:#C96F6F; margin-top:6px"></span>
