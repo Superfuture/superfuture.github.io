@@ -77,11 +77,21 @@
   .prose a:hover { color:#4E85BF; }
   #themeToggle svg { width:18px; height:18px; } #themeToggle .ico-moon { display:none; }
   html[data-theme="light"] #themeToggle .ico-sun { display:none; } html[data-theme="light"] #themeToggle .ico-moon { display:inline; }
+.blog-bolt{color:#f5f5f5}html[data-theme="light"] .blog-bolt{color:#0a0a0a}
+  .agentlbl{ font-family:Inter,sans-serif; font-size:11px; letter-spacing:0.18em; fill:hsl(var(--muted)); }
+  .agentor{ font-family:'Instrument Serif',serif; font-style:italic; font-size:20px; fill:hsl(var(--muted)); }
+  .agentfig .dotmain{ fill:#89AACC; }
+  .agentfig .sat{ fill:hsl(var(--text) / 0.5); }
+  .agentfig .orbit{ transform-box:fill-box; transform-origin:center; animation:agentorbit 12s linear infinite; }
+  .agentfig .halo{ fill:#89AACC; transform-box:fill-box; transform-origin:center; animation:agentpulse 2.6s ease-out infinite; }
+  @keyframes agentorbit{ to { transform:rotate(360deg); } }
+  @keyframes agentpulse{ 0%{ transform:scale(1); opacity:.45 } 70%{ transform:scale(2.6); opacity:0 } 100%{ opacity:0 } }
+  @media (prefers-reduced-motion:reduce){ .agentfig .orbit, .agentfig .halo{ animation:none } }
 </style>
 </head>
 <body>
 
-<a href="/work/blog/" aria-label="Writing — blog home" style="position:fixed;top:20px;left:24px;z-index:60;opacity:0.92;line-height:0" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M14 2 L5 13.5 L11 13.5 L10 22 L19 9.5 L13 9.5 L14 2 Z" fill="#ffffff"/></svg></a>
+<a href="/work/blog/" aria-label="Writing — blog home" style="position:fixed;top:20px;left:24px;z-index:60;opacity:0.92;line-height:0" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.92'"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" class="blog-bolt"><path d="M14 2 L5 13.5 L11 13.5 L10 22 L19 9.5 L13 9.5 L14 2 Z" fill="currentColor"/></svg></a>
 
 <nav class="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-6 px-4">
   <div class="inline-flex items-center rounded-full backdrop-blur-md border border-white/10 px-2 py-2" style="background:hsl(var(--surface) / 0.85)">
@@ -108,6 +118,25 @@
       <blockquote class="not-prose my-10" style="border-left:3px solid #89AACC; padding-left:22px">
         <p class="font-display" style="font-size:1.7rem; line-height:1.3; color:hsl(var(--text))">The swarm is an implementation detail, not an interface.</p>
       </blockquote>
+      <figure class="agentfig not-prose my-10" aria-hidden="true">
+        <svg viewBox="0 0 520 180" width="100%" style="max-width:460px;display:block;margin:0 auto">
+          <text x="110" y="30" text-anchor="middle" class="agentlbl">One</text>
+          <circle class="halo" cx="110" cy="100" r="12"/>
+          <circle cx="110" cy="100" r="11" class="dotmain"/>
+          <text x="262" y="106" text-anchor="middle" class="agentor">or</text>
+          <text x="410" y="30" text-anchor="middle" class="agentlbl">A thousand</text>
+          <g transform="translate(410 100)">
+            <g class="orbit">
+              <circle cx="0" cy="-46" r="5" class="sat"/><circle cx="33" cy="-33" r="5" class="sat"/>
+              <circle cx="46" cy="0" r="5" class="sat"/><circle cx="33" cy="33" r="5" class="sat"/>
+              <circle cx="0" cy="46" r="5" class="sat"/><circle cx="-33" cy="33" r="5" class="sat"/>
+              <circle cx="-46" cy="0" r="5" class="sat"/><circle cx="-33" cy="-33" r="5" class="sat"/>
+            </g>
+            <circle cx="0" cy="0" r="9" class="dotmain"/>
+          </g>
+        </svg>
+        <figcaption class="text-xs mt-3 text-center" style="color:hsl(var(--muted))">One surface in front. A swarm of agents underneath.</figcaption>
+      </figure>
       <p>That makes the real design problem this: how does one surface stay legible when a hundred things are happening beneath it? The answer is the right altitude of control. The agent should handle the boring middle on its own, surface only the few decisions that genuinely need a human, and always be interruptible. You should be able to drop from the summary into the detail and back without losing your place. Trust comes from legibility, not from watching every step.</p>
       <p>If Steve Jobs were designing this, he would not show you the swarm. He would hide all of it. He would fight for one calm surface where the machinery disappears and it simply feels like the thing understood you. He would say no to ninety-nine agent-management features so the one that matters feels like magic. Direct manipulation, even over something as abstract as a team of agents. "It just works," applied to intelligence itself.</p>
       <p>The experience also splits by context. In your personal life, agents should be ambient and proactive: a trusted concierge that quietly handles your calendar, your home, and your health, and asks before it acts on anything that matters. In your professional life, agents become teammates you orchestrate, and the design has to add accountability: who did what, what can be undone, and where a human signed off. Personal agentic AI optimizes for calm. Professional agentic AI optimizes for trust and traceability.</p>
