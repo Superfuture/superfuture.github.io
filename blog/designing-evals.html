@@ -93,6 +93,25 @@
   .gradefig .check{ fill:none; stroke:#89AACC; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:28; stroke-dashoffset:28; animation:gradecheck 4.8s ease-in-out infinite; }
   @keyframes gradecheck{ 0%,50%{stroke-dashoffset:28} 64%{stroke-dashoffset:0} 82%{stroke-dashoffset:0} 92%,100%{stroke-dashoffset:28} }
   @media(prefers-reduced-motion:reduce){ .gradefig .fill{opacity:1;transform:none;animation:none} .gradefig .arc{stroke-dashoffset:0;animation:none} .gradefig .check{stroke-dashoffset:0;animation:none} }
+  .evalfig text{ font-family:'Inter',sans-serif; }
+  .evalfig .card2{ fill:hsl(var(--text) / 0.02); stroke:hsl(var(--text) / 0.16); }
+  .evalfig .hd{ fill:hsl(var(--text) / 0.42); font-size:11px; letter-spacing:0.14em; }
+  .evalfig .crit{ fill:hsl(var(--text) / 0.9); font-size:15px; }
+  .evalfig .div2{ stroke:hsl(var(--text) / 0.14); }
+  .evalfig .wtrack{ fill:hsl(var(--text) / 0.12); }
+  .evalfig .wfill{ fill:hsl(var(--text) / 0.42); }
+  .evalfig .pipe{ fill:hsl(var(--text) / 0.18); }
+  .evalfig .pipf{ fill:#89AACC; }
+  .evalfig .big{ font-family:'Instrument Serif',serif; fill:hsl(var(--text)); font-size:34px; }
+  .evalfig .den{ fill:hsl(var(--text) / 0.45); font-size:17px; }
+  .evalfig .strack{ fill:hsl(var(--text) / 0.12); }
+  .evalfig .sfill{ fill:#89AACC; transform-box:fill-box; transform-origin:left center; animation:evalbar 5s ease-in-out infinite; }
+  @keyframes evalbar{ 0%,8%{transform:scaleX(0.02)} 40%{transform:scaleX(1)} 86%{transform:scaleX(1)} 96%,100%{transform:scaleX(0.02)} }
+  .evalfig .pill{ fill:hsl(var(--text) / 0.03); stroke:hsl(var(--text) / 0.18); }
+  .evalfig .pill.ok{ stroke:#89AACC; }
+  .evalfig .pl{ fill:hsl(var(--text) / 0.85); font-size:13px; }
+  .evalfig .ck{ fill:none; stroke:#89AACC; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  @media(prefers-reduced-motion:reduce){ .evalfig .sfill{ animation:none; transform:scaleX(1) } }
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a design eval?", "acceptedAnswer": {"@type": "Answer", "text": "A design eval is a standard for judging design quality that is precise and repeatable enough that another evaluator, or an AI model, reaches the same verdict. A critique voices one person's judgment. An eval makes that judgment measurable, repeatable and scalable so it can be applied to thousands of AI-generated screens."}}, {"@type": "Question", "name": "How is a design eval different from a design critique?", "acceptedAnswer": {"@type": "Answer", "text": "A critique exercises judgment about a single screen. An eval defines what correct means in a form others can reproduce: each finding pairs an observation with evidence, user impact, severity, a recommendation and a way to verify the fix. The critique is an opinion. The eval is a standard."}}, {"@type": "Question", "name": "How do you evaluate AI-generated design?", "acceptedAnswer": {"@type": "Answer", "text": "Define correctness before you judge the output. Pair every issue with a testable acceptance criterion, for example that normal text meets a 4.5 to 1 contrast ratio. Weight functional correctness and data integrity above visual polish, and keep a list of automatic-failure conditions that override any aesthetic score."}}, {"@type": "Question", "name": "What are automatic-failure conditions in a design eval?", "acceptedAnswer": {"@type": "Answer", "text": "Categorical defects that fail a design regardless of visual quality because they break user trust: charging for an unavailable item, submitting a total different from the one the user approved, creating duplicate orders or trapping someone in a flow with no safe exit."}}]}
@@ -206,6 +225,36 @@
           <div><div class="font-medium mb-1" style="color:hsl(var(--text))">Make it reproducible.</div><p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.72)">Add a verification step to every finding so a second evaluator, or a model, can confirm the fix and reach the same verdict. If they cannot, tighten the language until they can.</p></div>
         </li>
       </ol>
+      <figure class="evalfig not-prose mt-12" aria-hidden="true">
+        <svg viewBox="0 0 560 360" width="100%" style="max-width:560px;display:block;margin:0 auto">
+          <rect class="card2" x="2" y="2" width="556" height="356" rx="18"/>
+          <text class="hd" x="32" y="42">CRITERION</text>
+          <text class="hd" x="330" y="42">WEIGHT</text>
+          <text class="hd" x="452" y="42">SCORE</text>
+          <line class="div2" x1="32" y1="56" x2="528" y2="56"/>
+          <text class="crit" x="32" y="91">Functional correctness</text>
+          <rect class="wtrack" x="330" y="80" width="140" height="6" rx="3"/><rect class="wfill" x="330" y="80" width="130" height="6" rx="3"/>
+          <circle class="pipf" cx="452" cy="86" r="5"/><circle class="pipf" cx="474" cy="86" r="5"/><circle class="pipf" cx="496" cy="86" r="5"/><circle class="pipf" cx="518" cy="86" r="5"/>
+          <text class="crit" x="32" y="129">Data integrity</text>
+          <rect class="wtrack" x="330" y="118" width="140" height="6" rx="3"/><rect class="wfill" x="330" y="118" width="108" height="6" rx="3"/>
+          <circle class="pipf" cx="452" cy="124" r="5"/><circle class="pipf" cx="474" cy="124" r="5"/><circle class="pipf" cx="496" cy="124" r="5"/><circle class="pipf" cx="518" cy="124" r="5"/>
+          <text class="crit" x="32" y="167">Accessibility</text>
+          <rect class="wtrack" x="330" y="156" width="140" height="6" rx="3"/><rect class="wfill" x="330" y="156" width="80" height="6" rx="3"/>
+          <circle class="pipf" cx="452" cy="162" r="5"/><circle class="pipf" cx="474" cy="162" r="5"/><circle class="pipf" cx="496" cy="162" r="5"/><circle class="pipe" cx="518" cy="162" r="5"/>
+          <text class="crit" x="32" y="205">Visual craft</text>
+          <rect class="wtrack" x="330" y="194" width="140" height="6" rx="3"/><rect class="wfill" x="330" y="194" width="52" height="6" rx="3"/>
+          <circle class="pipf" cx="452" cy="200" r="5"/><circle class="pipf" cx="474" cy="200" r="5"/><circle class="pipf" cx="496" cy="200" r="5"/><circle class="pipe" cx="518" cy="200" r="5"/>
+          <line class="div2" x1="32" y1="234" x2="528" y2="234"/>
+          <text class="hd" x="32" y="266">WEIGHTED SCORE</text>
+          <text class="big" x="32" y="304">3.4</text><text class="den" x="84" y="304">/ 4</text>
+          <rect class="strack" x="32" y="320" width="250" height="7" rx="3.5"/><rect class="sfill" x="32" y="320" width="212" height="7" rx="3.5"/>
+          <rect class="pill ok" x="360" y="258" width="168" height="34" rx="17"/>
+          <path class="ck" d="M378 275 l5 5 l9 -11"/><text class="pl" x="400" y="279">No hard fails</text>
+          <rect class="pill" x="360" y="302" width="168" height="34" rx="17"/>
+          <path class="ck" d="M378 319 l5 5 l9 -11"/><text class="pl" x="400" y="323">Reproducible</text>
+        </svg>
+        <figcaption class="mt-4 text-center" style="color:hsl(var(--text) / 0.62); font-size:13.5px">What a good eval looks like: weighted criteria, scored honestly, a normalized total and a hard-fail gate that overrides the number.</figcaption>
+      </figure>
     </section>
     <section class="not-prose mt-14 pt-8" style="border-top:1px solid hsl(var(--stroke))" aria-label="Frequently asked questions">
       <div class="text-xs uppercase tracking-[0.2em] mb-6" style="color:hsl(var(--muted))">Questions</div>
