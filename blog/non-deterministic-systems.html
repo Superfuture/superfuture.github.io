@@ -104,6 +104,15 @@
     <div class="text-xs uppercase tracking-[0.2em] mb-4" style="color:hsl(var(--muted))"><a href="/work/blog/" style="color:inherit">Writing</a> · December 29, 2026 · AI</div>
     <h1 class="font-display text-[clamp(2.1rem,7vw,3.25rem)] tracking-tight mb-6" style="line-height:1.12">Designing for non-deterministic systems</h1>
     <div class="text-sm mb-10 pb-8" style="color:hsl(var(--muted)); border-bottom:1px solid hsl(var(--stroke))">By Joey Primiani</div>
+      <figure class="agentfig not-prose mb-12 mt-4" aria-hidden="true">
+        <svg viewBox="0 0 320 200" width="100%" style="max-width:440px;display:block;margin:0 auto">
+          <g class="conns" stroke="#89AACC" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-dasharray="2.5 4"><path d="M56 100 C150 100 192 36 252 36"/><path d="M56 100 C150 100 192 62 261 62"/><path d="M56 100 C150 100 192 84 267 84"/><path d="M56 100 C150 100 192 100 269 100"/><path d="M56 100 C150 100 192 118 267 118"/><path d="M56 100 C150 100 192 140 261 140"/><path d="M56 100 C150 100 192 166 252 166"/></g>
+          <g class="beams" stroke="#89AACC" stroke-width="2" fill="none" stroke-linecap="round"><path pathLength="100" d="M56 100 C150 100 192 36 252 36"/><path pathLength="100" d="M56 100 C150 100 192 62 261 62"/><path pathLength="100" d="M56 100 C150 100 192 84 267 84"/><path pathLength="100" d="M56 100 C150 100 192 100 269 100"/><path pathLength="100" d="M56 100 C150 100 192 118 267 118"/><path pathLength="100" d="M56 100 C150 100 192 140 261 140"/><path pathLength="100" d="M56 100 C150 100 192 166 252 166"/></g>
+          <circle cx="252" cy="36" r="4.5" class="sat"/><circle cx="261" cy="62" r="4.5" class="dotmain"/><circle cx="267" cy="84" r="4.5" class="sat"/><circle cx="269" cy="100" r="4.5" class="sat"/><circle cx="267" cy="118" r="4.5" class="sat"/><circle cx="261" cy="140" r="4.5" class="dotmain"/><circle cx="252" cy="166" r="4.5" class="sat"/>
+          <circle cx="56" cy="100" r="7.5" class="dotmain"/>
+        </svg>
+        <figcaption class="mt-4 text-center" style="color:hsl(var(--muted)); font-size:13px">One input, infinite outcomes: the same prompt can resolve many valid ways.</figcaption>
+      </figure>
     <div class="prose">
       <p>For most of software history, design assumed determinism. The same input produced the same screen. You could draw every state, because there was a finite set of them. AI breaks that assumption at the root. Give a model the same prompt twice and you can get two different answers, both reasonable, neither one you drew.</p>
       <p>That is the real shift and it is a design problem before it is an engineering one. When the system is probabilistic, the interface has to do new jobs. It has to set honest expectations about what the model can and cannot do. It has to make the model's output legible enough that a person can trust it or catch it when it is wrong. And it has to fail gracefully, because sometimes it will be wrong and a confident wrong answer is worse than a humble one.</p>
