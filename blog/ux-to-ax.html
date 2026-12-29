@@ -6,7 +6,7 @@
   try { var m=window.matchMedia, s=localStorage.getItem('jp-theme'); if (s==='light'||(s!=='dark'&&m&&m('(prefers-color-scheme: light)').matches)) document.documentElement.setAttribute('data-theme','light'); } catch(e){}
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>From UX to AX: the rise of agentic experience — Joey Primiani</title>
+<title>UX to AX: the rise of agentic experience — Joey Primiani</title>
 <meta name="description" content="The shift from UX to AX. As AI agents act on our behalf, design moves from screens and flows to intent, trust, and handoffs. Joey Primiani on agentic experience.">
 <meta name="author" content="Joey Primiani">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://officialjp.com/work/blog/ux-to-ax.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Joey Primiani">
-<meta property="og:title" content="From UX to AX">
+<meta property="og:title" content="UX to AX">
 <meta property="og:description" content="The rise of agentic experience: as agents act on our behalf, design moves from screens to intent, trust, and handoffs.">
 <meta property="og:url" content="https://officialjp.com/work/blog/ux-to-ax.html">
 <meta property="og:image" content="https://officialjp.com/work/og-ax.png">
@@ -24,14 +24,14 @@
 <meta property="article:author" content="Joey Primiani">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@jp">
-<meta name="twitter:title" content="From UX to AX">
+<meta name="twitter:title" content="UX to AX">
 <meta name="twitter:description" content="The rise of agentic experience: designing for agents, not just screens.">
 <meta name="twitter:image" content="https://officialjp.com/work/og-ax.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org", "@type": "BlogPosting",
   "@id": "https://officialjp.com/work/blog/ux-to-ax.html#post",
-  "headline": "From UX to AX: the rise of agentic experience",
+  "headline": "UX to AX: the rise of agentic experience",
   "description": "The shift from UX to AX. As AI agents act on our behalf, design moves from screens and flows to intent, trust, and handoffs.",
   "url": "https://officialjp.com/work/blog/ux-to-ax.html",
   "mainEntityOfPage": "https://officialjp.com/work/blog/ux-to-ax.html",
@@ -47,7 +47,7 @@
 { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
   { "@type": "ListItem", "position": 1, "name": "Work", "item": "https://officialjp.com/work/" },
   { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://officialjp.com/work/blog/" },
-  { "@type": "ListItem", "position": 3, "name": "From UX to AX", "item": "https://officialjp.com/work/blog/ux-to-ax.html" }
+  { "@type": "ListItem", "position": 3, "name": "UX to AX", "item": "https://officialjp.com/work/blog/ux-to-ax.html" }
 ] }
 </script>
 <link rel="icon" type="image/svg+xml" href="/work/favicon.svg">
@@ -72,11 +72,22 @@
   .ring-btn::before { content:''; position:absolute; inset:-2px; border-radius:9999px; padding:2px; background:linear-gradient(90deg,#89AACC,#4E85BF,#89AACC); background-size:200% 200%; -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; opacity:0; transition:opacity .3s ease; z-index:-1; }
   .ring-btn:hover::before { opacity:1; }
   .accent-rule { background:linear-gradient(90deg,#89AACC 0%, transparent 100%); height:1px; }
-  .prose p { line-height:1.75; margin:0 0 1.2rem; font-size:0.9375rem; color:hsl(var(--text) / 0.88); }
+  .prose p { line-height:1.8; margin:0 0 1.3rem; font-size:1rem; color:hsl(var(--text) / 0.88); }
   .prose a { color:#89AACC; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
   .prose a:hover { color:#4E85BF; }
   #themeToggle svg { width:18px; height:18px; } #themeToggle .ico-moon { display:none; }
   html[data-theme="light"] #themeToggle .ico-sun { display:none; } html[data-theme="light"] #themeToggle .ico-moon { display:inline; }
+  .agentlbl2{ font-family:Inter,sans-serif; font-size:13px; letter-spacing:0.005em; fill:hsl(var(--muted)); }
+  .agentfig .dotmain{ fill:#89AACC; }
+  .agentfig .many{ fill:hsl(var(--text) / 0.38); }
+  .agentfig .hubglow{ fill:hsl(var(--text) / 0.08); }
+  .agentfig .sat{ fill:hsl(var(--text) / 0.5); animation:agentsat 2s ease-in infinite; }
+  .agentfig .beams line{ stroke-dasharray:6 160; animation:agentbeam 2s ease-in infinite; }
+  .agentfig .halo{ fill:#89AACC; transform-box:fill-box; transform-origin:center; animation:agentpulse 2s ease-out infinite; }
+  @keyframes agentbeam{ 0%{ stroke-dashoffset:10; opacity:0 } 18%{ opacity:1 } 80%{ opacity:1 } 100%{ stroke-dashoffset:-62; opacity:0 } }
+  @keyframes agentsat{ 0%,74%{ opacity:.42 } 90%{ opacity:1 } 100%{ opacity:.42 } }
+  @keyframes agentpulse{ 0%,55%{ transform:scale(.8); opacity:0 } 72%{ opacity:.5 } 100%{ transform:scale(2.3); opacity:0 } }
+  @media(prefers-reduced-motion:reduce){ .agentfig .beams line, .agentfig .sat, .agentfig .halo{ animation:none } }
   .blog-bolt-a{top:25px}@media(min-width:768px){.blog-bolt-a{top:37px}}
   .blog-bolt{color:#f5f5f5}html[data-theme="light"] .blog-bolt{color:#0a0a0a}
 </style>
@@ -102,15 +113,36 @@
 <main class="pt-32 md:pt-40 pb-20 px-6 md:px-10">
   <article class="max-w-[680px] mx-auto">
     <div class="text-xs uppercase tracking-[0.2em] mb-4" style="color:hsl(var(--muted))"><a href="/work/blog/" style="color:inherit">Writing</a> · December 29, 2026 · AI</div>
-    <h1 class="font-display text-[clamp(2.1rem,7vw,3.25rem)] tracking-tight mb-6" style="line-height:1.12">From UX to AX</h1>
+    <h1 class="font-display text-[clamp(2.1rem,7vw,3.25rem)] tracking-tight mb-6" style="line-height:1.12">UX to AX</h1>
     <div class="text-sm mb-10 pb-8" style="color:hsl(var(--muted)); border-bottom:1px solid hsl(var(--stroke))">By Joey Primiani · The rise of agentic experience</div>
+      <figure class="agentfig not-prose mb-12 mt-3" aria-hidden="true">
+        <svg viewBox="0 0 640 200" width="100%" style="max-width:680px;display:block;margin:0 auto">
+          <g transform="translate(150 80)">
+            <g class="conns" stroke="#89AACC" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="2.5 4"><line x1="0" y1="0" x2="0" y2="-52"/><line x1="0" y1="0" x2="37" y2="-37"/><line x1="0" y1="0" x2="52" y2="0"/><line x1="0" y1="0" x2="37" y2="37"/><line x1="0" y1="0" x2="0" y2="52"/><line x1="0" y1="0" x2="-37" y2="37"/><line x1="0" y1="0" x2="-52" y2="0"/><line x1="0" y1="0" x2="-37" y2="-37"/></g>
+            <g class="beams" stroke="#89AACC" stroke-width="2.2" fill="none" stroke-linecap="round"><line x1="0" y1="0" x2="0" y2="-52"/><line x1="0" y1="0" x2="37" y2="-37"/><line x1="0" y1="0" x2="52" y2="0"/><line x1="0" y1="0" x2="37" y2="37"/><line x1="0" y1="0" x2="0" y2="52"/><line x1="0" y1="0" x2="-37" y2="37"/><line x1="0" y1="0" x2="-52" y2="0"/><line x1="0" y1="0" x2="-37" y2="-37"/></g>
+            <circle cx="0" cy="-52" r="6" class="sat"/><circle cx="37" cy="-37" r="6" class="sat"/><circle cx="52" cy="0" r="6" class="sat"/><circle cx="37" cy="37" r="6" class="sat"/><circle cx="0" cy="52" r="6" class="sat"/><circle cx="-37" cy="37" r="6" class="sat"/><circle cx="-52" cy="0" r="6" class="sat"/><circle cx="-37" cy="-37" r="6" class="sat"/>
+            <circle cx="0" cy="0" r="12" class="dotmain"/>
+          </g>
+          <text x="150" y="182" text-anchor="middle" class="agentlbl2">UX &#183; you operate</text>
+          <g transform="translate(502 80)">
+            <g class="conns" stroke="#89AACC" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="2.5 4"><line x1="-66" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="-42"/><line x1="0" y1="0" x2="30" y2="-30"/><line x1="0" y1="0" x2="42" y2="0"/><line x1="0" y1="0" x2="30" y2="30"/><line x1="0" y1="0" x2="0" y2="42"/><line x1="0" y1="0" x2="-30" y2="30"/><line x1="0" y1="0" x2="-42" y2="0"/><line x1="0" y1="0" x2="-30" y2="-30"/></g>
+            <g class="beams" stroke="#89AACC" stroke-width="2.2" fill="none" stroke-linecap="round"><line x1="-66" y1="0" x2="0" y2="0"/><line x1="0" y1="0" x2="0" y2="-42"/><line x1="0" y1="0" x2="30" y2="-30"/><line x1="0" y1="0" x2="42" y2="0"/><line x1="0" y1="0" x2="30" y2="30"/><line x1="0" y1="0" x2="0" y2="42"/><line x1="0" y1="0" x2="-30" y2="30"/><line x1="0" y1="0" x2="-42" y2="0"/><line x1="0" y1="0" x2="-30" y2="-30"/></g>
+            <circle cx="0" cy="-42" r="6" class="sat"/><circle cx="30" cy="-30" r="6" class="sat"/><circle cx="42" cy="0" r="6" class="sat"/><circle cx="30" cy="30" r="6" class="sat"/><circle cx="0" cy="42" r="6" class="sat"/><circle cx="-30" cy="30" r="6" class="sat"/><circle cx="-42" cy="0" r="6" class="sat"/><circle cx="-30" cy="-30" r="6" class="sat"/>
+            <circle cx="-66" cy="0" r="9" class="many"/>
+            <circle cx="0" cy="0" r="24" class="hubglow"/>
+            <circle class="halo" cx="0" cy="0" r="15"/>
+            <circle cx="0" cy="0" r="12" class="dotmain"/>
+          </g>
+          <text x="502" y="182" text-anchor="middle" class="agentlbl2">AX &#183; you delegate</text>
+        </svg>
+      </figure>
     <div class="prose">
-      <p>For thirty years, design meant UX: user experience. We drew screens and flows for a human who operated the software directly, tap by tap, click by click. That era is ending. The next discipline is AX, agentic experience, and it changes almost everything about what a designer does.</p>
-      <p>In UX, the human is the operator. They navigate, they decide, they execute. In AX, the human is the principal and the agent is the operator. You state an intent and something acts on your behalf. The screen stops being the place where the work happens and becomes the place where you grant trust, watch, and steer. Direct manipulation gives way to delegation.</p>
-      <p>That sounds like less design. It is more. When the agent does the doing, the hardest problems move to the seams: how it understands what you actually meant, how much it shows you versus handles quietly, when it stops to ask, and how you take back control when it drifts. Those are not screens. They are behaviors, guardrails, and moments of handoff. AX is the design of a relationship, not a layout.</p>
-      <p>The primitives change too. In UX we obsessed over buttons, states, and hierarchy. In AX the primitives are intent, context, permission, legibility, and trust. The interface shrinks while the stakes of getting trust right grow. A great agentic experience makes a powerful, non-deterministic system feel calm and accountable. A bad one feels like handing your work to a stranger and hoping.</p>
-      <p>So the designer's role shifts from drawing every screen to shaping how an agent behaves on your behalf, and designing the few surfaces where a human and an agent meet. It is closer to directing than decorating. The craft is still craft and taste still decides, but now it is applied to autonomy, conversation, and recovery, not pixels alone.</p>
-      <p>This is the shift I am betting my work on. UX taught us to make software usable. AX is about making intelligence trustworthy. I keep writing about the pieces of it: designing for <a href="/work/blog/non-deterministic-systems.html">non-deterministic systems</a>, the choice between <a href="/work/blog/agentic-experience.html">one agent or a thousand</a>, and what I took to <a href="/work/blog/tasks-to-teammates.html">Stanford about building with agents</a>. The screen is not going away. It is just no longer the point. The experience of being helped is.</p>
+      <p>For thirty years, design meant UX: user experience. We drew screens and flows for a human who operated the software directly, tap by tap, click by click. That era is ending. The next discipline is AX, agentic experience and it changes almost everything about what a designer does.</p>
+      <p>In UX, the human is the operator. They navigate, they decide, they execute. In AX, the human is the principal and the agent is the operator. You state an intent and something acts on your behalf. The screen stops being the place where the work happens and becomes the place where you grant trust, watch and steer. Direct manipulation gives way to delegation.</p>
+      <p>That sounds like less design. It is more. When the agent does the doing, the hardest problems move to the seams: how it understands what you actually meant, how much it shows you versus handles quietly, when it stops to ask and how you take back control when it drifts. Those are not screens. They are behaviors, guardrails and moments of handoff. AX is the design of a relationship, not a layout.</p>
+      <p>The primitives change too. In UX we obsessed over buttons, states and hierarchy. In AX the primitives are intent, context, permission, legibility and trust. The interface shrinks while the stakes of getting trust right grow. A great agentic experience makes a powerful, non-deterministic system feel calm and accountable. A bad one feels like handing your work to a stranger and hoping.</p>
+      <p>So the designer's role shifts from drawing every screen to shaping how an agent behaves on your behalf and designing the few surfaces where a human and an agent meet. It is closer to directing than decorating. The craft is still craft and taste still decides, but now it is applied to autonomy, conversation and recovery, not pixels alone.</p>
+      <p>This is the shift I am betting my work on. UX taught us to make software usable. AX is about making intelligence trustworthy. I keep writing about the pieces of it: designing for <a href="/work/blog/non-deterministic-systems.html">non-deterministic systems</a>, the choice between <a href="/work/blog/agentic-experience.html">one agent or a thousand</a> and what I took to <a href="/work/blog/tasks-to-teammates.html">Stanford about building with agents</a>. The screen is not going away. It is just no longer the point. The experience of being helped is.</p>
     </div>
     <div class="not-prose mt-14 pt-8 mb-10" style="border-top:1px solid hsl(var(--stroke))">
       <div class="text-xs uppercase tracking-[0.2em] mb-4" style="color:hsl(var(--muted))">Keep reading</div>

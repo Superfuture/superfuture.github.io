@@ -72,7 +72,7 @@
   .ring-btn::before { content:''; position:absolute; inset:-2px; border-radius:9999px; padding:2px; background:linear-gradient(90deg,#89AACC,#4E85BF,#89AACC); background-size:200% 200%; -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; opacity:0; transition:opacity .3s ease; z-index:-1; }
   .ring-btn:hover::before { opacity:1; }
   .accent-rule { background:linear-gradient(90deg,#89AACC 0%, transparent 100%); height:1px; }
-  .prose p { line-height:1.75; margin:0 0 1.2rem; font-size:0.9375rem; color:hsl(var(--text) / 0.88); }
+  .prose p { line-height:1.8; margin:0 0 1.3rem; font-size:1rem; color:hsl(var(--text) / 0.88); }
   .prose a { color:#89AACC; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
   .prose a:hover { color:#4E85BF; }
   #themeToggle svg { width:18px; height:18px; } #themeToggle .ico-moon { display:none; }
@@ -112,9 +112,9 @@
         </div>
         <figcaption class="text-xs mt-3" style="color:hsl(var(--muted))">January AI, an AI I designed that predicts your glucose response before you eat. A probabilistic system, made legible.</figcaption>
       </figure>
-      <p>That is the real shift, and it is a design problem before it is an engineering one. When the system is probabilistic, the interface has to do new jobs. It has to set honest expectations about what the model can and cannot do. It has to make the model's output legible enough that a person can trust it or catch it when it is wrong. And it has to fail gracefully, because sometimes it will be wrong, and a confident wrong answer is worse than a humble one.</p>
+      <p>That is the real shift and it is a design problem before it is an engineering one. When the system is probabilistic, the interface has to do new jobs. It has to set honest expectations about what the model can and cannot do. It has to make the model's output legible enough that a person can trust it or catch it when it is wrong. And it has to fail gracefully, because sometimes it will be wrong and a confident wrong answer is worse than a humble one.</p>
       <p>I think about three things constantly. First, legibility: can the person tell what just happened and why. Second, correction: when the model misses, how cheaply can the person steer it back, because the loop between intent and result is the whole product. Third, restraint: a non-deterministic system should know when to speak and when to stay out of the way. The best AI products do not feel like slot machines. They feel like a collaborator who is good at their job and knows when to be quiet.</p>
-      <p>None of this is theoretical for me. Every app I ship through <a href="https://superfuturelabs.com">Superfuture</a> is a small experiment in making a probabilistic system feel trustworthy and calm. The craft that used to go into pixels now also goes into uncertainty, latency, and recovery. That is the work, and it is the most interesting design work of this decade.</p>
+      <p>None of this is theoretical for me. Every app I ship through <a href="https://superfuturelabs.com">Superfuture</a> is a small experiment in making a probabilistic system feel trustworthy and calm. The craft that used to go into pixels now also goes into uncertainty, latency and recovery. That is the work and it is the most interesting design work of this decade.</p>
     </div>
     <div class="not-prose mt-14 pt-8 mb-10" style="border-top:1px solid hsl(var(--stroke))">
       <div class="text-xs uppercase tracking-[0.2em] mb-4" style="color:hsl(var(--muted))">Keep reading</div>
