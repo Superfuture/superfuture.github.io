@@ -97,6 +97,17 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a design eval?", "acceptedAnswer": {"@type": "Answer", "text": "A design eval is a standard for judging design quality that is precise and repeatable enough that another evaluator, or an AI model, reaches the same verdict. A critique voices one person's judgment. An eval makes that judgment measurable, repeatable and scalable so it can be applied to thousands of AI-generated screens."}}, {"@type": "Question", "name": "How is a design eval different from a design critique?", "acceptedAnswer": {"@type": "Answer", "text": "A critique exercises judgment about a single screen. An eval defines what correct means in a form others can reproduce: each finding pairs an observation with evidence, user impact, severity, a recommendation and a way to verify the fix. The critique is an opinion. The eval is a standard."}}, {"@type": "Question", "name": "How do you evaluate AI-generated design?", "acceptedAnswer": {"@type": "Answer", "text": "Define correctness before you judge the output. Pair every issue with a testable acceptance criterion, for example that normal text meets a 4.5 to 1 contrast ratio. Weight functional correctness and data integrity above visual polish, and keep a list of automatic-failure conditions that override any aesthetic score."}}, {"@type": "Question", "name": "What are automatic-failure conditions in a design eval?", "acceptedAnswer": {"@type": "Answer", "text": "Categorical defects that fail a design regardless of visual quality because they break user trust: charging for an unavailable item, submitting a total different from the one the user approved, creating duplicate orders or trapping someone in a flow with no safe exit."}}]}
 </script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "HowTo", "name": "How to design a good eval for AI design", "description": "A seven-step method for turning a design critique into a repeatable eval that defines correctness for AI-generated design.", "step": [
+  { "@type": "HowToStep", "position": 1, "name": "Define what good means first", "text": "Before you look at a single output, write down the qualities a perfect result must have. The standard comes before the verdict." },
+  { "@type": "HowToStep", "position": 2, "name": "Break it into weighted criteria", "text": "List the dimensions that matter, like functional correctness, data integrity, accessibility, visual craft and responsiveness, and weight them so the things that protect the user outrank the things that merely polish it." },
+  { "@type": "HowToStep", "position": 3, "name": "Write testable acceptance criteria", "text": "For each criterion, state a condition another evaluator can check, like normal text meeting a 4.5 to 1 contrast ratio, not a vague wish like improve accessibility." },
+  { "@type": "HowToStep", "position": 4, "name": "Set a severity scale", "text": "Rank findings on a scale like critical, high, medium and low, so the eval separates a cosmetic nit from a trust-breaking defect." },
+  { "@type": "HowToStep", "position": 5, "name": "List the automatic-failure conditions", "text": "Name the categorical defects that fail the work no matter how it scores: wrong totals, duplicate charges, unapproved substitutions or no safe exit." },
+  { "@type": "HowToStep", "position": 6, "name": "Score, then normalize", "text": "Rate each criterion on a small scale, multiply by its weight and normalize to one number, remembering the number only ever summarizes the written findings beneath it." },
+  { "@type": "HowToStep", "position": 7, "name": "Make it reproducible", "text": "Add a verification step to every finding so a second evaluator, or a model, can confirm the fix and reach the same verdict. If they cannot, tighten the language until they can." }
+] }
+</script>
 </head>
 <body>
 
@@ -163,6 +174,61 @@
       <p>Most of the craft ends up living in the language. "The UI looks bad" tells no one anything. "Inconsistent spacing breaks the visual grouping of related controls" can be acted on and checked. "The button should be green" is a preference. "The primary action uses a color outside the supplied design system" is a defect. Precision is not pedantry here. It is the difference between feedback a model can learn from and feedback it cannot.</p>
       <p>I have been building toward this without calling it an eval. The Superfuture <a href="https://crit.officialjp.com/">Design Review</a> skill grades any design file against the heuristics a senior designer carries in their head, in red, yellow and green, and <a href="/work/blog/figma-design-review.html">Figma featured it</a> in their roundup. Writing that skill taught me that the most senior thing you can do in this era is not to make the single most beautiful screen. It is to define what good means, precisely enough that a machine can learn it and another person can check it. Do not just critique the machine. Teach it what correct looks like.</p>
     </div>
+    <section class="not-prose mt-14 pt-8" style="border-top:1px solid hsl(var(--stroke))" aria-label="How to design a good eval">
+      <h2 class="font-display text-2xl sm:text-3xl mb-6" style="line-height:1.2">How to design a good eval</h2>
+      <ol class="flex flex-col gap-5" style="list-style:none; padding:0; margin:0">
+        <li style="display:flex; gap:16px; align-items:flex-start">
+          <span class="font-display" style="flex:none; width:34px; height:34px; border-radius:9999px; border:1px solid hsl(var(--stroke)); display:flex; align-items:center; justify-content:center; font-size:16px; color:#89AACC">1</span>
+          <div><div class="font-medium mb-1" style="color:hsl(var(--text))">Define what good means first.</div><p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.72)">Before you look at a single output, write down the qualities a perfect result must have. The standard comes before the verdict.</p></div>
+        </li>
+        <li style="display:flex; gap:16px; align-items:flex-start">
+          <span class="font-display" style="flex:none; width:34px; height:34px; border-radius:9999px; border:1px solid hsl(var(--stroke)); display:flex; align-items:center; justify-content:center; font-size:16px; color:#89AACC">2</span>
+          <div><div class="font-medium mb-1" style="color:hsl(var(--text))">Break it into weighted criteria.</div><p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.72)">List the dimensions that matter, like functional correctness, data integrity, accessibility, visual craft and responsiveness, and weight them so the things that protect the user outrank the things that merely polish it.</p></div>
+        </li>
+        <li style="display:flex; gap:16px; align-items:flex-start">
+          <span class="font-display" style="flex:none; width:34px; height:34px; border-radius:9999px; border:1px solid hsl(var(--stroke)); display:flex; align-items:center; justify-content:center; font-size:16px; color:#89AACC">3</span>
+          <div><div class="font-medium mb-1" style="color:hsl(var(--text))">Write testable acceptance criteria.</div><p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.72)">For each criterion, state a condition another evaluator can check, like normal text meeting a 4.5 to 1 contrast ratio, not a vague wish like improve accessibility.</p></div>
+        </li>
+        <li style="display:flex; gap:16px; align-items:flex-start">
+          <span class="font-display" style="flex:none; width:34px; height:34px; border-radius:9999px; border:1px solid hsl(var(--stroke)); display:flex; align-items:center; justify-content:center; font-size:16px; color:#89AACC">4</span>
+          <div><div class="font-medium mb-1" style="color:hsl(var(--text))">Set a severity scale.</div><p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.72)">Rank findings on a scale like critical, high, medium and low, so the eval separates a cosmetic nit from a trust-breaking defect.</p></div>
+        </li>
+        <li style="display:flex; gap:16px; align-items:flex-start">
+          <span class="font-display" style="flex:none; width:34px; height:34px; border-radius:9999px; border:1px solid hsl(var(--stroke)); display:flex; align-items:center; justify-content:center; font-size:16px; color:#89AACC">5</span>
+          <div><div class="font-medium mb-1" style="color:hsl(var(--text))">List the automatic-failure conditions.</div><p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.72)">Name the categorical defects that fail the work no matter how it scores: wrong totals, duplicate charges, unapproved substitutions or no safe exit.</p></div>
+        </li>
+        <li style="display:flex; gap:16px; align-items:flex-start">
+          <span class="font-display" style="flex:none; width:34px; height:34px; border-radius:9999px; border:1px solid hsl(var(--stroke)); display:flex; align-items:center; justify-content:center; font-size:16px; color:#89AACC">6</span>
+          <div><div class="font-medium mb-1" style="color:hsl(var(--text))">Score, then normalize.</div><p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.72)">Rate each criterion on a small scale, multiply by its weight and normalize to one number, remembering the number only ever summarizes the written findings beneath it.</p></div>
+        </li>
+        <li style="display:flex; gap:16px; align-items:flex-start">
+          <span class="font-display" style="flex:none; width:34px; height:34px; border-radius:9999px; border:1px solid hsl(var(--stroke)); display:flex; align-items:center; justify-content:center; font-size:16px; color:#89AACC">7</span>
+          <div><div class="font-medium mb-1" style="color:hsl(var(--text))">Make it reproducible.</div><p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.72)">Add a verification step to every finding so a second evaluator, or a model, can confirm the fix and reach the same verdict. If they cannot, tighten the language until they can.</p></div>
+        </li>
+      </ol>
+    </section>
+    <section class="not-prose mt-14 pt-8" style="border-top:1px solid hsl(var(--stroke))" aria-label="Frequently asked questions">
+      <div class="text-xs uppercase tracking-[0.2em] mb-6" style="color:hsl(var(--muted))">Questions</div>
+      <div class="flex flex-col gap-6">
+      <div>
+        <h2 class="font-display text-xl mb-2" style="line-height:1.25">What is a design eval?</h2>
+        <p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.72)">A design eval is a standard for judging design quality that is precise and repeatable enough that another evaluator, or an AI model, reaches the same verdict. A critique voices one person&#x27;s judgment. An eval makes that judgment measurable, repeatable and scalable so it can be applied to thousands of AI-generated screens.</p>
+      </div>
+      <div>
+        <h2 class="font-display text-xl mb-2" style="line-height:1.25">How is a design eval different from a design critique?</h2>
+        <p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.72)">A critique exercises judgment about a single screen. An eval defines what correct means in a form others can reproduce: each finding pairs an observation with evidence, user impact, severity, a recommendation and a way to verify the fix. The critique is an opinion. The eval is a standard.</p>
+      </div>
+      <div>
+        <h2 class="font-display text-xl mb-2" style="line-height:1.25">How do you evaluate AI-generated design?</h2>
+        <p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.72)">Define correctness before you judge the output. Pair every issue with a testable acceptance criterion, for example that normal text meets a 4.5 to 1 contrast ratio. Weight functional correctness and data integrity above visual polish, and keep a list of automatic-failure conditions that override any aesthetic score.</p>
+      </div>
+      <div>
+        <h2 class="font-display text-xl mb-2" style="line-height:1.25">What are automatic-failure conditions in a design eval?</h2>
+        <p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.72)">Categorical defects that fail a design regardless of visual quality because they break user trust: charging for an unavailable item, submitting a total different from the one the user approved, creating duplicate orders or trapping someone in a flow with no safe exit.</p>
+      </div>
+      </div>
+    </section>
+
     <div class="not-prose mt-14 pt-8 mb-10" style="border-top:1px solid hsl(var(--stroke))">
       <div class="text-xs uppercase tracking-[0.2em] mb-4" style="color:hsl(var(--muted))">Keep reading</div>
       <div class="flex flex-col gap-3">

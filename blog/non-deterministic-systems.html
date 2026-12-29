@@ -129,6 +129,24 @@
       <p>I think about three things constantly. First, legibility: can the person tell what just happened and why. Second, correction: when the model misses, how cheaply can the person steer it back, because the loop between intent and result is the whole product. Third, restraint: a non-deterministic system should know when to speak and when to stay out of the way. The best AI products do not feel like slot machines. They feel like a collaborator who is good at their job and knows when to be quiet.</p>
       <p>None of this is theoretical for me. Every app I ship through <a href="https://superfuturelabs.com">Superfuture</a> is a small experiment in making a probabilistic system feel trustworthy and calm. The craft that used to go into pixels now also goes into uncertainty, latency and recovery. That is the work and it is the most interesting design work of this decade.</p>
     </div>
+    <section class="not-prose mt-14 pt-8" style="border-top:1px solid hsl(var(--stroke))" aria-label="Frequently asked questions">
+      <div class="text-xs uppercase tracking-[0.2em] mb-6" style="color:hsl(var(--muted))">Questions</div>
+      <div class="flex flex-col gap-6">
+      <div>
+        <h2 class="font-display text-xl mb-2" style="line-height:1.25">What does designing for non-deterministic systems mean?</h2>
+        <p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.72)">It means designing for software whose output varies from run to run. The same prompt can produce different, equally reasonable results, so you cannot draw every state in advance. The interface has to set honest expectations, make output legible and recover gracefully when the model is wrong.</p>
+      </div>
+      <div>
+        <h2 class="font-display text-xl mb-2" style="line-height:1.25">Why is AI design different from traditional software design?</h2>
+        <p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.72)">Traditional software is deterministic: the same input yields the same screen, so you can design every state. AI is probabilistic, so design shifts from drawing fixed states to handling uncertainty, latency, legibility and cheap correction.</p>
+      </div>
+      <div>
+        <h2 class="font-display text-xl mb-2" style="line-height:1.25">What makes a good non-deterministic AI product?</h2>
+        <p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.72)">Legibility, correction and restraint. The person can tell what happened and why, can steer the model back cheaply when it misses, and the system knows when to stay out of the way instead of behaving like a slot machine.</p>
+      </div>
+      </div>
+    </section>
+
     <div class="not-prose mt-14 pt-8 mb-10" style="border-top:1px solid hsl(var(--stroke))">
       <div class="text-xs uppercase tracking-[0.2em] mb-4" style="color:hsl(var(--muted))">Keep reading</div>
       <div class="flex flex-col gap-3">
