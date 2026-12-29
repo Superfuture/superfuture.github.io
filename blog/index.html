@@ -17,12 +17,12 @@
 <meta property="og:title" content="Writing · Joey Primiani">
 <meta property="og:description" content="Notes on AI product design: non-deterministic systems, shipping with Claude Code, and the Figma-featured Superfuture Design Review skill.">
 <meta property="og:url" content="https://officialjp.com/work/blog/">
-<meta property="og:image" content="https://officialjp.com/work/og-image.png">
+<meta property="og:image" content="https://officialjp.com/work/og-blog.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@jp">
 <meta name="twitter:title" content="Writing · Joey Primiani">
 <meta name="twitter:description" content="Notes on AI product design from one of Silicon Valley's most recognized AI product designers.">
-<meta name="twitter:image" content="https://officialjp.com/work/og-image.png">
+<meta name="twitter:image" content="https://officialjp.com/work/og-blog.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org", "@type": "Blog",
@@ -33,10 +33,13 @@
   "description": "Writing by Joey Primiani on AI product design, non-deterministic and multimodal systems, and shipping real products with Claude Code.",
   "author": { "@type": "Person", "@id": "https://officialjp.com/#joey", "name": "Joey Primiani", "url": "https://officialjp.com/", "jobTitle": "Senior AI Product Designer", "sameAs": ["https://www.linkedin.com/in/jprim", "https://x.com/jp", "https://www.figma.com/@jprimiani", "https://instagram.com/officialjp"] },
   "blogPost": [
+    { "@type": "BlogPosting", "headline": "Think. Prompt. Create. is an Amazon best seller", "url": "https://officialjp.com/work/blog/amazon-bestseller.html", "datePublished": "2026-12-29", "author": { "@type": "Person", "name": "Joey Primiani" } },
     { "@type": "BlogPosting", "headline": "Designing for non-deterministic systems", "url": "https://officialjp.com/work/blog/non-deterministic-systems.html", "datePublished": "2026-12-29", "author": { "@type": "Person", "name": "Joey Primiani" } },
     { "@type": "BlogPosting", "headline": "I vibe-coded my portfolio with Claude Code", "url": "https://officialjp.com/work/blog/vibe-coded-with-claude-code.html", "datePublished": "2026-12-15", "author": { "@type": "Person", "name": "Joey Primiani" } },
     { "@type": "BlogPosting", "headline": "Gestalt: an AI model that actually understands design", "url": "https://officialjp.com/work/blog/gestalt.html", "datePublished": "2026-12-05", "author": { "@type": "Person", "name": "Joey Primiani" } },
-    { "@type": "BlogPosting", "headline": "Figma featured my Design Review skill", "url": "https://officialjp.com/work/blog/figma-design-review.html", "datePublished": "2026-08-13", "author": { "@type": "Person", "name": "Joey Primiani" } }
+    { "@type": "BlogPosting", "headline": "Tasks to Teammates: building with agents", "url": "https://officialjp.com/work/blog/tasks-to-teammates.html", "datePublished": "2026-11-09", "author": { "@type": "Person", "name": "Joey Primiani" } },
+    { "@type": "BlogPosting", "headline": "Figma featured my Design Review skill", "url": "https://officialjp.com/work/blog/figma-design-review.html", "datePublished": "2026-08-13", "author": { "@type": "Person", "name": "Joey Primiani" } },
+    { "@type": "BlogPosting", "headline": "My AI stack, on the Design Better Podcast", "url": "https://officialjp.com/work/blog/design-better-podcast.html", "datePublished": "2026-07-15", "author": { "@type": "Person", "name": "Joey Primiani" } }
   ]
 }
 </script>
@@ -75,6 +78,8 @@
 </head>
 <body>
 
+<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" style="position:fixed; top:22px; right:26px; z-index:40; opacity:0.92"><path d="M14 2 L5 13.5 L11 13.5 L10 22 L19 9.5 L13 9.5 L14 2 Z" fill="#ffffff"/></svg>
+
 <nav class="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-6 px-4">
   <div class="inline-flex items-center rounded-full backdrop-blur-md border border-white/10 px-2 py-2" style="background:hsl(var(--surface) / 0.85)">
     <a href="/work/" class="text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 inline-flex items-center gap-2" style="color:hsl(var(--muted))" onmouseover="this.style.color='hsl(var(--text))'" onmouseout="this.style.color='hsl(var(--muted))'"><span aria-hidden="true">←</span> All work</a>
@@ -103,9 +108,17 @@
       <button class="filter-chip text-xs rounded-full px-4 py-1.5" data-filter="AI">AI</button>
       <button class="filter-chip text-xs rounded-full px-4 py-1.5" data-filter="Design">Design</button>
       <button class="filter-chip text-xs rounded-full px-4 py-1.5" data-filter="Building">Building</button>
+      <button class="filter-chip text-xs rounded-full px-4 py-1.5" data-filter="Talks">Talks</button>
+      <button class="filter-chip text-xs rounded-full px-4 py-1.5" data-filter="News">News</button>
     </div>
 
     <div id="posts" class="flex flex-col">
+
+      <a href="/work/blog/amazon-bestseller.html" class="post-row group block py-6" data-cat="News" style="border-top:1px solid hsl(var(--stroke))">
+        <div class="text-xs uppercase tracking-[0.18em] mb-2" style="color:hsl(var(--muted))">News · Dec 29, 2026</div>
+        <h2 class="font-display text-2xl sm:text-3xl mb-2 transition-colors" style="line-height:1.15">Think. Prompt. Create. is an Amazon best seller</h2>
+        <p class="text-sm" style="color:hsl(var(--muted)); max-width:42rem">Number one in New Releases for UX &amp; Usability. Thank you to everyone who read it and built something.</p>
+      </a>
 
       <a href="/work/blog/non-deterministic-systems.html" class="post-row group block py-6" data-cat="AI" style="border-top:1px solid hsl(var(--stroke))">
         <div class="text-xs uppercase tracking-[0.18em] mb-2" style="color:hsl(var(--muted))">AI · Dec 29, 2026</div>
@@ -125,10 +138,22 @@
         <p class="text-sm" style="color:hsl(var(--muted)); max-width:42rem">No more AI slop. On an AI model built for design, and why the point is creating better, not just faster.</p>
       </a>
 
-      <a href="/work/blog/figma-design-review.html" class="post-row group block py-6" data-cat="Design" style="border-top:1px solid hsl(var(--stroke)); border-bottom:1px solid hsl(var(--stroke))">
+      <a href="/work/blog/tasks-to-teammates.html" class="post-row group block py-6" data-cat="Talks" style="border-top:1px solid hsl(var(--stroke))">
+        <div class="text-xs uppercase tracking-[0.18em] mb-2" style="color:hsl(var(--muted))">Talks · Nov 9, 2026</div>
+        <h2 class="font-display text-2xl sm:text-3xl mb-2 transition-colors" style="line-height:1.15">Tasks to Teammates: building with agents</h2>
+        <p class="text-sm" style="color:hsl(var(--muted)); max-width:42rem">My Stanford AI keynote on the shift from prompting AI for tasks to working alongside agents.</p>
+      </a>
+
+      <a href="/work/blog/figma-design-review.html" class="post-row group block py-6" data-cat="Design" style="border-top:1px solid hsl(var(--stroke))">
         <div class="text-xs uppercase tracking-[0.18em] mb-2" style="color:hsl(var(--muted))">Design · Aug 13, 2026</div>
         <h2 class="font-display text-2xl sm:text-3xl mb-2 transition-colors" style="line-height:1.15">Figma featured my Design Review skill</h2>
         <p class="text-sm" style="color:hsl(var(--muted)); max-width:42rem">Figma put Superfuture Design Review in its top 10. A senior-level crit for any file, red, yellow, green.</p>
+      </a>
+
+      <a href="/work/blog/design-better-podcast.html" class="post-row group block py-6" data-cat="Talks" style="border-top:1px solid hsl(var(--stroke)); border-bottom:1px solid hsl(var(--stroke))">
+        <div class="text-xs uppercase tracking-[0.18em] mb-2" style="color:hsl(var(--muted))">Talks · Jul 15, 2026</div>
+        <h2 class="font-display text-2xl sm:text-3xl mb-2 transition-colors" style="line-height:1.15">My AI stack, on the Design Better Podcast</h2>
+        <p class="text-sm" style="color:hsl(var(--muted)); max-width:42rem">A Portfolio Club session with Aarron Walter and Eli Woolery, walking through my AI stack and workflows.</p>
       </a>
 
       <p id="noposts" class="hidden py-10 text-sm" style="color:hsl(var(--muted))">Nothing here yet in this category.</p>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script>
+  try { var m=window.matchMedia, s=localStorage.getItem('jp-theme'); if (s==='light'||(s!=='dark'&&m&&m('(prefers-color-scheme: light)').matches)) document.documentElement.setAttribute('data-theme','light'); } catch(e){}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>My AI stack on the Design Better Podcast — Joey Primiani</title>
+<meta name="description" content="Joey Primiani joined Aarron Walter and Eli Woolery on the Design Better Podcast for a Portfolio Club session, walking through his AI stack and workflows with Claude Code.">
+<meta name="author" content="Joey Primiani">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://officialjp.com/work/blog/design-better-podcast.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Joey Primiani">
+<meta property="og:title" content="My AI stack, on the Design Better Podcast">
+<meta property="og:description" content="A Portfolio Club session on the Design Better Podcast with Aarron Walter and Eli Woolery: walking through my AI stack and workflows.">
+<meta property="og:url" content="https://officialjp.com/work/blog/design-better-podcast.html">
+<meta property="og:image" content="https://officialjp.com/work/og-podcast.png">
+<meta property="article:published_time" content="2026-07-15">
+<meta property="article:author" content="Joey Primiani">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@jp">
+<meta name="twitter:title" content="My AI stack, on the Design Better Podcast">
+<meta name="twitter:description" content="Walking through my AI stack and workflows with Claude Code.">
+<meta name="twitter:image" content="https://officialjp.com/work/og-podcast.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org", "@type": "BlogPosting",
+  "@id": "https://officialjp.com/work/blog/design-better-podcast.html#post",
+  "headline": "My AI stack, on the Design Better Podcast",
+  "description": "A Portfolio Club session on the Design Better Podcast with Aarron Walter and Eli Woolery: walking through my AI stack and workflows with Claude Code.",
+  "url": "https://officialjp.com/work/blog/design-better-podcast.html",
+  "mainEntityOfPage": "https://officialjp.com/work/blog/design-better-podcast.html",
+  "datePublished": "2026-07-15", "dateModified": "2026-07-15", "inLanguage": "en",
+  "image": "https://officialjp.com/work/og-podcast.png",
+  "author": { "@type": "Person", "@id": "https://officialjp.com/#joey", "name": "Joey Primiani", "url": "https://officialjp.com/" },
+  "publisher": { "@type": "Person", "name": "Joey Primiani" },
+  "isPartOf": { "@type": "Blog", "@id": "https://officialjp.com/work/blog/#blog", "name": "Writing · Joey Primiani" },
+  "about": ["Claude Code", "AI workflows", "Design Better Podcast", "AI stack", "Design tools"],
+  "citation": "https://designbetterpodcast.com/p/portfolio-club-using-claude-code"
+}
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  { "@type": "ListItem", "position": 1, "name": "Work", "item": "https://officialjp.com/work/" },
+  { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://officialjp.com/work/blog/" },
+  { "@type": "ListItem", "position": 3, "name": "My AI stack, on the Design Better Podcast", "item": "https://officialjp.com/work/blog/design-better-podcast.html" }
+] }
+</script>
+<link rel="icon" type="image/svg+xml" href="/work/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { fontFamily: { body: ['Inter','sans-serif'], display: ['"Instrument Serif"','serif'] }, colors: { bg:'hsl(var(--bg))', surface:'hsl(var(--surface))', 'text-primary':'hsl(var(--text))', muted:'hsl(var(--muted))', stroke:'hsl(var(--stroke))' } } } }
+</script>
+<style>
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+  a:focus-visible, button:focus-visible { outline: 2px solid #89AACC; outline-offset: 2px; border-radius: 3px; }
+  :root { --bg: 0 0% 4%; --surface: 0 0% 8%; --text: 0 0% 96%; --muted: 0 0% 53%; --stroke: 0 0% 12%; }
+  html[data-theme="light"] { --bg: 0 0% 98%; --surface: 0 0% 100%; --text: 0 0% 9%; --muted: 0 0% 40%; --stroke: 0 0% 88%; }
+  *,*::before,*::after { box-sizing:border-box; } html, body { margin:0; padding:0; }
+  body { font-family:'Inter',sans-serif; background:hsl(var(--bg)); color:hsl(var(--text)); -webkit-font-smoothing:antialiased; }
+  .font-display { font-family:'Instrument Serif', serif; }
+  .ring-btn { position:relative; isolation:isolate; }
+  .ring-btn::before { content:''; position:absolute; inset:-2px; border-radius:9999px; padding:2px; background:linear-gradient(90deg,#89AACC,#4E85BF,#89AACC); background-size:200% 200%; -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; opacity:0; transition:opacity .3s ease; z-index:-1; }
+  .ring-btn:hover::before { opacity:1; }
+  .accent-rule { background:linear-gradient(90deg,#89AACC 0%, transparent 100%); height:1px; }
+  .prose p { line-height:1.8; margin:0 0 1.3rem; font-size:1.075rem; color:hsl(var(--text) / 0.88); }
+  .prose a { color:#89AACC; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+  .prose a:hover { color:#4E85BF; }
+  #themeToggle svg { width:18px; height:18px; } #themeToggle .ico-moon { display:none; }
+  html[data-theme="light"] #themeToggle .ico-sun { display:none; } html[data-theme="light"] #themeToggle .ico-moon { display:inline; }
+</style>
+</head>
+<body>
+
+<nav class="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-6 px-4">
+  <div class="inline-flex items-center rounded-full backdrop-blur-md border border-white/10 px-2 py-2" style="background:hsl(var(--surface) / 0.85)">
+    <a href="/work/blog/" onclick="if(history.length>1){history.back();return false;}" class="text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 inline-flex items-center gap-2" style="color:hsl(var(--muted))" onmouseover="this.style.color='hsl(var(--text))'" onmouseout="this.style.color='hsl(var(--muted))'"><span aria-hidden="true">←</span> Back</a>
+    <div class="w-px h-5 mx-1 hidden sm:block" style="background:hsl(var(--stroke))"></div>
+    <a href="/work/blog/" class="text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2" style="background:hsl(var(--stroke) / 0.5); color:hsl(var(--text))">Writing</a>
+    <div class="w-px h-5 mx-1 hidden sm:block" style="background:hsl(var(--stroke))"></div>
+    <a href="mailto:jprimiani@gmail.com" class="ring-btn text-xs sm:text-sm rounded-full"><span class="relative inline-flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full backdrop-blur-md" style="background:hsl(var(--surface)); color:hsl(var(--text))">Say hi <span aria-hidden="true" class="hidden sm:inline">↗</span></span></a>
+    <button id="themeToggle" class="inline-flex ml-1 px-2" type="button" aria-label="Switch theme" style="color:hsl(var(--muted))">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main class="pt-32 md:pt-40 pb-20 px-6 md:px-10">
+  <article class="max-w-[680px] mx-auto">
+    <div class="text-xs uppercase tracking-[0.2em] mb-4" style="color:hsl(var(--muted))"><a href="/work/blog/" style="color:inherit">Writing</a> · July 15, 2026 · Talks</div>
+    <h1 class="font-display text-[clamp(2.1rem,7vw,3.25rem)] tracking-tight mb-6" style="line-height:1.12">My AI stack, on the Design Better Podcast</h1>
+    <div class="text-sm mb-10 pb-8" style="color:hsl(var(--muted)); border-bottom:1px solid hsl(var(--stroke))">By Joey Primiani</div>
+    <div class="prose">
+      <p>I joined Aarron Walter and Eli Woolery on the <a href="https://designbetterpodcast.com/p/portfolio-club-using-claude-code">Design Better Podcast</a> for a Portfolio Club session on using Claude Code. We spent the hour walking through my actual AI stack and the workflows I use to design and ship real products.</p>
+      <p>The short version of my setup: Claude Code is the center of it. I use it to prototype real product surfaces in code rather than mockups, and to build and ship the apps I make through Superfuture. Figma and Figma MCP bridge design and engineering. The rest is taste and iteration.</p>
+      <p>What I tried to get across is that working this way is not about replacing designers. It is about collapsing the distance between an idea and a working thing, so you spend your time on judgment instead of production. When building is cheap, taste is the whole game.</p>
+      <div class="not-prose my-10">
+        <a href="https://designbetterpodcast.com/p/portfolio-club-using-claude-code" class="flex items-center justify-between gap-4 rounded-2xl border p-5 no-underline" style="border-color:hsl(var(--stroke)); background:hsl(var(--surface))">
+          <div>
+            <div class="text-xs uppercase tracking-[0.18em] mb-1" style="color:hsl(var(--muted))">Design Better Podcast</div>
+            <div class="font-medium" style="color:hsl(var(--text))">Portfolio Club: Using Claude Code</div>
+            <div class="text-sm" style="color:hsl(var(--muted))">with Aarron Walter &amp; Eli Woolery</div>
+          </div>
+          <div class="shrink-0 text-sm" style="color:#89AACC">Listen ↗</div>
+        </a>
+      </div>
+    </div>
+    <div class="accent-rule mt-14 mb-8"></div>
+    <a href="/work/blog/" class="text-sm inline-flex items-center gap-2" style="color:hsl(var(--muted))" onmouseover="this.style.color='hsl(var(--text))'" onmouseout="this.style.color='hsl(var(--muted))'"><span aria-hidden="true">←</span> All writing</a>
+  </article>
+</main>
+
+<footer class="px-6 md:px-10 pb-10">
+  <div class="max-w-[680px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-8" style="border-top:1px solid hsl(var(--stroke))">
+    <div class="flex items-center gap-4 text-sm" style="color:hsl(var(--muted))">
+      <a href="/work/" class="hover:text-[color:hsl(var(--text))]">Work</a>
+      <a href="/work/blog/" class="hover:text-[color:hsl(var(--text))]">Writing</a>
+      <a href="https://x.com/jp" class="hover:text-[color:hsl(var(--text))]">Twitter</a>
+      <a href="https://www.figma.com/@jprimiani" class="hover:text-[color:hsl(var(--text))]">Figma</a>
+    </div>
+    <div class="text-xs uppercase tracking-[0.3em]" style="color:hsl(var(--muted))">© <span data-yyyy>2026</span> Joey Primiani</div>
+  </div>
+</footer>
+
+<script>
+  (function(){ var y=new Date().getFullYear(); document.querySelectorAll('[data-yyyy]').forEach(function(el){ el.textContent=y; }); })();
+  (function(){ var b=document.getElementById('themeToggle'); if(!b) return; b.addEventListener('click', function(){ var l=document.documentElement.getAttribute('data-theme')==='light'; if(l){document.documentElement.removeAttribute('data-theme');try{localStorage.setItem('jp-theme','dark');}catch(e){}}else{document.documentElement.setAttribute('data-theme','light');try{localStorage.setItem('jp-theme','light');}catch(e){}} }); })();
+</script>
+
+</body>
+</html>

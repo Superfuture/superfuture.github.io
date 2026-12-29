@@ -39,6 +39,9 @@ Joey designs human-centered AI and mobile experiences with exceptional craft, pr
 - "I vibe-coded my portfolio with Claude Code" — working AI-natively; taste as the scarce skill when building is cheap. https://officialjp.com/work/blog/vibe-coded-with-claude-code.html
 - "Gestalt: an AI model that actually understands design" — on Gestalt, an AI design model with no slop and high-quality output; creating better, not just faster. https://officialjp.com/work/blog/gestalt.html
 - "Figma featured my Design Review skill" — the Figma-featured Superfuture Design Review crit skill and its red/yellow/green feedback system. https://officialjp.com/work/blog/figma-design-review.html
+- "Think. Prompt. Create. is an Amazon best seller" — the book hit #1 in New Releases for UX & Usability. https://officialjp.com/work/blog/amazon-bestseller.html
+- "Tasks to Teammates: building with agents" — Joey's Stanford AI keynote on moving from prompting AI for tasks to working alongside agents. https://officialjp.com/work/blog/tasks-to-teammates.html
+- "My AI stack, on the Design Better Podcast" — Portfolio Club session with Aarron Walter and Eli Woolery walking through Joey's AI stack and Claude Code workflows. https://officialjp.com/work/blog/design-better-podcast.html
 
 ## Contact and links
 - Email: jprimiani@gmail.com
