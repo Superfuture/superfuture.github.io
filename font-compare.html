@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hero font compare · italic vs roman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<style>
+  :root{
+    --text: 220 15% 12%;
+    --muted: 220 10% 40%;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ font-family:'Inter',sans-serif; background:#0b0d12; color:#fff; }
+
+  .lab-bar{
+    position:sticky; top:0; z-index:50;
+    display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    padding:12px 20px; background:#0b0d12; border-bottom:1px solid rgba(255,255,255,.08);
+    font-size:13px;
+  }
+  .lab-bar b{ font-weight:600; letter-spacing:.04em; }
+  .lab-bar button{
+    font:inherit; color:#fff; background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.14); border-radius:999px;
+    padding:6px 14px; cursor:pointer; transition:.15s;
+  }
+  .lab-bar button.on{ background:#fff; color:#0b0d12; border-color:#fff; }
+  .lab-bar .sep{ opacity:.3; }
+
+  .pane{
+    position:relative; min-height:72vh; width:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:48px 24px; overflow:hidden;
+    /* soft pastoral-ish wash to echo the real hero */
+    background:
+      radial-gradient(120% 90% at 50% 0%, #eef5ec 0%, #e6efe8 35%, #dfeef0 70%, #f4f3ee 100%);
+    color:hsl(var(--text));
+  }
+  .pane::after{
+    content:''; position:absolute; inset:auto 0 0 0; height:140px;
+    background:linear-gradient(to top, #0b0d12, transparent); opacity:.0;
+  }
+  .label{
+    position:absolute; top:16px; left:50%; transform:translateX(-50%);
+    font-size:11px; letter-spacing:.3em; text-transform:uppercase;
+    color:hsl(var(--muted)); font-weight:600;
+  }
+
+  .kicker{ font-size:12px; letter-spacing:.3em; text-transform:uppercase; color:hsl(var(--muted)); margin-bottom:28px; }
+  .name{
+    font-family:'Instrument Serif', serif;
+    font-size:clamp(3rem, 11vw, 8.5rem);
+    line-height:1.05; letter-spacing:-.01em;
+    color:hsl(var(--text)); margin-bottom:22px;
+    padding-bottom:.12em;
+  }
+  .name.italic{ font-style:italic; }
+  .name.roman{ font-style:normal; }
+
+  .tagline{ font-size:clamp(1rem,2.2vw,1.25rem); margin-bottom:14px; color:hsl(var(--text) / .92); }
+  .tagline em{ font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; }
+  .sub{ font-size:clamp(.85rem,1.6vw,1rem); max-width:36rem; color:hsl(var(--muted)); line-height:1.5; }
+
+  .logos{ margin-top:48px; }
+  .logos .cap{ font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:hsl(var(--muted)); margin-bottom:16px; }
+  .logos .row{ display:flex; gap:22px; align-items:center; justify-content:center; flex-wrap:wrap; }
+  .logos .brand{ font-family:'Instrument Serif',serif; font-style:italic; font-size:1.5rem; color:hsl(var(--text) / .82); }
+  .logos .dot{ opacity:.3; }
+
+  /* dark mode toggle */
+  body.dark .pane{ background:radial-gradient(130% 100% at 50% -10%, #11131a 0%, #0b0d12 60%, #05060a 100%); color:#fff; --text:0 0% 100%; --muted:220 10% 60%; }
+  body.dark .pane::after{ opacity:1; }
+
+  /* stack vs split */
+  .wrap.split{ display:grid; grid-template-columns:1fr 1fr; }
+  .wrap.split .pane{ border-right:1px solid rgba(0,0,0,.06); }
+  @media(max-width:900px){ .wrap.split{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+  <div class="lab-bar">
+    <b>Hero font A/B</b>
+    <span class="sep">|</span>
+    <span>name cut:</span>
+    <button id="btn-both" class="on" onclick="setView('split')">Both</button>
+    <button id="btn-italic" onclick="setView('italic')">Italic only</button>
+    <button id="btn-roman" onclick="setView('roman')">Roman only</button>
+    <span class="sep">|</span>
+    <button id="btn-dark" onclick="toggleDark()">Dark bg</button>
+    <span class="sep">|</span>
+    <span style="opacity:.6">italic = current &nbsp;·&nbsp; roman = Skywalker style</span>
+  </div>
+
+  <div class="wrap split" id="wrap">
+    <!-- ITALIC (current) -->
+    <section class="pane" data-variant="italic">
+      <div class="label">Italic — your current</div>
+      <div class="kicker">Portfolio '26</div>
+      <h1 class="name italic">Joey Primiani</h1>
+      <p class="tagline">A <em>Builder</em> based in the Bay Area.</p>
+      <p class="sub">Designing human-centered AI &amp; mobile experiences with exceptional craft, thoughtful product judgment and systems thinking.</p>
+      <div class="logos">
+        <div class="cap">Built products you love at scale</div>
+        <div class="row">
+          <span class="brand">Google&nbsp;X</span><span class="dot">·</span>
+          <span class="brand">Wing</span><span class="dot">·</span>
+          <span class="brand">Intuit</span><span class="dot">·</span>
+          <span class="brand">Lady&nbsp;Gaga</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROMAN (skywalker style) -->
+    <section class="pane" data-variant="roman">
+      <div class="label">Roman — Skywalker style</div>
+      <div class="kicker">Portfolio '26</div>
+      <h1 class="name roman">Joey Primiani</h1>
+      <p class="tagline">A <em>Builder</em> based in the Bay Area.</p>
+      <p class="sub">Designing human-centered AI &amp; mobile experiences with exceptional craft, thoughtful product judgment and systems thinking.</p>
+      <div class="logos">
+        <div class="cap">Built products you love at scale</div>
+        <div class="row">
+          <span class="brand">Google&nbsp;X</span><span class="dot">·</span>
+          <span class="brand">Wing</span><span class="dot">·</span>
+          <span class="brand">Intuit</span><span class="dot">·</span>
+          <span class="brand">Lady&nbsp;Gaga</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+<script>
+  const wrap = document.getElementById('wrap');
+  const panes = [...document.querySelectorAll('.pane')];
+  function setBtn(id){ ['both','italic','roman'].forEach(k=>document.getElementById('btn-'+k).classList.toggle('on', k===id)); }
+  function setView(v){
+    if(v==='split'){ wrap.classList.add('split'); panes.forEach(p=>p.style.display=''); setBtn('both'); return; }
+    wrap.classList.remove('split');
+    panes.forEach(p=> p.style.display = (p.dataset.variant===v)?'':'none');
+    setBtn(v);
+  }
+  function toggleDark(){
+    document.body.classList.toggle('dark');
+    document.getElementById('btn-dark').classList.toggle('on');
+  }
+</script>
+</body>
+</html>

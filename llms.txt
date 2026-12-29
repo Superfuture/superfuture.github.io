@@ -1,6 +1,6 @@
 # Joey Primiani
 
-> Joey Primiani is an award-winning AI product designer and creative entrepreneur with 15+ years designing AI-native and mobile systems. He is a Senior Product Designer at LinkedIn, a Forbes 30 Under 30 honoree and Cannes Gold Lion winner, a named inventor on US Patent 8,869,068, and the author of the book "Think. Prompt. Create." He is based in the San Francisco Bay Area.
+> Joey Primiani is an award-winning AI product designer and creative entrepreneur with 15+ years designing AI-native and mobile systems. He is a Senior Product Designer at LinkedIn, a Forbes 30 Under 30 honoree and Cannes Gold Lion winner, a named inventor on US Patent 8,869,068, and the author of the book "Think. Prompt. Create." He is based in Los Angeles, California.
 
 Joey designs human-centered AI and mobile experiences with exceptional craft, product judgment, and systems thinking. He works AI-natively: prototyping real, opinionated product surfaces with Claude Code in hours rather than weeks. His portfolio site (officialjp.com) was itself vibe-coded with Claude Code. He is open to Senior through Principal product design roles at AI-first companies, and is especially drawn to frontier AI work where design makes powerful models genuinely useful and human.
 
