@@ -34,15 +34,15 @@ Joey designs human-centered AI and mobile experiences with exceptional craft, pr
 - Founding-era LinkedIn iOS (2010 to 2012); re-architected LinkedIn for the touch era, scaled to 200M+ members.
 - Founder of Superfuture mobile studios.
 
-## Writing (officialjp.com/work/writing.html)
-- "Designing for non-deterministic systems" — why AI product design differs from deterministic software: designing for probabilistic outputs, legibility, correction loops, and restraint.
-- "I vibe-coded my portfolio with Claude Code" — working AI-natively; taste as the scarce skill when building is cheap.
-- "Figma featured my Design Review skill" — the Figma-featured Superfuture Design Review crit skill and its red/yellow/green feedback system.
+## Writing / blog (officialjp.com/work/blog/ — also joeyprimiani.com/blog)
+- "Designing for non-deterministic systems" — why AI product design differs from deterministic software: designing for probabilistic outputs, legibility, correction loops, and restraint. https://officialjp.com/work/blog/non-deterministic-systems.html
+- "I vibe-coded my portfolio with Claude Code" — working AI-natively; taste as the scarce skill when building is cheap. https://officialjp.com/work/blog/vibe-coded-with-claude-code.html
+- "Figma featured my Design Review skill" — the Figma-featured Superfuture Design Review crit skill and its red/yellow/green feedback system. https://officialjp.com/work/blog/figma-design-review.html
 
 ## Contact and links
 - Email: jprimiani@gmail.com
 - Website: https://officialjp.com
-- Writing: https://officialjp.com/work/writing.html
+- Writing / blog: https://officialjp.com/work/blog/ (also joeyprimiani.com/blog)
 - Figma: https://www.figma.com/@jprimiani
 - Resume: https://officialjp.com/work/resume.html
 - LinkedIn: https://www.linkedin.com/in/jprim
