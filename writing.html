@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script>
+  /* Shared theme (key: jp-theme): touch/mobile devices always follow the OS;
+     on desktop a saved choice wins, otherwise follow the OS. */
+  try {
+    var jpMM = window.matchMedia;
+    var jpMobile = !!(jpMM && jpMM('(hover: none) and (pointer: coarse)').matches);
+    var jpOSLight = !!(jpMM && jpMM('(prefers-color-scheme: light)').matches);
+    var jpSaved = localStorage.getItem('jp-theme');
+    var jpLight = (jpSaved === 'light' || (jpSaved !== 'dark' && jpOSLight));
+    if (jpLight) document.documentElement.setAttribute('data-theme','light');
+  } catch(e){}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Writing, Joey Primiani</title>
+<meta name="description" content="Writing by Joey Primiani on AI product design: designing for non-deterministic and multimodal systems, shipping real products with Claude Code, and the Superfuture Design Review skill featured by Figma.">
+<meta name="author" content="Joey Primiani">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://officialjp.com/work/writing.html">
+<meta property="og:type" content="blog">
+<meta property="og:site_name" content="Joey Primiani">
+<meta property="og:title" content="Writing · Joey Primiani">
+<meta property="og:description" content="Notes on AI product design: non-deterministic systems, shipping with Claude Code, and the Figma-featured Superfuture Design Review skill.">
+<meta property="og:url" content="https://officialjp.com/work/writing.html">
+<meta property="og:image" content="https://officialjp.com/work/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@jp">
+<meta name="twitter:title" content="Writing · Joey Primiani">
+<meta name="twitter:description" content="Notes on AI product design from one of Silicon Valley's most recognized AI product designers.">
+<meta name="twitter:image" content="https://officialjp.com/work/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": "https://officialjp.com/work/writing.html#blog",
+  "name": "Writing · Joey Primiani",
+  "url": "https://officialjp.com/work/writing.html",
+  "inLanguage": "en",
+  "description": "Writing by Joey Primiani on AI product design, non-deterministic and multimodal systems, and shipping real products with Claude Code.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://officialjp.com/#joey",
+    "name": "Joey Primiani",
+    "url": "https://officialjp.com/",
+    "jobTitle": "Senior AI Product Designer",
+    "sameAs": ["https://www.linkedin.com/in/jprim", "https://x.com/jp", "https://www.figma.com/@jprimiani", "https://instagram.com/officialjp"]
+  },
+  "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Designing for non-deterministic systems",
+      "url": "https://officialjp.com/work/writing.html#non-deterministic-systems",
+      "mainEntityOfPage": "https://officialjp.com/work/writing.html#non-deterministic-systems",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": { "@type": "Person", "name": "Joey Primiani", "url": "https://officialjp.com/" },
+      "publisher": { "@type": "Person", "name": "Joey Primiani" },
+      "about": ["AI product design", "Non-deterministic systems", "Multimodal AI", "Human-AI interaction", "Designing for probabilistic model outputs"]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "I vibe-coded my portfolio with Claude Code",
+      "url": "https://officialjp.com/work/writing.html#vibe-coded-with-claude-code",
+      "mainEntityOfPage": "https://officialjp.com/work/writing.html#vibe-coded-with-claude-code",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "author": { "@type": "Person", "name": "Joey Primiani", "url": "https://officialjp.com/" },
+      "publisher": { "@type": "Person", "name": "Joey Primiani" },
+      "about": ["Claude Code", "AI-native design", "Rapid prototyping", "Vibe coding", "Design engineering"]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Figma featured my Design Review skill",
+      "url": "https://officialjp.com/work/writing.html#figma-design-review",
+      "mainEntityOfPage": "https://officialjp.com/work/writing.html#figma-design-review",
+      "datePublished": "2026-08-13",
+      "dateModified": "2026-08-13",
+      "author": { "@type": "Person", "name": "Joey Primiani", "url": "https://officialjp.com/" },
+      "publisher": { "@type": "Person", "name": "Joey Primiani" },
+      "about": ["Figma", "Design Review", "Superfuture", "AI design tools", "Design critique"],
+      "citation": "https://www.figma.com/blog/try-these-10-skills-and-show-off-your-own/"
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      fontFamily: { body: ['Inter','sans-serif'], display: ['"Instrument Serif"','serif'] },
+      colors: { bg: 'hsl(var(--bg))', surface: 'hsl(var(--surface))', 'text-primary': 'hsl(var(--text))', muted: 'hsl(var(--muted))', stroke: 'hsl(var(--stroke))' }
+    } }
+  }
+</script>
+<style>
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+  a:focus-visible, button:focus-visible { outline: 2px solid #89AACC; outline-offset: 2px; border-radius: 3px; }
+  :root { --bg: 0 0% 4%; --surface: 0 0% 8%; --text: 0 0% 96%; --muted: 0 0% 53%; --stroke: 0 0% 12%; }
+  html[data-theme="light"] { --bg: 0 0% 98%; --surface: 0 0% 100%; --text: 0 0% 9%; --muted: 0 0% 40%; --stroke: 0 0% 88%; }
+  *,*::before,*::after { box-sizing:border-box; }
+  html, body { margin:0; padding:0; }
+  body { font-family:'Inter',sans-serif; background:hsl(var(--bg)); color:hsl(var(--text)); -webkit-font-smoothing:antialiased; }
+  .font-display { font-family:'Instrument Serif', serif; }
+  .ring-btn { position:relative; isolation:isolate; }
+  .ring-btn::before {
+    content:''; position:absolute; inset:-2px; border-radius:9999px; padding:2px;
+    background:linear-gradient(90deg,#89AACC,#4E85BF,#89AACC); background-size:200% 200%;
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude; opacity:0; transition:opacity .3s ease; z-index:-1;
+  }
+  .ring-btn:hover::before { opacity:1; }
+  .accent-rule { background:linear-gradient(90deg,#89AACC 0%, transparent 100%); height:1px; }
+  .prose p { line-height:1.75; margin:0 0 1.15rem; color:hsl(var(--text) / 0.86); }
+  .prose a { color:#89AACC; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+  .prose a:hover { color:#4E85BF; }
+  .reveal { opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity:1; transform:translateY(0); }
+  #themeToggle svg { width:18px; height:18px; }
+  #themeToggle .ico-moon { display:none; }
+  html[data-theme="light"] #themeToggle .ico-sun { display:none; }
+  html[data-theme="light"] #themeToggle .ico-moon { display:inline; }
+</style>
+</head>
+<body>
+
+<nav class="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-6 px-4">
+  <div class="inline-flex items-center rounded-full backdrop-blur-md border border-white/10 px-2 py-2" style="background:hsl(var(--surface) / 0.85)">
+    <a href="/work/" class="text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2 inline-flex items-center gap-2"
+       style="color:hsl(var(--muted))" onmouseover="this.style.color='hsl(var(--text))'" onmouseout="this.style.color='hsl(var(--muted))'">
+      <span aria-hidden="true">←</span> All work
+    </a>
+    <div class="w-px h-5 mx-1 hidden sm:block" style="background:hsl(var(--stroke))"></div>
+    <span class="text-xs sm:text-sm rounded-full px-3 sm:px-4 py-1.5 sm:py-2" style="background:hsl(var(--stroke) / 0.5); color:hsl(var(--text))">Writing</span>
+    <div class="w-px h-5 mx-1 hidden sm:block" style="background:hsl(var(--stroke))"></div>
+    <a href="mailto:jprimiani@gmail.com" class="ring-btn text-xs sm:text-sm rounded-full">
+      <span class="relative inline-flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full backdrop-blur-md" style="background:hsl(var(--surface)); color:hsl(var(--text))">
+        Say hi <span aria-hidden="true" class="hidden sm:inline">↗</span>
+      </span>
+    </a>
+    <button id="themeToggle" class="inline-flex ml-1 px-2" type="button" aria-label="Switch between Earth and Space themes" title="Earth / Space" style="color:hsl(var(--muted))">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main class="pt-32 md:pt-40 pb-24 px-6 md:px-10">
+  <div class="max-w-[720px] mx-auto">
+
+    <header class="mb-14 md:mb-20">
+      <div class="text-xs uppercase tracking-[0.3em] mb-5" style="color:hsl(var(--muted))">Writing</div>
+      <h1 class="font-display text-[clamp(2.4rem,9vw,4rem)] tracking-tight" style="line-height:1.1">Notes on designing AI.</h1>
+      <p class="mt-5 text-lg" style="color:hsl(var(--text) / 0.7); max-width:34rem">Short pieces on building AI-native products: non-deterministic systems, craft at the frontier, and shipping real software with Claude Code.</p>
+      <div class="accent-rule mt-8"></div>
+    </header>
+
+    <article id="non-deterministic-systems" class="reveal mb-16 md:mb-24">
+      <div class="text-xs uppercase tracking-[0.2em] mb-3" style="color:hsl(var(--muted))">December 29, 2026</div>
+      <h2 class="font-display text-3xl md:text-4xl mb-5" style="line-height:1.15">Designing for non-deterministic systems</h2>
+      <div class="prose">
+        <p>For most of software history, design assumed determinism. The same input produced the same screen. You could draw every state, because there was a finite set of them. AI breaks that assumption at the root. Give a model the same prompt twice and you can get two different answers, both reasonable, neither one you drew.</p>
+        <p>That is the real shift, and it is a design problem before it is an engineering one. When the system is probabilistic, the interface has to do new jobs. It has to set honest expectations about what the model can and cannot do. It has to make the model's output legible enough that a person can trust it or catch it when it is wrong. And it has to fail gracefully, because sometimes it will be wrong, and a confident wrong answer is worse than a humble one.</p>
+        <p>I think about three things constantly. First, legibility: can the person tell what just happened and why. Second, correction: when the model misses, how cheaply can the person steer it back, because the loop between intent and result is the whole product. Third, restraint: a non-deterministic system should know when to speak and when to stay out of the way. The best AI products do not feel like slot machines. They feel like a collaborator who is good at their job and knows when to be quiet.</p>
+        <p>None of this is theoretical for me. Every app I ship through <a href="https://superfuturelabs.com">Superfuture</a> is a small experiment in making a probabilistic system feel trustworthy and calm. The craft that used to go into pixels now also goes into uncertainty, latency, and recovery. That is the work, and it is the most interesting design work of this decade.</p>
+      </div>
+    </article>
+
+    <article id="vibe-coded-with-claude-code" class="reveal mb-16 md:mb-24">
+      <div class="text-xs uppercase tracking-[0.2em] mb-3" style="color:hsl(var(--muted))">December 15, 2026</div>
+      <h2 class="font-display text-3xl md:text-4xl mb-5" style="line-height:1.15">I vibe-coded my portfolio with Claude Code</h2>
+      <div class="prose">
+        <p>This site was not designed in Figma and handed to an engineer. I built it in conversation with <a href="https://claude.com/claude-code">Claude Code</a>, describing what I wanted and shaping it in real code, in hours instead of weeks. The same is true of most of the apps I ship: PRISM, Conjure, Blitz, and the rest were prototyped and refined the same way.</p>
+        <p>Working AI-natively changed how I design. The cost of trying an idea dropped close to zero, so I try more of them. I can hold taste and engineering in the same motion instead of throwing work over a wall and waiting. A rough but real prototype beats a perfect mockup, because you learn things from something you can actually use that you can never learn from a picture of it.</p>
+        <p>It also changed what I value in a design. When you can build anything quickly, the scarce thing is judgment: knowing which version is right, where to add friction and where to remove it, when a product should ask for attention and when it should disappear. The tool makes you faster. Taste is still the whole game.</p>
+        <p>I wrote a short book about this way of working, <a href="https://books.officialjp.com">Think. Prompt. Create.</a>, because I think it is the most important shift in how software gets made in my lifetime, and most designers have not felt it yet.</p>
+      </div>
+    </article>
+
+    <article id="figma-design-review" class="reveal mb-16 md:mb-24">
+      <div class="text-xs uppercase tracking-[0.2em] mb-3" style="color:hsl(var(--muted))">August 13, 2026</div>
+      <h2 class="font-display text-3xl md:text-4xl mb-5" style="line-height:1.15">Figma featured my Design Review skill</h2>
+      <div class="prose">
+        <p>Figma included my <a href="https://www.figma.com/community/skill/65434/superfuture-design-review">Superfuture Design Review</a> skill in its roundup, <a href="https://www.figma.com/blog/try-these-10-skills-and-show-off-your-own/">"Try these 10 skills—and show off your own."</a> The skill gives any file a real crit: it reviews the work against UX heuristics, accessibility standards, visual hierarchy, interaction design, and product thinking.</p>
+        <p>The part I care about most is how it delivers the feedback. It uses a simple traffic-light system. Red for blockers, the things you cannot ship. Yellow for recommended fixes. Green for what is already working, because good critique names what to keep, not just what to change. The goal was to make the kind of review a strong design lead gives, available to anyone, instantly, without the ego.</p>
+        <p>It came out of a belief I keep coming back to: AI is most useful when it raises the floor on craft. A junior designer should be able to get a senior-level read on their work in seconds. Having Figma put it in front of their whole community was a real honor, and a sign that this is where design tooling is going.</p>
+      </div>
+    </article>
+
+    <section class="reveal pt-4">
+      <div class="accent-rule mb-8"></div>
+      <div class="text-xs uppercase tracking-[0.3em] mb-5" style="color:hsl(var(--muted))">Elsewhere</div>
+      <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+        <a href="https://www.figma.com/@jprimiani" class="inline-flex items-center gap-1" style="color:hsl(var(--text) / 0.8)">Figma <span aria-hidden="true">↗</span></a>
+        <a href="https://instagram.com/officialjp" class="inline-flex items-center gap-1" style="color:hsl(var(--text) / 0.8)">Instagram <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/jprim" class="inline-flex items-center gap-1" style="color:hsl(var(--text) / 0.8)">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://x.com/jp" class="inline-flex items-center gap-1" style="color:hsl(var(--text) / 0.8)">X <span aria-hidden="true">↗</span></a>
+        <a href="https://books.officialjp.com" class="inline-flex items-center gap-1" style="color:hsl(var(--text) / 0.8)">Think. Prompt. Create. <span aria-hidden="true">↗</span></a>
+        <a href="https://superfuturelabs.com" class="inline-flex items-center gap-1" style="color:hsl(var(--text) / 0.8)">Superfuture <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="px-6 md:px-10 pb-10">
+  <div class="max-w-[720px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-8" style="border-top:1px solid hsl(var(--stroke))">
+    <div class="flex items-center gap-4 text-sm" style="color:hsl(var(--muted))">
+      <a href="/work/" class="hover:text-[color:hsl(var(--text))]">Work</a>
+      <a href="https://x.com/jp" class="hover:text-[color:hsl(var(--text))]">Twitter</a>
+      <a href="https://www.linkedin.com/in/jprim" class="hover:text-[color:hsl(var(--text))]">LinkedIn</a>
+      <a href="https://www.figma.com/@jprimiani" class="hover:text-[color:hsl(var(--text))]">Figma</a>
+    </div>
+    <div class="text-xs uppercase tracking-[0.3em]" style="color:hsl(var(--muted))">© <span data-yyyy>2026</span> Joey Primiani</div>
+  </div>
+</footer>
+
+<script>
+  // Auto-roll the footer year.
+  (function(){ var y = new Date().getFullYear(); document.querySelectorAll('[data-yyyy]').forEach(function(el){ el.textContent = y; }); })();
+
+  // Theme toggle (shared jp-theme key with the rest of the site).
+  (function(){
+    var btn = document.getElementById('themeToggle'); if (!btn) return;
+    btn.addEventListener('click', function(){
+      var light = document.documentElement.getAttribute('data-theme') === 'light';
+      if (light) { document.documentElement.removeAttribute('data-theme'); try{localStorage.setItem('jp-theme','dark');}catch(e){} }
+      else { document.documentElement.setAttribute('data-theme','light'); try{localStorage.setItem('jp-theme','light');}catch(e){} }
+    });
+  })();
+
+  // Reveal on scroll.
+  (function(){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold:0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>

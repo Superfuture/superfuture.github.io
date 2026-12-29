@@ -24,6 +24,7 @@ Joey designs human-centered AI and mobile experiences with exceptional craft, pr
 - Webby Award
 - US Patent 8,869,068 (Content sharing application utilizing radial menus)
 - Fast Company Design Top 12 Interface Designs of the Year
+- Figma featured his "Superfuture Design Review" skill in "Try these 10 skills" (figma.com, Aug 2026), crediting "Joey Primiani from Superfuture". The skill gives any file a senior-level crit against UX heuristics, accessibility, visual hierarchy, interaction design, and product thinking.
 
 ## Book
 - "Think. Prompt. Create." (out April 2026): AI amplifies human creativity rather than replacing it. A playbook for anyone with an idea and the drive to build it. https://www.amazon.com/dp/B0GWN497PW
@@ -33,9 +34,16 @@ Joey designs human-centered AI and mobile experiences with exceptional craft, pr
 - Founding-era LinkedIn iOS (2010 to 2012); re-architected LinkedIn for the touch era, scaled to 200M+ members.
 - Founder of Superfuture mobile studios.
 
+## Writing (officialjp.com/work/writing.html)
+- "Designing for non-deterministic systems" — why AI product design differs from deterministic software: designing for probabilistic outputs, legibility, correction loops, and restraint.
+- "I vibe-coded my portfolio with Claude Code" — working AI-natively; taste as the scarce skill when building is cheap.
+- "Figma featured my Design Review skill" — the Figma-featured Superfuture Design Review crit skill and its red/yellow/green feedback system.
+
 ## Contact and links
 - Email: jprimiani@gmail.com
 - Website: https://officialjp.com
+- Writing: https://officialjp.com/work/writing.html
+- Figma: https://www.figma.com/@jprimiani
 - Resume: https://officialjp.com/work/resume.html
 - LinkedIn: https://www.linkedin.com/in/jprim
 - X (Twitter): https://x.com/jp
