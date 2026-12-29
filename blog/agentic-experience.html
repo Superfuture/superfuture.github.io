@@ -78,15 +78,14 @@
   #themeToggle svg { width:18px; height:18px; } #themeToggle .ico-moon { display:none; }
   html[data-theme="light"] #themeToggle .ico-sun { display:none; } html[data-theme="light"] #themeToggle .ico-moon { display:inline; }
 .blog-bolt{color:#f5f5f5}html[data-theme="light"] .blog-bolt{color:#0a0a0a}
-  .agentlbl{ font-family:Inter,sans-serif; font-size:11px; letter-spacing:0.18em; fill:hsl(var(--muted)); }
-  .agentor{ font-family:'Instrument Serif',serif; font-style:italic; font-size:20px; fill:hsl(var(--muted)); }
   .agentfig .dotmain{ fill:#89AACC; }
-  .agentfig .sat{ fill:hsl(var(--text) / 0.5); }
-  .agentfig .orbit{ transform-box:fill-box; transform-origin:center; animation:agentorbit 12s linear infinite; }
+  .agentfig .sat{ fill:hsl(var(--text) / 0.5); animation:agentsat 1.9s ease-in infinite; }
+  .agentfig .beams line{ stroke-dasharray:5 150; animation:agentbeam 1.9s ease-in infinite; }
   .agentfig .halo{ fill:#89AACC; transform-box:fill-box; transform-origin:center; animation:agentpulse 2.6s ease-out infinite; }
-  @keyframes agentorbit{ to { transform:rotate(360deg); } }
+  @keyframes agentbeam{ 0%{ stroke-dashoffset:9; opacity:0 } 18%{ opacity:1 } 82%{ opacity:1 } 100%{ stroke-dashoffset:-52; opacity:0 } }
+  @keyframes agentsat{ 0%,72%{ opacity:.42 } 88%{ opacity:1 } 100%{ opacity:.42 } }
   @keyframes agentpulse{ 0%{ transform:scale(1); opacity:.45 } 70%{ transform:scale(2.6); opacity:0 } 100%{ opacity:0 } }
-  @media (prefers-reduced-motion:reduce){ .agentfig .orbit, .agentfig .halo{ animation:none } }
+  @media (prefers-reduced-motion:reduce){ .agentfig .beams line, .agentfig .sat, .agentfig .halo{ animation:none } }
 </style>
 </head>
 <body>
@@ -117,12 +116,10 @@
           <circle class="halo" cx="110" cy="100" r="12"/>
           <circle cx="110" cy="100" r="11" class="dotmain"/>
           <g transform="translate(410 100)">
-            <g class="orbit">
-              <circle cx="0" cy="-46" r="5" class="sat"/><circle cx="33" cy="-33" r="5" class="sat"/>
-              <circle cx="46" cy="0" r="5" class="sat"/><circle cx="33" cy="33" r="5" class="sat"/>
-              <circle cx="0" cy="46" r="5" class="sat"/><circle cx="-33" cy="33" r="5" class="sat"/>
-              <circle cx="-46" cy="0" r="5" class="sat"/><circle cx="-33" cy="-33" r="5" class="sat"/>
+            <g class="beams" stroke="#89AACC" stroke-width="1.5" fill="none" stroke-linecap="round">
+              <line x1="0" y1="0" x2="0" y2="-46"/><line x1="0" y1="0" x2="33" y2="-33"/><line x1="0" y1="0" x2="46" y2="0"/><line x1="0" y1="0" x2="33" y2="33"/><line x1="0" y1="0" x2="0" y2="46"/><line x1="0" y1="0" x2="-33" y2="33"/><line x1="0" y1="0" x2="-46" y2="0"/><line x1="0" y1="0" x2="-33" y2="-33"/>
             </g>
+            <circle cx="0" cy="-46" r="5" class="sat"/><circle cx="33" cy="-33" r="5" class="sat"/><circle cx="46" cy="0" r="5" class="sat"/><circle cx="33" cy="33" r="5" class="sat"/><circle cx="0" cy="46" r="5" class="sat"/><circle cx="-33" cy="33" r="5" class="sat"/><circle cx="-46" cy="0" r="5" class="sat"/><circle cx="-33" cy="-33" r="5" class="sat"/>
             <circle cx="0" cy="0" r="9" class="dotmain"/>
           </g>
         </svg>
