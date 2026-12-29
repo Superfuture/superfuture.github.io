@@ -85,9 +85,9 @@
   .agentfig .manyhub{ fill:hsl(var(--text) / 0.52); }
   .agentfig .hubglow{ fill:hsl(var(--text) / 0.08); }
   .agentfig .sat{ fill:hsl(var(--text) / 0.5); animation:agentsat 2s ease-in infinite; }
-  .agentfig .beams line{ stroke-dasharray:5 150; animation:agentbeam 2s ease-in infinite; }
+  .agentfig .beams line{ stroke-dasharray:6 160; animation:agentbeam 2s ease-in infinite; }
   .agentfig .halo{ fill:#89AACC; transform-box:fill-box; transform-origin:center; animation:agentpulse 2s ease-out infinite; }
-  @keyframes agentbeam{ 0%{ stroke-dashoffset:9; opacity:0 } 18%{ opacity:1 } 80%{ opacity:1 } 100%{ stroke-dashoffset:-50; opacity:0 } }
+  @keyframes agentbeam{ 0%{ stroke-dashoffset:10; opacity:0 } 18%{ opacity:1 } 80%{ opacity:1 } 100%{ stroke-dashoffset:-58; opacity:0 } }
   @keyframes agentsat{ 0%,74%{ opacity:.42 } 90%{ opacity:1 } 100%{ opacity:.42 } }
   @keyframes agentpulse{ 0%,55%{ transform:scale(.8); opacity:0 } 72%{ opacity:.5 } 100%{ transform:scale(2.3); opacity:0 } }
   @media (prefers-reduced-motion:reduce){ .agentfig .beams line, .agentfig .sat, .agentfig .halo{ animation:none } }
@@ -117,16 +117,16 @@
     <h1 class="font-display text-[clamp(2.1rem,7vw,3.25rem)] tracking-tight mb-6" style="line-height:1.12">One agent, or a thousand?</h1>
     <div class="text-sm mb-10 pb-8" style="color:hsl(var(--muted)); border-bottom:1px solid hsl(var(--stroke))">By Joey Primiani</div>
       <figure class="agentfig not-prose mb-12 mt-3" aria-hidden="true">
-        <svg viewBox="0 0 640 210" width="100%" style="max-width:620px;display:block;margin:0 auto">
-          <g transform="translate(150 86)"><circle cx="0" cy="-44" r="5" class="many"/><circle cx="31" cy="-31" r="5" class="many"/><circle cx="44" cy="0" r="5" class="many"/><circle cx="31" cy="31" r="5" class="many"/><circle cx="0" cy="44" r="5" class="many"/><circle cx="-31" cy="31" r="5" class="many"/><circle cx="-44" cy="0" r="5" class="many"/><circle cx="-31" cy="-31" r="5" class="many"/><circle cx="0" cy="0" r="10" class="manyhub"/></g>
+        <svg viewBox="0 0 640 200" width="100%" style="max-width:680px;display:block;margin:0 auto">
+          <g transform="translate(150 80)"><circle cx="0" cy="-52" r="6" class="many"/><circle cx="37" cy="-37" r="6" class="many"/><circle cx="52" cy="0" r="6" class="many"/><circle cx="37" cy="37" r="6" class="many"/><circle cx="0" cy="52" r="6" class="many"/><circle cx="-37" cy="37" r="6" class="many"/><circle cx="-52" cy="0" r="6" class="many"/><circle cx="-37" cy="-37" r="6" class="many"/><circle cx="0" cy="0" r="12" class="manyhub"/></g>
           <text x="150" y="180" text-anchor="middle" class="agentlbl2">Managing many</text>
-          <g transform="translate(490 86)">
-            <g class="conns" stroke="#89AACC" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="2.5 4"><line x1="0" y1="0" x2="0" y2="-44"/><line x1="0" y1="0" x2="31" y2="-31"/><line x1="0" y1="0" x2="44" y2="0"/><line x1="0" y1="0" x2="31" y2="31"/><line x1="0" y1="0" x2="0" y2="44"/><line x1="0" y1="0" x2="-31" y2="31"/><line x1="0" y1="0" x2="-44" y2="0"/><line x1="0" y1="0" x2="-31" y2="-31"/></g>
-            <g class="beams" stroke="#89AACC" stroke-width="2" fill="none" stroke-linecap="round"><line x1="0" y1="0" x2="0" y2="-44"/><line x1="0" y1="0" x2="31" y2="-31"/><line x1="0" y1="0" x2="44" y2="0"/><line x1="0" y1="0" x2="31" y2="31"/><line x1="0" y1="0" x2="0" y2="44"/><line x1="0" y1="0" x2="-31" y2="31"/><line x1="0" y1="0" x2="-44" y2="0"/><line x1="0" y1="0" x2="-31" y2="-31"/></g>
-            <circle cx="0" cy="-44" r="5" class="sat"/><circle cx="31" cy="-31" r="5" class="sat"/><circle cx="44" cy="0" r="5" class="sat"/><circle cx="31" cy="31" r="5" class="sat"/><circle cx="0" cy="44" r="5" class="sat"/><circle cx="-31" cy="31" r="5" class="sat"/><circle cx="-44" cy="0" r="5" class="sat"/><circle cx="-31" cy="-31" r="5" class="sat"/>
-            <circle cx="0" cy="0" r="22" class="hubglow"/>
-            <circle class="halo" cx="0" cy="0" r="13"/>
-            <circle cx="0" cy="0" r="10" class="dotmain"/>
+          <g transform="translate(490 80)">
+            <g class="conns" stroke="#89AACC" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="2.5 4"><line x1="0" y1="0" x2="0" y2="-52"/><line x1="0" y1="0" x2="37" y2="-37"/><line x1="0" y1="0" x2="52" y2="0"/><line x1="0" y1="0" x2="37" y2="37"/><line x1="0" y1="0" x2="0" y2="52"/><line x1="0" y1="0" x2="-37" y2="37"/><line x1="0" y1="0" x2="-52" y2="0"/><line x1="0" y1="0" x2="-37" y2="-37"/></g>
+            <g class="beams" stroke="#89AACC" stroke-width="2.2" fill="none" stroke-linecap="round"><line x1="0" y1="0" x2="0" y2="-52"/><line x1="0" y1="0" x2="37" y2="-37"/><line x1="0" y1="0" x2="52" y2="0"/><line x1="0" y1="0" x2="37" y2="37"/><line x1="0" y1="0" x2="0" y2="52"/><line x1="0" y1="0" x2="-37" y2="37"/><line x1="0" y1="0" x2="-52" y2="0"/><line x1="0" y1="0" x2="-37" y2="-37"/></g>
+            <circle cx="0" cy="-52" r="6" class="sat"/><circle cx="37" cy="-37" r="6" class="sat"/><circle cx="52" cy="0" r="6" class="sat"/><circle cx="37" cy="37" r="6" class="sat"/><circle cx="0" cy="52" r="6" class="sat"/><circle cx="-37" cy="37" r="6" class="sat"/><circle cx="-52" cy="0" r="6" class="sat"/><circle cx="-37" cy="-37" r="6" class="sat"/>
+            <circle cx="0" cy="0" r="26" class="hubglow"/>
+            <circle class="halo" cx="0" cy="0" r="15"/>
+            <circle cx="0" cy="0" r="12" class="dotmain"/>
           </g>
           <text x="490" y="180" text-anchor="middle" class="agentlbl2">Connecting with one</text>
         </svg>
