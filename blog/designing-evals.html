@@ -114,7 +114,7 @@
   @media(prefers-reduced-motion:reduce){ .evalfig .sfill{ animation:none; transform:scaleX(1) } }
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a design eval?", "acceptedAnswer": {"@type": "Answer", "text": "A design eval is a standard for judging design quality that is precise and repeatable enough that another evaluator, or an AI model, reaches the same verdict. A critique voices one person's judgment. An eval makes that judgment measurable, repeatable and scalable so it can be applied to thousands of AI-generated screens."}}, {"@type": "Question", "name": "How is a design eval different from a design critique?", "acceptedAnswer": {"@type": "Answer", "text": "A critique exercises judgment about a single screen. An eval defines what correct means in a form others can reproduce: each finding pairs an observation with evidence, user impact, severity, a recommendation and a way to verify the fix. The critique is an opinion. The eval is a standard."}}, {"@type": "Question", "name": "How do you evaluate AI-generated design?", "acceptedAnswer": {"@type": "Answer", "text": "Define correctness before you judge the output. Pair every issue with a testable acceptance criterion, for example that normal text meets a 4.5 to 1 contrast ratio. Weight functional correctness and data integrity above visual polish, and keep a list of automatic-failure conditions that override any aesthetic score."}}, {"@type": "Question", "name": "What are automatic-failure conditions in a design eval?", "acceptedAnswer": {"@type": "Answer", "text": "Categorical defects that fail a design regardless of visual quality because they break user trust: charging for an unavailable item, submitting a total different from the one the user approved, creating duplicate orders or trapping someone in a flow with no safe exit."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a design eval?", "acceptedAnswer": {"@type": "Answer", "text": "A design eval is a standard for judging design quality that is precise and repeatable enough that another evaluator, or an AI model, reaches the same verdict. A critique voices one person's judgment. An eval makes that judgment measurable, repeatable and scalable so it can be applied to thousands of AI-generated screens."}}, {"@type": "Question", "name": "How is a design eval different from a design critique?", "acceptedAnswer": {"@type": "Answer", "text": "A critique exercises judgment about a single screen. An eval defines what correct means in a form others can reproduce: each finding pairs an observation with evidence, user impact, severity, a recommendation and a way to verify the fix. The critique is an opinion. The eval is a standard."}}, {"@type": "Question", "name": "How do you evaluate AI-generated design?", "acceptedAnswer": {"@type": "Answer", "text": "Define correctness before you judge the output. Pair every issue with a testable acceptance criterion, for example that normal text meets a 4.5 to 1 contrast ratio. Weight functional correctness and data integrity above visual polish, and keep a list of automatic-failure conditions that override any aesthetic score."}}, {"@type": "Question", "name": "What are automatic-failure conditions in a design eval?", "acceptedAnswer": {"@type": "Answer", "text": "Categorical defects that fail a design regardless of visual quality because they break user trust: charging for an unavailable item, submitting a total different from the one the user approved, creating duplicate orders or trapping someone in a flow with no safe exit."}}, {"@type": "Question", "name": "How many evaluators should QA a design eval before you ship it?", "acceptedAnswer": {"@type": "Answer", "text": "Calibrate with 3 to 5 independent evaluators. Have them score the same sample separately, then compare. If they land more than a point apart on a criterion, the rubric is ambiguous, not the design, so tighten the wording and run it again until they converge."}}]}
 </script>
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "HowTo", "name": "How to design a good eval for AI design", "description": "A seven-step method for turning a design critique into a repeatable eval that defines correctness for AI-generated design.", "step": [
@@ -226,23 +226,23 @@
         </li>
       </ol>
       <figure class="evalfig not-prose mt-12" aria-hidden="true">
-        <svg viewBox="0 0 560 360" width="100%" style="max-width:560px;display:block;margin:0 auto">
+        <svg viewBox="0 0 560 360" width="100%" style="max-width:680px;display:block;margin:0 auto">
           <rect class="card2" x="2" y="2" width="556" height="356" rx="18"/>
           <text class="hd" x="32" y="42">CRITERION</text>
-          <text class="hd" x="330" y="42">WEIGHT</text>
+          <text class="hd" x="322" y="42">WEIGHT</text>
           <text class="hd" x="452" y="42">SCORE</text>
           <line class="div2" x1="32" y1="56" x2="528" y2="56"/>
           <text class="crit" x="32" y="91">Functional correctness</text>
-          <rect class="wtrack" x="330" y="80" width="140" height="6" rx="3"/><rect class="wfill" x="330" y="80" width="130" height="6" rx="3"/>
+          <rect class="wtrack" x="322" y="80" width="100" height="6" rx="3"/><rect class="wfill" x="322" y="80" width="92" height="6" rx="3"/>
           <circle class="pipf" cx="452" cy="86" r="5"/><circle class="pipf" cx="474" cy="86" r="5"/><circle class="pipf" cx="496" cy="86" r="5"/><circle class="pipf" cx="518" cy="86" r="5"/>
           <text class="crit" x="32" y="129">Data integrity</text>
-          <rect class="wtrack" x="330" y="118" width="140" height="6" rx="3"/><rect class="wfill" x="330" y="118" width="108" height="6" rx="3"/>
+          <rect class="wtrack" x="322" y="118" width="100" height="6" rx="3"/><rect class="wfill" x="322" y="118" width="76" height="6" rx="3"/>
           <circle class="pipf" cx="452" cy="124" r="5"/><circle class="pipf" cx="474" cy="124" r="5"/><circle class="pipf" cx="496" cy="124" r="5"/><circle class="pipf" cx="518" cy="124" r="5"/>
           <text class="crit" x="32" y="167">Accessibility</text>
-          <rect class="wtrack" x="330" y="156" width="140" height="6" rx="3"/><rect class="wfill" x="330" y="156" width="80" height="6" rx="3"/>
+          <rect class="wtrack" x="322" y="156" width="100" height="6" rx="3"/><rect class="wfill" x="322" y="156" width="54" height="6" rx="3"/>
           <circle class="pipf" cx="452" cy="162" r="5"/><circle class="pipf" cx="474" cy="162" r="5"/><circle class="pipf" cx="496" cy="162" r="5"/><circle class="pipe" cx="518" cy="162" r="5"/>
           <text class="crit" x="32" y="205">Visual craft</text>
-          <rect class="wtrack" x="330" y="194" width="140" height="6" rx="3"/><rect class="wfill" x="330" y="194" width="52" height="6" rx="3"/>
+          <rect class="wtrack" x="322" y="194" width="100" height="6" rx="3"/><rect class="wfill" x="322" y="194" width="34" height="6" rx="3"/>
           <circle class="pipf" cx="452" cy="200" r="5"/><circle class="pipf" cx="474" cy="200" r="5"/><circle class="pipf" cx="496" cy="200" r="5"/><circle class="pipe" cx="518" cy="200" r="5"/>
           <line class="div2" x1="32" y1="234" x2="528" y2="234"/>
           <text class="hd" x="32" y="266">WEIGHTED SCORE</text>
@@ -255,6 +255,41 @@
         </svg>
         <figcaption class="mt-4 text-center" style="color:hsl(var(--text) / 0.62); font-size:13.5px">What a good eval looks like: weighted criteria, scored honestly, a normalized total and a hard-fail gate that overrides the number.</figcaption>
       </figure>
+    </section>
+    <section class="not-prose mt-14 pt-8" style="border-top:1px solid hsl(var(--stroke))" aria-label="An example eval">
+      <h2 class="font-display text-2xl sm:text-3xl mb-2" style="line-height:1.2">An example eval</h2>
+      <p class="text-sm mb-7" style="line-height:1.7; color:hsl(var(--text) / 0.72)">Here is the shape of a real one. A model generated a checkout flow and we are grading it against the prompt. Every finding carries a severity and an acceptance criterion another evaluator can check.</p>
+      <div class="flex flex-col gap-5">
+        <div style="display:flex; gap:14px; align-items:flex-start">
+          <span style="flex:none; width:9px; height:9px; border-radius:9999px; background:#C96F6F; margin-top:6px"></span>
+          <div>
+            <div style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:#C96F6F; font-weight:600; margin-bottom:3px">Critical</div>
+            <div class="font-medium" style="color:hsl(var(--text))">The confirmation total shows $112 but the cart was $120.</div>
+            <p class="text-sm mt-1" style="line-height:1.6; color:hsl(var(--text) / 0.6)">Acceptance: every amount shown matches the amount charged.</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:14px; align-items:flex-start">
+          <span style="flex:none; width:9px; height:9px; border-radius:9999px; background:#C9A06A; margin-top:6px"></span>
+          <div>
+            <div style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:#C9A06A; font-weight:600; margin-bottom:3px">High</div>
+            <div class="font-medium" style="color:hsl(var(--text))">A payment timeout is treated as a failure, so a retry can charge the card twice.</div>
+            <p class="text-sm mt-1" style="line-height:1.6; color:hsl(var(--text) / 0.6)">Acceptance: a timeout shows a pending state and a retry cannot create a second charge.</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:14px; align-items:flex-start">
+          <span style="flex:none; width:9px; height:9px; border-radius:9999px; background:hsl(var(--text) / 0.4); margin-top:6px"></span>
+          <div>
+            <div style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:hsl(var(--text) / 0.55); font-weight:600; margin-bottom:3px">Medium</div>
+            <div class="font-medium" style="color:hsl(var(--text))">The primary button drifts from the design system black to blue.</div>
+            <p class="text-sm mt-1" style="line-height:1.6; color:hsl(var(--text) / 0.6)">Acceptance: primary actions use the color defined in the design system.</p>
+          </div>
+        </div>
+      </div>
+      <p class="text-sm mt-7 pt-5" style="line-height:1.7; border-top:1px solid hsl(var(--stroke)); color:hsl(var(--text) / 0.85)"><span style="color:#C96F6F; font-weight:600">Verdict: fail.</span> The flow is polished, but a wrong total and a duplicate-charge risk are hard-fail conditions. Visual quality does not buy back a data-integrity defect. Fix those, then run the eval again.</p>
+      <div class="mt-8" style="border:1px solid hsl(var(--stroke)); border-radius:14px; padding:20px 22px; background:hsl(var(--text) / 0.02)">
+        <div style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:#89AACC; font-weight:600; margin-bottom:7px">Before you send it out</div>
+        <p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.82)">QA the eval itself, not just the design. Have <strong style="color:hsl(var(--text))">3 to 5 evaluators</strong> score the same sample independently, then compare. If they land more than a point apart on a criterion, the rubric is ambiguous, not the design, so tighten the wording and run it again until they converge. An eval only its author can apply the same way is not yet an eval.</p>
+      </div>
     </section>
     <section class="not-prose mt-14 pt-8" style="border-top:1px solid hsl(var(--stroke))" aria-label="Frequently asked questions">
       <div class="text-xs uppercase tracking-[0.2em] mb-6" style="color:hsl(var(--muted))">Questions</div>
@@ -274,6 +309,10 @@
       <div>
         <h2 class="font-display text-xl mb-2" style="line-height:1.25">What are automatic-failure conditions in a design eval?</h2>
         <p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.72)">Categorical defects that fail a design regardless of visual quality because they break user trust: charging for an unavailable item, submitting a total different from the one the user approved, creating duplicate orders or trapping someone in a flow with no safe exit.</p>
+      </div>
+      <div>
+        <h2 class="font-display text-xl mb-2" style="line-height:1.25">How many evaluators should QA a design eval before you ship it?</h2>
+        <p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.72)">Calibrate with 3 to 5 independent evaluators. Have them score the same sample separately, then compare. If they land more than a point apart on a criterion, the rubric is ambiguous, not the design, so tighten the wording and run it again until they converge.</p>
       </div>
       </div>
     </section>
