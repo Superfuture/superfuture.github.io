@@ -8,6 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Designing for non-deterministic systems — Joey Primiani</title>
 <meta name="description" content="Why AI product design differs from deterministic software: designing for probabilistic outputs, legibility, correction loops, and restraint. An essay by Joey Primiani.">
+<meta name="keywords" content="non-deterministic design, designing for AI, probabilistic systems, AI UX, legibility, error recovery, designing with uncertainty, generative UI design">
 <meta name="author" content="Joey Primiani">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#0a0a0a">
@@ -35,7 +36,7 @@
   "description": "Why AI product design differs from deterministic software: designing for probabilistic outputs, legibility, correction loops, and restraint.",
   "url": "https://officialjp.com/work/blog/non-deterministic-systems.html",
   "mainEntityOfPage": "https://officialjp.com/work/blog/non-deterministic-systems.html",
-  "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "en",
+  "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "en", "isAccessibleForFree": true, "keywords": "non-deterministic design, designing for AI, probabilistic systems, AI UX, legibility, error recovery, designing with uncertainty, generative UI design", "articleSection": "AI product design", "wordCount": 287, "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["h1", ".prose p"] },
   "image": "https://officialjp.com/work/og-nondeterministic.png",
   "author": { "@type": "Person", "@id": "https://officialjp.com/#joey", "name": "Joey Primiani", "url": "https://officialjp.com/" },
   "publisher": { "@type": "Person", "name": "Joey Primiani" },
@@ -86,6 +87,9 @@
   @keyframes agentbeam{ 0%,6%{ stroke-dashoffset:8; opacity:0 } 16%{ opacity:1 } 72%{ opacity:1 } 100%{ stroke-dashoffset:-108; opacity:0 } }
   @media(prefers-reduced-motion:reduce){ .agentfig .beams path{ animation:none } }
 </style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does designing for non-deterministic systems mean?", "acceptedAnswer": {"@type": "Answer", "text": "It means designing for software whose output varies from run to run. The same prompt can produce different, equally reasonable results, so you cannot draw every state in advance. The interface has to set honest expectations, make output legible and recover gracefully when the model is wrong."}}, {"@type": "Question", "name": "Why is AI design different from traditional software design?", "acceptedAnswer": {"@type": "Answer", "text": "Traditional software is deterministic: the same input yields the same screen, so you can design every state. AI is probabilistic, so design shifts from drawing fixed states to handling uncertainty, latency, legibility and cheap correction."}}, {"@type": "Question", "name": "What makes a good non-deterministic AI product?", "acceptedAnswer": {"@type": "Answer", "text": "Legibility, correction and restraint. The person can tell what happened and why, can steer the model back cheaply when it misses, and the system knows when to stay out of the way instead of behaving like a slot machine."}}]}
+</script>
 </head>
 <body>
 

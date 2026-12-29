@@ -8,6 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Grading the machine: designing evals for AI design — Joey Primiani</title>
 <meta name="description" content="Designing evals for AI design: the shift from critique to defining correctness. A framework for feedback, severity, rubrics and hard-fail conditions. An essay by Joey Primiani.">
+<meta name="keywords" content="design evals, AI design evaluation, evaluating AI-generated design, design quality rubric, defining correctness, AI product design, design critique vs eval, acceptance criteria, design QA">
 <meta name="author" content="Joey Primiani">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#0a0a0a">
@@ -35,7 +36,7 @@
   "description": "Designing evals for AI design: the shift from critique to defining correctness. A framework for feedback, severity, rubrics and hard-fail conditions.",
   "url": "https://officialjp.com/work/blog/designing-evals.html",
   "mainEntityOfPage": "https://officialjp.com/work/blog/designing-evals.html",
-  "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "en",
+  "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "en", "isAccessibleForFree": true, "keywords": "design evals, AI design evaluation, evaluating AI-generated design, design quality rubric, defining correctness, AI product design, design critique vs eval, acceptance criteria, design QA", "articleSection": "AI design evals", "wordCount": 737, "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["h1", ".prose p"] },
   "image": "https://officialjp.com/work/og-evals.png",
   "author": { "@type": "Person", "@id": "https://officialjp.com/#joey", "name": "Joey Primiani", "url": "https://officialjp.com/" },
   "publisher": { "@type": "Person", "name": "Joey Primiani" },
@@ -93,6 +94,9 @@
   @keyframes gradecheck{ 0%,50%{stroke-dashoffset:28} 64%{stroke-dashoffset:0} 82%{stroke-dashoffset:0} 92%,100%{stroke-dashoffset:28} }
   @media(prefers-reduced-motion:reduce){ .gradefig .fill{opacity:1;transform:none;animation:none} .gradefig .arc{stroke-dashoffset:0;animation:none} .gradefig .check{stroke-dashoffset:0;animation:none} }
 </style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a design eval?", "acceptedAnswer": {"@type": "Answer", "text": "A design eval is a standard for judging design quality that is precise and repeatable enough that another evaluator, or an AI model, reaches the same verdict. A critique voices one person's judgment. An eval makes that judgment measurable, repeatable and scalable so it can be applied to thousands of AI-generated screens."}}, {"@type": "Question", "name": "How is a design eval different from a design critique?", "acceptedAnswer": {"@type": "Answer", "text": "A critique exercises judgment about a single screen. An eval defines what correct means in a form others can reproduce: each finding pairs an observation with evidence, user impact, severity, a recommendation and a way to verify the fix. The critique is an opinion. The eval is a standard."}}, {"@type": "Question", "name": "How do you evaluate AI-generated design?", "acceptedAnswer": {"@type": "Answer", "text": "Define correctness before you judge the output. Pair every issue with a testable acceptance criterion, for example that normal text meets a 4.5 to 1 contrast ratio. Weight functional correctness and data integrity above visual polish, and keep a list of automatic-failure conditions that override any aesthetic score."}}, {"@type": "Question", "name": "What are automatic-failure conditions in a design eval?", "acceptedAnswer": {"@type": "Answer", "text": "Categorical defects that fail a design regardless of visual quality because they break user trust: charging for an unavailable item, submitting a total different from the one the user approved, creating duplicate orders or trapping someone in a flow with no safe exit."}}]}
+</script>
 </head>
 <body>
 
