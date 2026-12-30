@@ -113,7 +113,13 @@
   .evalfig .ck{ fill:none; stroke:#89AACC; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
   @media(prefers-reduced-motion:reduce){ .evalfig .sfill{ animation:none; transform:scaleX(1) } }
   .appfig text{ font-family:'Inter',sans-serif; }
-  .appfig .ph{ fill:hsl(var(--text) / 0.03); stroke:hsl(var(--text) / 0.18); }
+  .appfig .ph{ fill:hsl(var(--text) / 0.055); stroke:hsl(var(--text) / 0.22); }
+  .appfig .scr{ fill:hsl(var(--bg)); }
+  .appfig .isl{ fill:hsl(var(--text) / 0.16); }
+  .appfig .home{ fill:hsl(var(--text) / 0.3); }
+  .appfig .sbtn{ fill:hsl(var(--text) / 0.18); }
+  .appfig .stat{ fill:hsl(var(--text) / 0.6); font-size:10px; font-weight:600; }
+  .appfig .bat{ stroke:hsl(var(--text) / 0.4); fill:none; }
   .appfig .thumb{ fill:hsl(var(--text) / 0.08); stroke:hsl(var(--text) / 0.14); }
   .appfig .mut{ fill:hsl(var(--text) / 0.22); }
   .appfig .mut2{ fill:hsl(var(--text) / 0.12); }
@@ -189,8 +195,8 @@
         <figcaption class="mt-3 text-center" style="color:hsl(var(--text) / 0.62); font-size:13.5px">A good eval does not just grade the work. It defines what a perfect score requires.</figcaption>
       </figure>
     <div class="prose">
-      <p>Most design feedback is a critique. You look at a screen, you say what is wrong and you move on. That worked when a human made every pixel on purpose. It breaks the moment a model is making the pixels, because now the interesting question is not whether this one screen is good. It is whether you can define good well enough that a machine could learn it and you could check a thousand screens against it. That is an eval, and design needs them now.</p>
-      <p>The reframe is small and it changes everything. A critique exercises judgment. An eval makes that judgment measurable, repeatable and scalable: a standard precise enough that a second evaluator, or a model, reaches the same verdict you did. This does not require one objectively correct answer. It requires that your judgment be legible enough for someone else to apply. Do not just critique the design. Define what good means. That is the whole difference between a traditional crit and a high quality eval.</p>
+      <p>Most design feedback is a critique. You look at a screen, say what's wrong, and move on. That was fine when a human made every pixel on purpose. It falls apart the second a model is making them. Now the question isn't whether this one screen is good. It's whether you can pin down what good means clearly enough that a machine could learn it, and you could hold a thousand screens to it. That's an eval. And design needs them now.</p>
+      <p>It's a small shift that changes everything. A critique is you, exercising judgment. An eval is that same judgment made measurable, repeatable and scalable: a standard tight enough that a second person, or a model, lands where you landed. It doesn't need one objectively correct answer. It just needs your judgment to be legible enough for someone else to run. So don't just critique the design. Define what good means. That's the whole gap between a crit and a real eval.</p>
       <p>Every finding worth writing follows the same six beats.</p>
       <p class="beat"><strong>Observation.</strong> What did the model actually produce.</p>
       <p class="beat"><strong>Evidence.</strong> Where exactly is the defect, and on which screen.</p>
@@ -198,13 +204,13 @@
       <p class="beat"><strong>Severity.</strong> How consequential is the failure.</p>
       <p class="beat"><strong>Recommendation.</strong> What should it do instead.</p>
       <p class="beat" style="margin-bottom:1.3rem"><strong>Verification.</strong> How can another evaluator test the fix.</p>
-      <p>The first five are ordinary design review. The sixth is what turns it into an eval. If nobody else can reproduce your verdict, you wrote an opinion, not a standard.</p>
-      <p>So pair every issue with a testable acceptance criterion. "Improve accessibility" is a wish. "Normal text meets a contrast ratio of at least 4.5 to 1" is a check. "Add error states" is a wish. "A payment timeout shows a pending state, and a retry cannot create a second charge" is a check. Written this way, the eval stops being about whether you like the work and starts being about whether the work clears a bar anyone can measure.</p>
-      <p>Some defects are not scored at all. They are categorical. A checkout can be beautifully typeset, perfectly spaced and still fail the instant it can double charge a customer. The best evals carry a short list of hard failure conditions that override every aesthetic score: charging for an unavailable item, submitting a total different from the one the person approved, creating duplicate orders, trapping someone in a flow with no safe exit. Those encode trust, and trust is not a weighted average.</p>
-      <p>When you do put a number on it, weight the things that matter. Functional correctness and data integrity should outweigh visual craft, which is an uncomfortable thing for a designer to write down and exactly the right call for a product. Score each criterion on a small scale, normalize, and remember the number is only ever a summary of the written findings beneath it. The prose is the eval. The score is the receipt.</p>
-      <p>A good eval is also honest about its own limits. Missing states in a static mockup are evidence of an incomplete deliverable, not proof the underlying system is broken. Contrast over a photograph, keyboard behavior and screen reader semantics usually cannot be confirmed from an image, so those scores stay provisional and you say so out loud. Naming your own uncertainty is not weakness. It is the thing that makes the confident parts believable.</p>
-      <p>Most of the craft ends up living in the language. "The UI looks bad" tells no one anything. "Inconsistent spacing breaks the visual grouping of related controls" can be acted on and checked. "The button should be green" is a preference. "The primary action uses a color outside the supplied design system" is a defect. Precision is not pedantry here. It is the difference between feedback a model can learn from and feedback it cannot.</p>
-      <p>I have been building toward this without calling it an eval. The Superfuture <a href="https://crit.officialjp.com/">Design Review</a> skill grades any design file against the heuristics a senior designer carries in their head, in red, yellow and green, and <a href="/work/blog/figma-design-review.html">Figma featured it</a> in their roundup. Writing that skill taught me that the most senior thing you can do in this era is not to make the single most beautiful screen. It is to define what good means, precisely enough that a machine can learn it and another person can check it. Do not just critique the machine. Teach it what correct looks like.</p>
+      <p>The first five are just good design review. The sixth is what makes it an eval. If nobody else can land on your verdict, you didn't write a standard. You wrote an opinion.</p>
+      <p>So give every issue a criterion someone can actually test. "Improve accessibility" is a wish. "Normal text hits a contrast ratio of at least 4.5 to 1" is a check. "Add error states" is a wish. "A payment timeout shows a pending state, and retrying can't create a second charge" is a check. Written like that, the eval stops being about whether you like the work and starts being about whether it clears a bar anyone can measure.</p>
+      <p>Some things don't get scored at all. They're pass or fail. A checkout can be beautifully set and perfectly spaced and still fail the instant it can charge someone twice. So every good eval keeps a short list of hard fails that beat the aesthetics outright: charging for something that's out of stock, charging a total the person never approved, duplicate orders, trapping someone with no way out. That's trust, and trust isn't a weighted average.</p>
+      <p>When you do put a number on it, weight what actually matters. Functional correctness and data integrity should beat visual craft. That's an uncomfortable thing for a designer to write down, and it's the right call for a product. Score each criterion on a small scale, normalize it, and remember the number is just a summary of the findings underneath. The prose is the eval. The score is the receipt.</p>
+      <p>A good eval is honest about what it can't see, too. Missing states in a static mockup mean the deliverable is unfinished, not that the thing is broken. You usually can't judge contrast over a photo, keyboard behavior or screen reader semantics from a flat image, so those scores stay provisional and you say so. Flagging your own uncertainty isn't weakness. It's what makes the confident parts believable.</p>
+      <p>Most of the craft lives in the words. "The UI looks bad" helps nobody. "Inconsistent spacing breaks the grouping of related controls" can be acted on and checked. "The button should be green" is a preference. "The primary action uses a color outside the design system" is a defect. Being precise here isn't pedantry. It's the difference between feedback a model can learn from and feedback it can't.</p>
+      <p>I've been building toward this for a while without calling it an eval. The Superfuture <a href="https://crit.officialjp.com/">Design Review</a> skill grades any file against the heuristics a senior designer keeps in their head, in red, yellow and green, and <a href="/work/blog/figma-design-review.html">Figma featured it</a>. Building it taught me the most senior thing you can do right now isn't shipping the prettiest screen. It's defining what good means, tightly enough that a machine can learn it and a person can check it. So don't just critique the machine. Teach it what correct looks like.</p>
     </div>
     <section class="not-prose mt-14 pt-8" style="border-top:1px solid hsl(var(--stroke))" aria-label="How to design a good eval">
       <h2 class="font-display text-2xl sm:text-3xl mb-6" style="line-height:1.2">How to design a good eval</h2>
@@ -271,22 +277,30 @@
     </section>
     <section class="not-prose mt-14 pt-8" style="border-top:1px solid hsl(var(--stroke))" aria-label="An example eval">
       <h2 class="font-display text-2xl sm:text-3xl mb-2" style="line-height:1.2">An example eval</h2>
-      <p class="text-sm mb-7" style="line-height:1.7; color:hsl(var(--text) / 0.72)">Here is the shape of a real one. A model generated a checkout flow and we are grading it against the prompt. Every finding carries a severity and an acceptance criterion another evaluator can check.</p>
+      <p class="text-sm mb-7" style="line-height:1.7; color:hsl(var(--text) / 0.72)">Here's a real one. A model generated a checkout flow, and we're grading it against the prompt. Each finding gets a severity and an acceptance criterion someone else can check.</p>
       <figure class="appfig not-prose mb-9" aria-hidden="true">
-        <svg viewBox="0 0 560 440" width="100%" style="max-width:560px;display:block;margin:0 auto">
-          <rect class="ph" x="24" y="20" width="238" height="400" rx="34"/>
-          <rect class="mut" x="129" y="36" width="28" height="4" rx="2"/>
-          <text class="tt" x="48" y="80">Review order</text>
-          <rect class="thumb" x="48" y="98" width="40" height="40" rx="9"/>
-          <rect class="mut" x="100" y="108" width="80" height="7" rx="3"/><rect class="mut2" x="100" y="123" width="52" height="6" rx="3"/><rect class="mut2" x="212" y="112" width="26" height="7" rx="3"/>
-          <rect class="thumb" x="48" y="150" width="40" height="40" rx="9"/>
-          <rect class="mut" x="100" y="160" width="66" height="7" rx="3"/><rect class="mut2" x="100" y="175" width="44" height="6" rx="3"/><rect class="mut2" x="212" y="164" width="26" height="7" rx="3"/>
-          <line class="divln" x1="48" y1="210" x2="238" y2="210"/>
-          <text class="totl" x="48" y="242">TOTAL</text><text class="tot" x="238" y="245" text-anchor="end">$112</text>
-          <rect class="btn" x="48" y="270" width="190" height="42" rx="11"/><text class="btnt" x="143" y="296" text-anchor="middle">Place order</text>
-          <line class="lead" x1="240" y1="240" x2="330" y2="236"/><circle cx="336" cy="236" r="5" fill="#C96F6F"/><text class="lbl" x="350" y="240">Total reads $112, not $120</text>
-          <line class="lead" x1="240" y1="284" x2="330" y2="300"/><circle cx="336" cy="300" r="5" fill="#C9A06A"/><text class="lbl" x="350" y="304">A timeout could charge twice</text>
-          <line class="lead" x1="210" y1="312" x2="330" y2="344"/><circle cx="336" cy="344" r="5" fill="hsl(var(--text) / 0.45)"/><text class="lbl" x="350" y="348">Button color is off-system</text>
+        <svg viewBox="0 0 560 500" width="100%" style="max-width:540px;display:block;margin:0 auto">
+          <rect class="sbtn" x="38" y="108" width="3" height="16" rx="1.5"/>
+          <rect class="sbtn" x="38" y="140" width="3" height="30" rx="1.5"/>
+          <rect class="sbtn" x="38" y="178" width="3" height="30" rx="1.5"/>
+          <rect class="sbtn" x="259" y="160" width="3" height="52" rx="1.5"/>
+          <rect class="ph" x="40" y="20" width="220" height="460" rx="46"/>
+          <rect class="scr" x="47" y="27" width="206" height="446" rx="40"/>
+          <rect class="isl" x="118" y="42" width="64" height="19" rx="9.5"/>
+          <text class="stat" x="66" y="58">9:41</text>
+          <rect class="bat" x="219" y="50" width="16" height="8" rx="2"/><rect class="mut" x="221" y="52" width="10" height="4" rx="1"/><rect class="mut" x="236" y="52.5" width="1.6" height="3" rx="0.8"/>
+          <text class="tt" x="66" y="96">Review order</text>
+          <rect class="thumb" x="66" y="112" width="38" height="38" rx="9"/>
+          <rect class="mut" x="114" y="122" width="74" height="6" rx="3"/><rect class="mut2" x="114" y="136" width="48" height="5" rx="2.5"/><rect class="mut2" x="208" y="124" width="24" height="6" rx="3"/>
+          <rect class="thumb" x="66" y="164" width="38" height="38" rx="9"/>
+          <rect class="mut" x="114" y="174" width="62" height="6" rx="3"/><rect class="mut2" x="114" y="188" width="40" height="5" rx="2.5"/><rect class="mut2" x="208" y="176" width="24" height="6" rx="3"/>
+          <line class="divln" x1="66" y1="226" x2="234" y2="226"/>
+          <text class="totl" x="66" y="256">TOTAL</text><text class="tot" x="234" y="259" text-anchor="end">$112</text>
+          <rect class="btn" x="66" y="284" width="168" height="42" rx="12"/><text class="btnt" x="150" y="310" text-anchor="middle">Place order</text>
+          <rect class="home" x="116" y="460" width="68" height="5" rx="2.5"/>
+          <line class="lead" x1="236" y1="253" x2="330" y2="250"/><circle cx="337" cy="250" r="5" fill="#C96F6F"/><text class="lbl" x="351" y="254">Total reads $112, not $120</text>
+          <line class="lead" x1="234" y1="300" x2="330" y2="312"/><circle cx="337" cy="312" r="5" fill="#C9A06A"/><text class="lbl" x="351" y="316">A timeout could charge twice</text>
+          <line class="lead" x1="206" y1="326" x2="330" y2="360"/><circle cx="337" cy="360" r="5" fill="hsl(var(--text) / 0.45)"/><text class="lbl" x="351" y="364">Button color is off-system</text>
         </svg>
         <figcaption class="mt-4 text-center" style="color:hsl(var(--text) / 0.62); font-size:13px">The screen under evaluation, with each finding flagged by severity.</figcaption>
       </figure>
@@ -316,10 +330,10 @@
           </div>
         </div>
       </div>
-      <p class="text-sm mt-7 pt-5" style="line-height:1.7; border-top:1px solid hsl(var(--stroke)); color:hsl(var(--text) / 0.85)"><span style="color:#C96F6F; font-weight:600">Verdict: fail.</span> The flow is polished, but a wrong total and a duplicate-charge risk are hard-fail conditions. Visual quality does not buy back a data-integrity defect. Fix those, then run the eval again.</p>
+      <p class="text-sm mt-7 pt-5" style="line-height:1.7; border-top:1px solid hsl(var(--stroke)); color:hsl(var(--text) / 0.85)"><span style="color:#C96F6F; font-weight:600">Verdict: fail.</span> It's polished, but a wrong total and a double-charge risk are hard fails. Pretty doesn't buy back a broken number. Fix those, then run it again.</p>
       <div class="mt-8" style="border:1px solid hsl(var(--stroke)); border-radius:14px; padding:20px 22px; background:hsl(var(--text) / 0.02)">
         <div style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:#89AACC; font-weight:600; margin-bottom:7px">Before you send it out</div>
-        <p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.82)">QA the eval itself, not just the design. Have <strong style="color:hsl(var(--text))">3 to 5 evaluators</strong> score the same sample independently, then compare. If they land more than a point apart on a criterion, the rubric is ambiguous, not the design, so tighten the wording and run it again until they converge. An eval only its author can apply the same way is not yet an eval.</p>
+        <p class="text-sm" style="line-height:1.7; color:hsl(var(--text) / 0.82)">QA the eval itself, not just the design. Get <strong style="color:hsl(var(--text))">3 to 5 people</strong> to score the same sample on their own, then compare. If they land more than a point apart on a criterion, your rubric is ambiguous, not the design. Tighten the wording and run it again until they line up. An eval only you can apply the same way isn't an eval yet.</p>
       </div>
     </section>
     <section class="not-prose mt-14 pt-8" style="border-top:1px solid hsl(var(--stroke))" aria-label="Frequently asked questions">
