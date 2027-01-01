@@ -37,6 +37,7 @@
     --cine-gray:linear-gradient(135deg,#ecebe5,#e0ddd5);
   }
   @view-transition{navigation:auto;}
+  ::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,1,.36,1);}
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
   body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;}
@@ -93,7 +94,7 @@
   .fade{opacity:0;transition:opacity .6s ease;}
   .fade.loaded{opacity:1;}
 
-  .eyebrow{font-size:12px;letter-spacing:0.32em;text-transform:uppercase;color:var(--faint);font-weight:600;display:flex;align-items:center;justify-content:center;gap:18px;}
+  .eyebrow{font-size:12px;letter-spacing:0.32em;text-transform:uppercase;color:var(--faint);font-weight:600;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px 0;}
   .eyebrow::before,.eyebrow::after{content:"";height:1px;width:46px;background:var(--line);}
   .hero{text-align:center;padding:108px 0 12px;}
   .hero h1{font-size:clamp(46px,8.6vw,116px);line-height:0.98;letter-spacing:-0.02em;margin:34px auto 0;max-width:15ch;}
@@ -193,6 +194,7 @@
 </style>
 </head>
 <body>
+<script>try{var _s=localStorage.getItem('jp-theme');var _o=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches;if(_s==='light'||(_s!=='dark'&&_o))document.body.classList.add('light');}catch(e){}</script>
 <div class="wrap">
   <a class="sitelogo" href="https://www.joeyprimiani.com/" aria-label="Joey Primiani home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2 L5 13.5 L11 13.5 L10 22 L19 9.5 L13 9.5 L14 2 Z" fill="currentColor"/></svg></a>
   <nav class="pillnav">
@@ -243,7 +245,7 @@ const CASES={
  'linkedin':{name:'LinkedIn',cat:'LinkedIn · Premium & Growth · 2024',role:'Design Lead, Premium & Growth',platform:'iOS, Android & Web',
    h:['Reimagining the professional ','profile','.'],sub:'Leading the design of LinkedIn Premium to unlock new opportunities for members and drive business growth.',
    blocks:[{t:'phone',kind:'video',src:'linkedin-calendly-scr.mp4',poster:'linkedin-calendly-scr-poster.jpg',single:true,cap:'LinkedIn Premium, profile to booked meeting'}],
-   quote:'',outHead:'A premium profile that earns the next conversation.',
+   quote:'',outHead:'A Premium profile that earns the next conversation.',
    stats:[['1B+','members reached'],['Calendly','shipped integration'],['< 24h','concept to prototype']],
    appUrl:'https://calendly.com/integration/linkedin',appLabel:'Try it now',next:'cortex'},
 
@@ -391,10 +393,9 @@ window.addEventListener('popstate',()=>render(slugFromURL()));
 const SUN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const MOON='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 const themeBtn=document.getElementById('themeBtn');
-function setTheme(light){document.body.classList.toggle('light',light);themeBtn.innerHTML=light?MOON:SUN;try{localStorage.setItem('jpwb-theme',light?'light':'dark');}catch(e){}}
-let saved='dark';try{saved=localStorage.getItem('jpwb-theme')||'dark';}catch(e){}
-setTheme(saved==='light');
-themeBtn.addEventListener('click',()=>setTheme(!document.body.classList.contains('light')));
+function setTheme(light,save){document.body.classList.toggle('light',light);themeBtn.innerHTML=light?MOON:SUN;if(save){try{localStorage.setItem('jp-theme',light?'light':'dark');}catch(e){}}}
+setTheme(document.body.classList.contains('light'),false);
+themeBtn.addEventListener('click',()=>setTheme(!document.body.classList.contains('light'),true));
 /* command palette (search) */
 const cmdk=document.getElementById('cmdk'),cmdkInput=document.getElementById('cmdkInput'),cmdkList=document.getElementById('cmdkList');
 let cmdkItems=[],cmdkSel=0;

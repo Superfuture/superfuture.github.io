@@ -249,6 +249,7 @@
 <style>
   /* Smooth cross-document navigations (home <-> case studies). Ignored where unsupported. */
   @view-transition { navigation: auto; }
+  ::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,1,.36,1);}
   @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
   /* The thumbnail->hero morph: a deliberate spring; the root crossfade is a touch quicker
      so the morphing device leads the eye instead of a flat dissolve. */
