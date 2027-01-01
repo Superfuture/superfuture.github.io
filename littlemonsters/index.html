@@ -46,10 +46,10 @@
   .wrap{max-width:1160px;margin:0 auto;padding:0 22px;}
   section{position:relative;}
 
-  .sitelogo{position:fixed;top:22px;left:24px;z-index:60;width:26px;height:26px;display:flex;align-items:center;justify-content:center;color:var(--ink);opacity:.92;transition:opacity .2s,transform .2s;view-transition-name:sitelogo;}
+  .sitelogo{position:fixed;top:38px;left:24px;z-index:60;width:26px;height:26px;display:flex;align-items:center;justify-content:center;color:var(--ink);opacity:.92;transition:opacity .2s,transform .2s;view-transition-name:sitelogo;}
   .sitelogo:hover{opacity:1;transform:scale(1.06);}
   .sitelogo svg{width:100%;height:100%;display:block;}
-  @media(max-width:640px){.sitelogo{top:16px;left:16px;width:22px;height:22px;}}
+  @media(max-width:640px){.sitelogo{top:30px;left:16px;width:22px;height:22px;}}
   .pillnav{display:flex;justify-content:center;padding:24px 16px 0;position:fixed;top:0;left:0;right:0;z-index:60;pointer-events:none;}
   .pillnav .pill{pointer-events:auto;}
   .pill{display:inline-flex;align-items:center;line-height:1;background:var(--pill-bg);border:1px solid rgba(255,255,255,0.1);
@@ -94,9 +94,9 @@
   .fade{opacity:0;transition:opacity .6s ease;}
   .fade.loaded{opacity:1;}
 
-  .eyebrow{font-size:12px;letter-spacing:0.32em;text-transform:uppercase;color:var(--faint);font-weight:600;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px 0;}
+  .eyebrow{font-size:12px;letter-spacing:0.32em;text-transform:uppercase;color:var(--faint);font-weight:600;display:flex;align-items:center;justify-content:center;gap:18px;padding:22px 0;}
   .eyebrow::before,.eyebrow::after{content:"";height:1px;width:46px;background:var(--line);}
-  .hero{text-align:center;padding:108px 0 12px;}
+  .hero{text-align:center;padding:136px 0 12px;}
   .hero h1{font-size:clamp(46px,8.6vw,116px);line-height:0.98;letter-spacing:-0.02em;margin:34px auto 0;max-width:15ch;}
   .hero .sub{font-size:clamp(17px,2.1vw,21px);color:var(--muted);max-width:54ch;margin:30px auto 0;}
   .facts{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin:40px auto 0;font-size:13.5px;color:var(--muted);}
@@ -189,7 +189,7 @@
     .wrap{padding:0 16px;}
     .pillnav{overflow-x:auto;justify-content:flex-start;padding-top:16px;} .pillnav::-webkit-scrollbar{display:none;}
     .pill .searchbtn{display:none;}
-    .hero{padding:96px 0 8px;} .facts{gap:8px 16px;font-size:12.5px;}
+    .hero{padding:116px 0 8px;} .facts{gap:8px 16px;font-size:12.5px;}
   }
 </style>
 </head>

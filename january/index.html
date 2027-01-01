@@ -46,10 +46,10 @@
   .wrap{max-width:1160px;margin:0 auto;padding:0 22px;}
   section{position:relative;}
 
-  .sitelogo{position:fixed;top:22px;left:24px;z-index:60;width:26px;height:26px;display:flex;align-items:center;justify-content:center;color:var(--ink);opacity:.92;transition:opacity .2s,transform .2s;view-transition-name:sitelogo;}
+  .sitelogo{position:fixed;top:38px;left:24px;z-index:60;width:26px;height:26px;display:flex;align-items:center;justify-content:center;color:var(--ink);opacity:.92;transition:opacity .2s,transform .2s;view-transition-name:sitelogo;}
   .sitelogo:hover{opacity:1;transform:scale(1.06);}
   .sitelogo svg{width:100%;height:100%;display:block;}
-  @media(max-width:640px){.sitelogo{top:16px;left:16px;width:22px;height:22px;}}
+  @media(max-width:640px){.sitelogo{top:30px;left:16px;width:22px;height:22px;}}
   .pillnav{display:flex;justify-content:center;padding:24px 16px 0;position:fixed;top:0;left:0;right:0;z-index:60;pointer-events:none;}
   .pillnav .pill{pointer-events:auto;}
   .pill{display:inline-flex;align-items:center;line-height:1;background:var(--pill-bg);border:1px solid rgba(255,255,255,0.1);
@@ -94,9 +94,9 @@
   .fade{opacity:0;transition:opacity .6s ease;}
   .fade.loaded{opacity:1;}
 
-  .eyebrow{font-size:12px;letter-spacing:0.32em;text-transform:uppercase;color:var(--faint);font-weight:600;display:flex;align-items:center;justify-content:center;gap:18px;padding:12px 0;}
+  .eyebrow{font-size:12px;letter-spacing:0.32em;text-transform:uppercase;color:var(--faint);font-weight:600;display:flex;align-items:center;justify-content:center;gap:18px;padding:22px 0;}
   .eyebrow::before,.eyebrow::after{content:"";height:1px;width:46px;background:var(--line);}
-  .hero{text-align:center;padding:108px 0 12px;}
+  .hero{text-align:center;padding:136px 0 12px;}
   .hero h1{font-size:clamp(46px,8.6vw,116px);line-height:0.98;letter-spacing:-0.02em;margin:34px auto 0;max-width:15ch;}
   .hero .sub{font-size:clamp(17px,2.1vw,21px);color:var(--muted);max-width:54ch;margin:30px auto 0;}
   .facts{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin:40px auto 0;font-size:13.5px;color:var(--muted);}
@@ -189,7 +189,7 @@
     .wrap{padding:0 16px;}
     .pillnav{overflow-x:auto;justify-content:flex-start;padding-top:16px;} .pillnav::-webkit-scrollbar{display:none;}
     .pill .searchbtn{display:none;}
-    .hero{padding:96px 0 8px;} .facts{gap:8px 16px;font-size:12.5px;}
+    .hero{padding:116px 0 8px;} .facts{gap:8px 16px;font-size:12.5px;}
   }
 </style>
 </head>
@@ -243,7 +243,7 @@ const CASES={
    appUrl:'https://apps.apple.com/us/app/january-ai-health-tracker/id6470235391',appLabel:'Download January AI',next:'linkedin'},
 
  'linkedin':{name:'LinkedIn',cat:'LinkedIn · Premium & Growth',role:'Design Lead, Premium & Growth',platform:'iOS, Android & Web',
-   h:['Reimagining the professional ','profile','.'],sub:'Leading the design of LinkedIn Premium to unlock new opportunities for members and drive business growth.',
+   h:['Reimagining the professional ','profile','.'],sub:'Leading the design of LinkedIn Premium to unlock<br>new opportunities for members and drive business growth.',
    blocks:[{t:'phone',kind:'video',src:'linkedin-calendly-scr.mp4',poster:'linkedin-calendly-scr-poster.jpg',single:true,cap:'LinkedIn Premium, profile to booked meeting'}],
    quote:'',outHead:'A Premium profile that earns the next conversation.',
    stats:[['1B+','members reached'],['Calendly','shipped integration'],['< 24h','concept to prototype']],
@@ -272,7 +272,7 @@ const CASES={
 
  'littlemonsters':{name:'Little Monsters',cat:'Co-Founder · Lady Gaga',role:'Creator',platform:'Web & iOS',
    h:['A fan network for ','Lady Gaga','.'],sub:'Co-founded and created LittleMonsters.com alongside Lady Gaga, pioneering a new way for artists and fans to connect online.',
-   blocks:[{t:'wide',src:'cs-dunked-09.jpg',cap:'The original whiteboard, April 2011'},{t:'band',label:'The idea',h2:'Fans as artists, not <em>audience</em>.'},{t:'duo',cells:[['cs-dunked-10.png','A feed that felt like a gallery.'],['cs-dunked-11.png','One tap to share your work.']]},{t:'band',label:'Fan art = fine art',h2:'Their work, treated with <em>reverence</em>.'},{t:'duo',cells:[['cs-dunked-12.jpg','Helen Green'],['cs-dunked-13.jpg','Iggy Proof']]},{t:'duo',cells:[['cs-dunked-14.jpg','DendaReloaded'],['cs-dunked-15.jpg','Community artists worldwide']]},{t:'wide',src:'littlemonsters-profile.png',cap:'My creator profile, with Mother Monster in the comments'},{t:'videos',items:[{id:'KdPwpRP6ljU',cap:'Monstervision No. 1, the Film Project'}]},{t:'band',label:'Impact',h2:'An era people still <em>talk about</em>.'},{t:'reel',src:'lm-gaga.jpg',cap:'With Lady Gaga, 2011'},{t:'reel',src:'littlemonsters-reel.mp4',poster:'littlemonsters-reel.jpg',cap:'Creators still make retrospectives about an era you simply had to be there for.'},{t:'press',label:'Press',items:[['WIRED','wired.com','https://www.wired.com/story/troy-carter/'],['TechCrunch','techcrunch.com','https://techcrunch.com/2012/02/16/lady-gaga-backed-backplane-raises-over-4m-from-sequoia-more-acquires-sharing-platform-cortex/'],['Rolling Stone','rollingstone.com','https://www.rollingstone.com/culture/culture-news/lady-gaga-launches-social-network-for-little-monsters-backplane-ceo-talks-online-fan-identity-191943/'],['Fast Company','fastcompany.com','https://www.fastcompany.com/3001735/owning-her-eating-disorder-lady-gaga-models-leadership'],['CNN','cnn.com','https://www.cnn.com/2012/02/08/tech/social-media/lady-gaga-social-little-monsters'],['ABC News','abcnews.go.com','https://abcnews.go.com/blogs/technology/2012/07/lady-gagas-little-monsters-social-network-launches'],['NME','nme.com','https://www.nme.com/news/music/lady-gaga-276-1268750'],['VICE','vice.com','https://www.vice.com/en/article/lady-gaga-online-fandom-culture-little-monsters/'],['TIME','time.com','https://time.com/archive/7081887/portraits-of-lady-gagas-little-monsters/']]}],
+   blocks:[{t:'wide',src:'cs-dunked-09.jpg',cap:'The original whiteboard, April 2011'},{t:'band',label:'The idea',h2:'Fans as artists, not <em>audience</em>.'},{t:'duo',cells:[['cs-dunked-10.png','A feed that felt like a gallery.'],['cs-dunked-11.png','One tap to share your work.']]},{t:'band',label:'Fan art = fine art',h2:'Their work, treated with <em>reverence</em>.'},{t:'duo',cells:[['cs-dunked-12.jpg','Helen Green'],['cs-dunked-13.jpg','Iggy Proof']]},{t:'duo',cells:[['cs-dunked-14.jpg','DendaReloaded'],['cs-dunked-15.jpg','Community artists worldwide']]},{t:'wide',src:'littlemonsters-profile.png',cap:'My creator profile, with Mother Monster in the comments'},{t:'videos',items:[{id:'KdPwpRP6ljU',cap:'Monstervision No. 1, the Film Project'}]},{t:'band',label:'Impact',h2:'An era people still <em>talk about</em>.'},{t:'reel',src:'lm-gaga.jpg',cap:'With Lady Gaga, 2011'},{t:'reel',src:'littlemonsters-reel.mp4',poster:'littlemonsters-reel.jpg',cap:'Creators still make retrospectives about an era you simply had to be there for.'},{t:'press',label:'Press',items:[['WIRED','wired.com','https://www.wired.com/story/troy-carter/'],['TechCrunch','techcrunch.com','https://techcrunch.com/2012/02/16/lady-gaga-backed-backplane-raises-over-4m-from-sequoia-more-acquires-sharing-platform-cortex/'],['Rolling Stone','rollingstone.com','https://www.rollingstone.com/culture/culture-news/lady-gaga-launches-social-network-for-little-monsters-backplane-ceo-talks-online-fan-identity-191943/'],['Fast Company','fastcompany.com','https://www.fastcompany.com/3001735/owning-her-eating-disorder-lady-gaga-models-leadership'],['CNN','cnn.com','https://www.cnn.com/2012/02/08/tech/social-media/lady-gaga-social-little-monsters'],['ABC News','abcnews.go.com','https://abcnews.go.com/blogs/technology/2012/07/lady-gagas-little-monsters-social-network-launches'],['NME','nme.com','https://www.nme.com/news/music/lady-gaga-276-1268750'],['VICE','vice.com','https://www.vice.com/en/article/lady-gaga-online-fandom-culture-little-monsters/'],['TIME Magazine','time.com','https://time.com/archive/7081887/portraits-of-lady-gagas-little-monsters/']]}],
    quote:'An online creative community for the super-fans to come together to share, create and inspire.',outHead:'Zero to a million superfans, before fan platforms existed.',
    stats:[['0 → 1M','Little Monsters'],['+30%','concert merch lift'],['2011','ahead of its time']],
    appUrl:'https://littlemonsters.com',appLabel:'Visit LittleMonsters.com',next:'flow-wallet'},
