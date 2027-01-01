@@ -96,6 +96,7 @@
 
   .eyebrow{font-size:12px;letter-spacing:0.32em;text-transform:uppercase;color:var(--faint);font-weight:600;display:flex;align-items:center;justify-content:center;gap:18px;padding:22px 0;}
   .eyebrow::before,.eyebrow::after{content:"";height:1px;width:46px;background:var(--line);}
+  @media(max-width:560px){.eyebrow .cat-m{display:none;} .sub .d-br{display:none;}}
   .hero{text-align:center;padding:136px 0 12px;}
   .hero h1{font-size:clamp(46px,8.6vw,116px);line-height:0.98;letter-spacing:-0.02em;margin:34px auto 0;max-width:15ch;}
   .hero .sub{font-size:clamp(17px,2.1vw,21px);color:var(--muted);max-width:54ch;margin:30px auto 0;}
@@ -242,8 +243,8 @@ const CASES={
    stats:[['54M+','foods in the database'],['4.5★','on the App Store'],['Sensor-free','glucose prediction']],heroStats:[['54M+','foods'],['4.5★','App Store']],
    appUrl:'https://apps.apple.com/us/app/january-ai-health-tracker/id6470235391',appLabel:'Download January AI',next:'linkedin'},
 
- 'linkedin':{name:'LinkedIn',cat:'LinkedIn · Premium & Growth',role:'Design Lead, Premium & Growth',platform:'iOS, Android & Web',
-   h:['Reimagining the professional ','profile','.'],sub:'Leading the design of LinkedIn Premium to unlock<br>new opportunities for members and drive business growth.',
+ 'linkedin':{name:'LinkedIn',cat:'LinkedIn · Premium<span class="cat-m"> & Growth</span>',role:'Design Lead, Premium & Growth',platform:'iOS, Android & Web',
+   h:['Reimagining the professional ','profile','.'],sub:'Leading the design of LinkedIn Premium to unlock<br class="d-br">new opportunities for members and drive business growth.',
    blocks:[{t:'phone',kind:'video',src:'linkedin-calendly-scr.mp4',poster:'linkedin-calendly-scr-poster.jpg',single:true,cap:'LinkedIn Premium, profile to booked meeting'}],
    quote:'',outHead:'A Premium profile that earns the next conversation.',
    stats:[['1B+','members reached'],['Calendly','shipped integration'],['< 24h','concept to prototype']],
