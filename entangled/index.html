@@ -80,8 +80,8 @@
   .cmdk-item .c-sub{color:var(--faint);font-size:12.5px;white-space:nowrap;}
   .cmdk-item.sel,.cmdk-item:hover{background:rgba(255,255,255,0.06);}
   body.light .cmdk-item.sel,body.light .cmdk-item:hover{background:rgba(0,0,0,0.05);}
-  .themebtn{display:inline-flex;align-items:center;justify-content:center;padding:8px 9px;margin-left:2px;background:none;border:none;color:var(--muted);cursor:pointer;line-height:1;transition:color .2s;}
-  .themebtn:hover{color:var(--ink);}
+  .themebtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;margin-left:2px;background:none;border:none;color:var(--muted);cursor:pointer;line-height:1;transition:color .2s,background-color .25s ease,transform .35s cubic-bezier(.22,1,.36,1);}
+  .themebtn:hover{color:var(--ink);background:color-mix(in srgb,var(--stroke) 60%,transparent);transform:rotate(15deg);}
   .themebtn svg{width:16px;height:16px;}
   @keyframes gradient-shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
   .ring-btn{position:relative;isolation:isolate;}
