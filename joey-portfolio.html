@@ -2089,18 +2089,18 @@
 /* ============ DATA ============ */
 const PROJECTS = [
   {
-    slug: 'linkedin-premium', name: 'LinkedIn', category: 'Premium & AI',
+    slug: 'linkedin', name: 'LinkedIn', category: 'Premium & AI',
     summary: 'Leading mobile design for LinkedIn Premium at hundreds-of-millions scale. AI-native prototyping driving engagement and monetization.',
     img: 'linkedin-device.png', fit: 'contain', mediaClass: 'li-fill'   // multi-device launch tile, soft spotlight
   },
   {
-    slug: 'wing', name: 'Google X', category: 'Moonshot Factory · AI Drones',
+    slug: 'googlex', name: 'Google X', category: 'Moonshot Factory · AI Drones',
     summary: "Consumer mobile design for Alphabet's drone delivery moonshot. First FAA-approved drone delivery experience.",
     img: 'googlex-screen-poster.jpg',
     video: 'googlex-screen.mp4', frame: true   // OpenSky app, in the 17 Pro frame
   },
   {
-    slug: 'january-ai', name: 'January AI', category: 'Mobile · AI Health',
+    slug: 'january', name: 'January AI', category: 'Mobile · AI Health',
     summary: 'iOS design for clinical-grade AI nutrition. See a food’s impact before you eat it.',
     img: 'january-screen-poster.jpg', video: 'january-screen.mp4', frame: true   // live food-scan in the 17 Pro frame
   },
@@ -2117,7 +2117,7 @@ const PROJECTS = [
     video: 'folio-screen.mp4', frame: true, nudge: true      // folio feed, nudged up-left in the 17 Pro frame
   },
   {
-    slug: 'little-monsters', name: 'Lady Gaga', category: 'Creator · Little Monsters',
+    slug: 'littlemonsters', name: 'Lady Gaga', category: 'Creator · Little Monsters',
     summary: "Co-founded a creative social platform with Lady Gaga before fan platforms were a category. Fan art as fine art.",
     img: 'ladygaga-screen.png', frame: true     // ARTPOP post, in the 17 Pro frame
   },
@@ -2203,7 +2203,7 @@ const TESTIMONIALS = [
     const cls = `work-card reveal group ${p.extra ? 'work-extra' : ''}`;
     return p.wip
       ? `<div class="${cls}">${media}${meta}</div>`
-      : `<a href="case-study.html#${p.slug}" class="${cls}">${media}${meta}</a>`;
+      : `<a href="/${p.slug}" class="${cls}">${media}${meta}</a>`;
   }).join('');
 })();
 
@@ -3007,12 +3007,12 @@ if (typeof bootAskJoey === 'function') { try { bootAskJoey(); } catch(e) { conso
     { ico: '✦', label: 'Think. Prompt. Create.', sub: 'Book', run: () => goSection('#book') },
     { ico: '❝', label: 'Testimonials',         sub: 'Section', run: () => goSection('#testimonials') },
     { ico: '✉', label: 'Contact',              sub: 'Section', run: () => goSection('#contact') },
-    { ico: '◆', label: 'LinkedIn Premium',     sub: 'Case study', run: () => go('case-study.html#linkedin-premium') },
-    { ico: '◆', label: 'Wing @ Google X',      sub: 'Case study', run: () => go('case-study.html#wing') },
-    { ico: '◆', label: 'January AI',           sub: 'Case study', run: () => go('case-study.html#january-ai') },
-    { ico: '◆', label: 'Flow Wallet',          sub: 'Case study', run: () => go('case-study.html#flow-wallet') },
-    { ico: '◆', label: 'Folio',                sub: 'Case study', run: () => go('case-study.html#folio') },
-    { ico: '◆', label: 'Lady Gaga',            sub: 'Case study', run: () => go('case-study.html#little-monsters') },
+    { ico: '◆', label: 'LinkedIn Premium',     sub: 'Case study', run: () => go('/linkedin') },
+    { ico: '◆', label: 'Wing @ Google X',      sub: 'Case study', run: () => go('/googlex') },
+    { ico: '◆', label: 'January AI',           sub: 'Case study', run: () => go('/january') },
+    { ico: '◆', label: 'Flow Wallet',          sub: 'Case study', run: () => go('/flow-wallet') },
+    { ico: '◆', label: 'Folio',                sub: 'Case study', run: () => go('/folio') },
+    { ico: '◆', label: 'Lady Gaga',            sub: 'Case study', run: () => go('/littlemonsters') },
     { ico: '📄', label: 'Résumé',              sub: 'Page', run: () => go('resume.html') },
     { ico: '◐', label: 'Toggle Earth / Space', sub: 'Theme', run: () => document.getElementById('themeToggle')?.click() },
     { ico: '💬', label: 'Talk to Joey',         sub: 'Agent', run: () => window.joeyOpenAgent && window.joeyOpenAgent() },

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loop · Joey Primiani</title>
+<meta name="description" content="Your coding agents, in your pocket. Approve actions, review changes, and stay in control from anywhere.">
+<meta name="author" content="Joey Primiani">
+<meta name="theme-color" content="#08080a">
+<meta property="og:site_name" content="Joey Primiani">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Loop · Joey Primiani">
+<meta property="og:description" content="Your coding agents, in your pocket. Approve actions, review changes, and stay in control from anywhere.">
+<meta property="og:url" content="https://www.joeyprimiani.com/loop">
+<meta property="og:image" content="https://officialjp.com/work/loop-screen-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@jp">
+<meta name="twitter:title" content="Loop · Joey Primiani">
+<meta name="twitter:description" content="Your coding agents, in your pocket. Approve actions, review changes, and stay in control from anywhere.">
+<meta name="twitter:image" content="https://officialjp.com/work/loop-screen-poster.jpg">
+<link rel="canonical" href="https://www.joeyprimiani.com/loop">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Loop","headline":"Keep a human<br>in the loop.","description":"Your coding agents, in your pocket. Approve actions, review changes, and stay in control from anywhere.","url":"https://www.joeyprimiani.com/loop","image":"https://officialjp.com/work/loop-screen-poster.jpg","author":{"@type":"Person","name":"Joey Primiani","url":"https://www.joeyprimiani.com"},"creator":{"@type":"Person","name":"Joey Primiani"},"publisher":{"@type":"Person","name":"Joey Primiani"},"mainEntityOfPage":"https://www.joeyprimiani.com/loop","dateCreated":"2026"}</script>
+<link rel="icon" type="image/svg+xml" href="https://officialjp.com/work/favicon.svg">
+<link rel="apple-touch-icon" href="https://officialjp.com/work/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08080a; --panel:#131316; --ink:#f4f2ec; --muted:#b4b0a6; --faint:#8b877d;
+    --line:rgba(255,255,255,0.09); --accent:#a99dff;
+    --pill-bg:rgba(20,20,20,0.85); --pill-active:rgba(255,255,255,0.11); --cine-gray:linear-gradient(135deg,#24242c,#141419); --surface:#141414; --stroke:#1f1f1f;
+  }
+  body.light{
+    --bg:#f3f1ec; --panel:#ffffff; --ink:#16150f; --muted:#6b6860; --faint:#9a968c;
+    --line:rgba(22,21,15,0.12); --pill-bg:rgba(253,251,248,0.85); --pill-active:#ffffff; --surface:#f2efe9; --stroke:#e3ddd2;
+    --cine-gray:linear-gradient(135deg,#ecebe5,#e0ddd5);
+  }
+  @view-transition{navigation:auto;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;}
+  .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;}
+  em{font-style:italic;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px;}
+  section{position:relative;}
+
+  .sitelogo{position:fixed;top:22px;left:24px;z-index:60;width:26px;height:26px;display:flex;align-items:center;justify-content:center;color:var(--ink);opacity:.92;transition:opacity .2s,transform .2s;view-transition-name:sitelogo;}
+  .sitelogo:hover{opacity:1;transform:scale(1.06);}
+  .sitelogo svg{width:100%;height:100%;display:block;}
+  @media(max-width:640px){.sitelogo{top:16px;left:16px;width:22px;height:22px;}}
+  .pillnav{display:flex;justify-content:center;padding:24px 16px 0;position:fixed;top:0;left:0;right:0;z-index:60;pointer-events:none;}
+  .pillnav .pill{pointer-events:auto;}
+  .pill{display:inline-flex;align-items:center;line-height:1;background:var(--pill-bg);border:1px solid rgba(255,255,255,0.1);
+    border-radius:999px;padding:8px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);view-transition-name:navpill;}
+  body.light .pill{border-color:rgba(0,0,0,0.06);}
+  ::view-transition-old(navpill),::view-transition-new(navpill){height:100%;}
+  .pill .item{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;
+    font-size:14px;font-weight:500;line-height:1.43;text-decoration:none;cursor:pointer;white-space:nowrap;background:none;border:none;font-family:inherit;transition:color .2s,background .2s;}
+  .pill .link{color:var(--muted);} .pill .link:hover{color:var(--ink);}
+  .pill .chip{background:color-mix(in srgb,var(--stroke) 50%,transparent);color:var(--ink);}
+  .pill .vdiv{width:1px;height:20px;background:var(--stroke);margin:0 4px;flex:none;}
+  .pill .sayhi{padding:0;}
+  .pill .sayhi-in{display:inline-flex;align-items:center;gap:4px;padding:8px 16px;border-radius:999px;background:var(--surface);color:var(--ink);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+  .cmdk-btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:8px 11px;margin-left:4px;cursor:pointer;background:var(--surface);border:1px solid var(--stroke);color:var(--muted);font-family:inherit;font-size:14px;line-height:1;transition:color .2s,border-color .2s;}
+  .cmdk-btn:hover{color:var(--ink);}
+  .cmdk-btn svg{width:15px;height:15px;}
+  .cmdk-btn .cmdk-kbd{font-size:11px;letter-spacing:.04em;}
+  .cmdk-btn:hover{border-color:rgba(137,170,204,0.55);}
+  .cmdk-btn:focus-visible,.themebtn:focus-visible,.pill .item:focus-visible{outline:2px solid #89AACC;outline-offset:2px;}
+  .cmdk{position:fixed;inset:0;z-index:200;display:none;align-items:flex-start;justify-content:center;padding:14vh 16px 16px;background:rgba(0,0,0,0.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+  .cmdk.open{display:flex;}
+  .cmdk-box{width:min(560px,100%);background:var(--surface);border:1px solid rgba(255,255,255,0.12);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);}
+  body.light .cmdk-box{border-color:rgba(0,0,0,0.1);}
+  .cmdk-input{width:100%;padding:18px 20px;background:none;border:none;outline:none;color:var(--ink);font-size:17px;font-family:inherit;border-bottom:1px solid var(--line);}
+  .cmdk-list{max-height:52vh;overflow-y:auto;padding:8px;}
+  .cmdk-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;cursor:pointer;color:var(--ink);}
+  .cmdk-item .c-name{font-weight:600;font-size:15px;}
+  .cmdk-item .c-sub{color:var(--faint);font-size:12.5px;white-space:nowrap;}
+  .cmdk-item.sel,.cmdk-item:hover{background:rgba(255,255,255,0.06);}
+  body.light .cmdk-item.sel,body.light .cmdk-item:hover{background:rgba(0,0,0,0.05);}
+  .themebtn{display:inline-flex;align-items:center;justify-content:center;padding:8px 9px;margin-left:2px;background:none;border:none;color:var(--muted);cursor:pointer;line-height:1;transition:color .2s;}
+  .themebtn:hover{color:var(--ink);}
+  .themebtn svg{width:16px;height:16px;}
+  @keyframes gradient-shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .ring-btn{position:relative;isolation:isolate;}
+  .ring-btn::before{content:'';position:absolute;inset:-2px;border-radius:9999px;padding:2px;background:linear-gradient(90deg,#89AACC,#4E85BF,#89AACC);background-size:200% 200%;animation:gradient-shift 6s ease infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s ease;z-index:-1;}
+  .ring-btn:hover::before{opacity:1;}
+
+  @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  .skel{background-image:linear-gradient(100deg,rgba(255,255,255,0.05) 20%,rgba(255,255,255,0.13) 40%,rgba(255,255,255,0.05) 60%);background-size:200% 100%;animation:shimmer 1.5s ease-in-out infinite;}
+  body.light .skel{background-image:linear-gradient(100deg,rgba(22,21,15,0.04) 20%,rgba(22,21,15,0.09) 40%,rgba(22,21,15,0.04) 60%);}
+  .fade{opacity:0;transition:opacity .6s ease;}
+  .fade.loaded{opacity:1;}
+
+  .eyebrow{font-size:12px;letter-spacing:0.32em;text-transform:uppercase;color:var(--faint);font-weight:600;display:flex;align-items:center;justify-content:center;gap:18px;}
+  .eyebrow::before,.eyebrow::after{content:"";height:1px;width:46px;background:var(--line);}
+  .hero{text-align:center;padding:108px 0 12px;}
+  .hero h1{font-size:clamp(46px,8.6vw,116px);line-height:0.98;letter-spacing:-0.02em;margin:34px auto 0;max-width:15ch;}
+  .hero .sub{font-size:clamp(17px,2.1vw,21px);color:var(--muted);max-width:54ch;margin:30px auto 0;}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin:40px auto 0;font-size:13.5px;color:var(--muted);}
+  .facts b{color:var(--ink);font-weight:600;} .facts .sep{color:var(--faint);}
+
+  .phones{display:flex;gap:clamp(14px,2.6vw,36px);justify-content:center;align-items:flex-end;padding:56px 0 12px;flex-wrap:wrap;}
+  .phones.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3.5vw,48px);max-width:820px;margin:0 auto;}
+  .phones.grid2 .phone{width:100%;}
+  .phone{width:clamp(220px,32vw,320px);flex:none;}
+  .phone.single{width:clamp(280px,42vw,420px);}
+  .phone .framed{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 56px rgba(0,0,0,.55));}
+  .frame{position:relative;aspect-ratio:1752/3616;filter:drop-shadow(0 30px 56px rgba(0,0,0,.55));}
+  .frame .clip{position:absolute;left:4.17%;top:1.74%;width:91.6%;height:96.5%;border-radius:9% / 4.4%;overflow:hidden;z-index:1;background:#000;}
+  .frame .clip>img,.frame .clip>video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(var(--zoom,1));transform-origin:center 42%;}
+  .frame .clip>iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform:scale(var(--zoom,1));transform-origin:center 38%;}
+  .frame .bezel{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;}
+  .cap-c{text-align:center;color:var(--faint);font-size:12.5px;letter-spacing:0.04em;padding-top:12px;}
+
+  .tipwrap{position:relative;}
+  .tip{position:absolute;left:50%;bottom:16%;transform:translateX(-50%) translateY(8px);background:rgba(18,18,18,0.92);color:#fff;border:1px solid rgba(255,255,255,0.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px 15px;border-radius:999px;font-size:12.5px;font-weight:500;white-space:nowrap;letter-spacing:.01em;opacity:0;transition:opacity .25s ease,transform .25s ease;pointer-events:none;z-index:6;box-shadow:0 10px 30px rgba(0,0,0,.45);}
+  .tipwrap:hover .tip{opacity:1;transform:translateX(-50%) translateY(0);}
+  .protoframe{width:min(330px,80%);margin:0 auto;border-radius:34px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative;aspect-ratio:9/19.5;box-shadow:0 30px 56px rgba(0,0,0,.5);}
+  .protoframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transform:scale(var(--zoom,1));transform-origin:center 38%;}
+  .portrait{width:min(340px,82%);margin:0 auto;border-radius:30px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative;aspect-ratio:9/19;}
+  .fullimg{max-width:100%;margin:0 auto;}
+  .fullimg img{width:100%;height:auto;display:block;border-radius:20px;border:1px solid var(--line);}
+  .imgrid{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:clamp(14px,2vw,22px);max-width:100%;margin:0 auto;}
+  .imgrid .gcell img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:18px;border:1px solid var(--line);}
+  @media(max-width:640px){.imgrid{grid-template-columns:1fr;max-width:420px;}}
+  .presslogos{display:flex;flex-wrap:wrap;gap:12px 14px;justify-content:center;align-items:center;max-width:860px;margin:0 auto;}
+  .plogo{text-decoration:none;color:var(--ink);font-size:clamp(14px,1.6vw,17px);font-weight:600;letter-spacing:.01em;border:1px solid rgba(255,255,255,0.18);border-radius:999px;padding:9px 18px;opacity:.85;transition:opacity .2s,border-color .2s,background .2s;}
+  body.light .plogo{border-color:rgba(0,0,0,0.16);}
+  .plogo:hover{opacity:1;border-color:var(--muted);background:rgba(255,255,255,0.05);}
+  body.light .plogo:hover{background:rgba(0,0,0,0.04);}
+  .reel{max-width:420px;margin:0 auto;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000;}
+  .reel video,.reel img{width:100%;height:auto;display:block;}
+  .portrait video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+
+  .wide{width:100%;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#0d0d10;aspect-ratio:16/10;position:relative;}
+  .wide img,.wide video{position:absolute;inset:0;width:100%;height:100%;object-fit:var(--wfit,cover);}
+
+  .vidrow{display:grid;grid-template-columns:1fr;gap:clamp(40px,6vw,72px);}
+  .vidcell{display:block;}
+  .ytwrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#000;}
+  .ytwrap iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(1.04);width:100%;height:100%;border:0;pointer-events:none;}
+  .ytwrap::after{content:"";position:absolute;inset:0;z-index:3;}
+
+  .band{text-align:center;padding:clamp(80px,12vw,150px) 0 clamp(36px,6vw,64px);}
+  .band.tight{padding-bottom:0;} .band.after{padding-top:clamp(48px,7vw,80px);}
+  .band .label{font-size:12px;letter-spacing:0.26em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:26px;}
+  .band h2{font-size:clamp(26px,3.6vw,42px);line-height:1.12;letter-spacing:-0.01em;max-width:32ch;margin:0 auto;color:var(--ink);}
+  .band.after h2{max-width:46ch;}
+  .band h2 em.line2{display:block;margin-top:0.18em;white-space:nowrap;}
+  @media(max-width:560px){.band h2 em.line2{font-size:clamp(22px,7vw,30px);}}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .duo .cell{border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1/1;background:#0d0d10;position:relative;}
+  .duo img{width:100%;height:100%;object-fit:cover;}
+  .duo .cc{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;z-index:2;color:#fff;background:linear-gradient(to top,rgba(4,4,6,0.8),transparent);font-size:15px;font-weight:500;}
+
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;}
+  .trio .d{padding:34px 22px;border:1px solid var(--line);border-radius:22px;background:var(--panel);}
+  .trio .n{font-size:13px;color:var(--accent);letter-spacing:0.1em;margin-bottom:14px;}
+  .trio .d p{font-size:clamp(17px,2.1vw,21px);line-height:1.25;letter-spacing:-0.01em;}
+  .trio .d .big{font-size:clamp(30px,3.8vw,46px);line-height:1.05;margin-bottom:8px;}
+  .trio .d .k{font-size:13px;color:var(--muted);}
+
+  .cine{margin-top:clamp(48px,7vw,80px);border-radius:30px;overflow:hidden;position:relative;min-height:clamp(320px,42vh,460px);display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--cine-gray);}
+  .cine .q{text-align:center;color:var(--ink);padding:24px;max-width:min(1000px,92%);}
+  .cine .q p{font-size:clamp(30px,4.8vw,58px);line-height:1.06;letter-spacing:-0.01em;}
+  .cine .q .by{margin-top:18px;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:var(--faint);font-weight:600;}
+
+  .foot{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:clamp(56px,8vw,96px) 0 40px;}
+  .foot.one{grid-template-columns:1fr;}
+  .foot a{text-decoration:none;color:inherit;padding:32px;border:1px solid var(--line);border-radius:24px;background:var(--panel);display:flex;flex-direction:column;justify-content:space-between;min-height:176px;transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .3s;}
+  .foot a:hover{transform:translateY(-3px);border-color:var(--ink);}
+  .foot .lbl{font-size:11.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:12px;}
+  .foot .big{font-size:30px;letter-spacing:-0.01em;}
+  .foot .cta{background:var(--accent);color:#08080a;border-color:transparent;} .foot .cta .lbl{color:rgba(8,8,10,0.6);}
+  .foot .arrow{font-size:22px;align-self:flex-end;}
+
+  .sitefoot{border-top:1px solid var(--line);padding:34px 0 70px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;}
+  .sitefoot .links{display:flex;flex-wrap:wrap;gap:22px;}
+  .sitefoot a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s;}
+  .sitefoot a:hover{color:var(--ink);}
+  .sitefoot .copy{font-size:13px;letter-spacing:0.28em;text-transform:uppercase;color:var(--faint);}
+
+  @media(max-width:760px){.duo,.trio,.foot{grid-template-columns:1fr;}}
+  @media(max-width:600px){
+    .wrap{padding:0 16px;}
+    .pillnav{overflow-x:auto;justify-content:flex-start;padding-top:16px;} .pillnav::-webkit-scrollbar{display:none;}
+    .pill .searchbtn{display:none;}
+    .hero{padding:96px 0 8px;} .facts{gap:8px 16px;font-size:12.5px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="sitelogo" href="https://www.joeyprimiani.com/" aria-label="Joey Primiani home"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2 L5 13.5 L11 13.5 L10 22 L19 9.5 L13 9.5 L14 2 Z" fill="currentColor"/></svg></a>
+  <nav class="pillnav">
+    <div class="pill">
+      <a class="item link" href="https://officialjp.com/work/"><span aria-hidden="true">←</span> All work</a>
+      <span class="vdiv"></span>
+      <span class="item chip" id="navName">Case study</span>
+      <span class="vdiv"></span>
+      <a class="item ring-btn sayhi" href="mailto:jprimiani@gmail.com"><span class="sayhi-in">Say hi <span aria-hidden="true">↗</span></span></a>
+      <span class="vdiv"></span>
+      <button class="cmdk-btn searchbtn" type="button" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="cmdk-kbd">⌘K</span></button>
+      <button class="themebtn" id="themeBtn" type="button" aria-label="Toggle theme"></button>
+    </div>
+  </nav>
+  <main id="app"></main>
+  <div id="cmdk" class="cmdk" role="dialog" aria-modal="true" aria-label="Search" aria-hidden="true"><div class="cmdk-box"><input id="cmdkInput" class="cmdk-input" placeholder="Search case studies, sections..." autocomplete="off" spellcheck="false"><div id="cmdkList" class="cmdk-list"></div></div></div>
+</div>
+
+<script>
+const A='https://officialjp.com/work/';
+const U=u=>(/^https?:\/\//.test(u)||u.charAt(0)==='/')?u:A+u;
+const CASES={
+ 'googlex':{name:'Wing @ Google X',cat:'Google X · Moonshot',role:'Lead Product Designer',platform:'iOS, Android & Web',heroStats:[['4.8★','OpenSky'],['First','FAA-approved in U.S.']],
+   h:['Designing a future people ','trust','.'],sub:"I led the consumer experience for Wing, Alphabet's drone delivery moonshot, making autonomous aviation accessible to everyday people.",
+   blocks:[
+     {t:'phones',layout:'grid2',items:[['device','os-airspace-device.png'],['video','wing-polygon-scr.mp4','wing-polygon-scr-poster.jpg'],['screen','wing-ui-checklist.png'],['device','os-nofly-device.png']],cap:'OpenSky, the consumer app, order to doorstep'},
+     {t:'band',label:'The hard part',h2:'Attain airspace approval to make way for an autonomous aircraft.<em class="line2">Science fiction to science fact.</em>'},
+     {t:'videos',items:[{id:'mNeSoS1IqSo',cap:'OpenSky, enabling drone flyers to see the sky differently.'},{id:'4xrCuPACmq8',cap:'Wing drone delivery, a magical experience all coming together.'}]},
+     {t:'decisions',items:['Show the drone, always.','Design the failure path first.','Lean on the courier metaphor.']},
+   ],
+   quote:'Airspace for everyone.',outHead:'Shipped to the first <em>FAA-approved</em> drone delivery in the U.S.',
+   stats:[['4.8★','OpenSky, 782 ratings'],['First','FAA-approved in U.S.'],['6+','disciplines coordinated']],
+   appUrl:'https://apps.apple.com/us/app/opensky-app-for-drone-flyers/id1460758466',appLabel:'Download OpenSky',next:'january'},
+
+ 'january':{name:'January AI',cat:'January AI · AI Health · 2024',role:'Senior Product Designer',platform:'iOS',
+   h:["See a meal's impact ",'before you eat it','.'],sub:'Senior product designer on January AI: clinical-grade glucose prediction from a single photo, no sensor, on any phone.',
+   blocks:[
+     {t:'phone',kind:'video',src:'january-scan.mp4',poster:'january-scan-poster.jpg',single:true,zoom:1.12,cap:'Scan any meal and see the impact on your body'},
+     {t:'band',label:'The design problem',h2:'The model is sometimes wrong, never instant, and always <em>probabilistic</em>.'},
+     {t:'portrait',src:'january-app.mp4',poster:'january-app-poster.jpg',cap:'In the aisle, predict before you buy'},
+     {t:'wide',src:'cs-webflow-02.png',cap:'Predicted response, latency you narrate, not hide.'},
+     {t:'wide',src:'cs-webflow-03.png',cap:'Jan, a coach that is proactive about your health.'},
+   ],
+   quote:'',outHead:'Clinical-grade nutrition, calm enough to use <em>every day</em>.',
+   stats:[['54M+','foods in the database'],['4.5★','on the App Store'],['Sensor-free','glucose prediction']],heroStats:[['54M+','foods'],['4.5★','App Store']],
+   appUrl:'https://apps.apple.com/us/app/january-ai-health-tracker/id6470235391',appLabel:'Download January AI',next:'linkedin'},
+
+ 'linkedin':{name:'LinkedIn',cat:'LinkedIn · Premium & Growth · 2024',role:'Design Lead, Premium & Growth',platform:'iOS, Android & Web',
+   h:['Reimagining the professional ','profile','.'],sub:'Leading the design of LinkedIn Premium to unlock new opportunities for members and drive business growth.',
+   blocks:[{t:'phone',kind:'video',src:'linkedin-calendly-scr.mp4',poster:'linkedin-calendly-scr-poster.jpg',single:true,cap:'LinkedIn Premium, profile to booked meeting'}],
+   quote:'',outHead:'A premium profile that earns the next conversation.',
+   stats:[['1B+','members reached'],['Calendly','shipped integration'],['< 24h','concept to prototype']],
+   appUrl:'https://calendly.com/integration/linkedin',appLabel:'Try it now',next:'cortex'},
+
+ 'cortex':{name:'Cortex',cat:'Founder · Radial Sharing · 2010–2011',role:'Founder & Designer',platform:'iOS',
+   h:['','Share',' fast.'],sub:'Founder and designer of Cortex, a radial gesture for sharing anything in a single swipe. Acquired; patented.',
+   blocks:[{t:'wide',kind:'video',src:'cortex.mp4',poster:'cortex-poster.jpg',fit:'contain',bg:'#fff',cap:'Cortex, share anything in one radial swipe'}],
+   quote:'Build products that are very simple,<br>and do one thing very well.',outHead:'A gesture so fast it earned a <em>patent</em>.',
+   stats:[['Top 12','Fast Company Design'],['8,869,068','US Patent'],['Acquired','outcome']],
+   appUrl:'https://patents.google.com/patent/US8869068',appLabel:'View the patent',next:'entangled'},
+
+ 'entangled':{name:'Entangled',cat:'Co-Founder · Consciousness Tech · 2016–2017',role:'Co-Founder, Designer & Product Lead',platform:'iOS',
+   h:['Explore the ','global consciousness','.'],sub:"Co-founder and product lead on Entangled, the world's largest study of collective consciousness, with Princeton.",
+   blocks:[{t:'wide',src:'cs-dunked-03.png',cap:'Entangled, sensing the collective mind'},{t:'img',src:'entangled-map.png',cap:'Spikes across personal, local and global scales'}],
+   quote:'A radical new technology<br>to explore the nature of reality.',outHead:"The world's largest collective-consciousness study.",
+   stats:[["World's largest",'consciousness study'],['Princeton','research partner'],['Nominated','FWA Awards']],
+   appUrl:'https://entangled.org',appLabel:'Download Entangled',next:'studio-xo'},
+
+ 'studio-xo':{name:'Studio XO',cat:'Wearable Tech · Couture · 2014–2017',role:'App Creator & Product Lead',platform:'iOS',
+   h:['The future of<br>','fashion technology','.'],sub:"Product lead and board advisor at Studio XO, the couture-tech house behind Lady Gaga's flying dress.",
+   blocks:[{t:'wide',kind:'video',src:'studioxo.mp4',poster:'studioxo-poster.jpg',cap:'Studio XO, where couture meets code'},{t:'wide',src:'studioxo-hero.jpg',cap:'XO, app-connected couture'},{t:'band',label:'The app',h2:'Getting dressed as an act of <em>self-expression</em>.'},{t:'grid',items:[['studioxo-app-magenta.jpg'],['studioxo-app-dress.jpg'],['studioxo-app-tshirt.jpg']],cap:'XO, customize what your clothing displays'},{t:'wide',kind:'video',src:'studioxo-infiniti.mp4',cap:'From sketch to runway'},{t:'band',label:'Couture, engineered',h2:"VOLANTIS, the world's first <em>flying dress</em>."},{t:'wide',kind:'video',src:'studioxo-brand.mp4',poster:'studioxo-2415-cap.jpg',cap:'2415, fibre-optic and app-connected'}],
+   quote:'Humanizing technology through what you wear.',outHead:'Couture technology, on the world stage.',
+   stats:[['Gold','Cannes Lions'],['Winner','Webby Awards'],['VOLANTIS',"Lady Gaga's flying dress"]],
+   appUrl:'https://www.benjaminmales.com/2415',appLabel:'Explore 2415',next:'littlemonsters'},
+
+ 'littlemonsters':{name:'Little Monsters',cat:'Co-Founder · Lady Gaga · 2011',role:'Creator',platform:'Web & iOS',
+   h:['A fan network for ','Lady Gaga','.'],sub:'Co-founded and created LittleMonsters.com alongside Lady Gaga, pioneering a new way for artists and fans to connect online.',
+   blocks:[{t:'wide',src:'cs-dunked-09.jpg',cap:'The original whiteboard, April 2011'},{t:'band',label:'The idea',h2:'Fans as artists, not <em>audience</em>.'},{t:'duo',cells:[['cs-dunked-10.png','A feed that felt like a gallery.'],['cs-dunked-11.png','One tap to share your work.']]},{t:'band',label:'Fan art = fine art',h2:'Their work, treated with <em>reverence</em>.'},{t:'duo',cells:[['cs-dunked-12.jpg','Helen Green'],['cs-dunked-13.jpg','Iggy Proof']]},{t:'duo',cells:[['cs-dunked-14.jpg','DendaReloaded'],['cs-dunked-15.jpg','Community artists worldwide']]},{t:'wide',src:'littlemonsters-profile.png',cap:'My creator profile, with Mother Monster in the comments'},{t:'videos',items:[{id:'KdPwpRP6ljU',cap:'Monstervision No. 1, the Film Project'}]},{t:'band',label:'Impact',h2:'An era people still <em>talk about</em>.'},{t:'reel',src:'lm-gaga.jpg',cap:'With Lady Gaga, 2011'},{t:'reel',src:'littlemonsters-reel.mp4',poster:'littlemonsters-reel.jpg',cap:'Creators still make retrospectives about an era you simply had to be there for.'},{t:'press',label:'Press',items:[['WIRED','wired.com','https://www.wired.com/story/troy-carter/'],['TechCrunch','techcrunch.com','https://techcrunch.com/2012/02/16/lady-gaga-backed-backplane-raises-over-4m-from-sequoia-more-acquires-sharing-platform-cortex/'],['Rolling Stone','rollingstone.com','https://www.rollingstone.com/culture/culture-news/lady-gaga-launches-social-network-for-little-monsters-backplane-ceo-talks-online-fan-identity-191943/'],['Fast Company','fastcompany.com','https://www.fastcompany.com/3001735/owning-her-eating-disorder-lady-gaga-models-leadership'],['CNN','cnn.com','https://www.cnn.com/2012/02/08/tech/social-media/lady-gaga-social-little-monsters'],['ABC News','abcnews.go.com','https://abcnews.go.com/blogs/technology/2012/07/lady-gagas-little-monsters-social-network-launches'],['NME','nme.com','https://www.nme.com/news/music/lady-gaga-276-1268750'],['VICE','vice.com','https://www.vice.com/en/article/lady-gaga-online-fandom-culture-little-monsters/'],['TIME','time.com','https://time.com/archive/7081887/portraits-of-lady-gagas-little-monsters/']]}],
+   quote:'An online creative community for the super-fans to come together to share, create and inspire.',outHead:'Zero to a million superfans, before fan platforms existed.',
+   stats:[['0 → 1M','Little Monsters'],['+30%','concert merch lift'],['2011','ahead of its time']],
+   appUrl:'https://littlemonsters.com',appLabel:'Visit LittleMonsters.com',next:'flow-wallet'},
+
+ 'flow-wallet':{name:'Flow Wallet',cat:'Mobile · Web3 Wallet · 2024',role:'Product Designer, Mobile',platform:'iOS & Android',
+   h:['Self-custody crypto, built for ','everyone','.'],sub:'Product designer on Flow Wallet, self-custody without the jargon, across two runtimes, gas-free.',
+   blocks:[{t:'phones',items:[['screen','cs-appstore-02.jpg'],['screen','cs-appstore-03.jpg'],['screen','cs-appstore-04.jpg']],cap:'Flow Wallet, all your assets in one place'},{t:'img',src:'flow-wallet-hero.jpg'}],
+   quote:'Self-custody, without the jargon.',outHead:'A wallet for <em>everyone</em>.',
+   stats:[['Self-custody','custody model'],['Gas-free','transactions on Flow'],['Cadence + EVM','runtimes supported']],
+   appUrl:'https://wallet.flow.com',appLabel:'Download Flow Wallet',next:'folio'},
+
+ 'folio':{name:'Folio',cat:'Web3 · Social · 2021',role:'Founder & Product Designer',platform:'iOS & Web',
+   h:['Creative power, back to the ','artists','.'],sub:'Creator and designer of Folio, a community-first network that treats artwork like a gallery, not a storefront.',
+   blocks:[{t:'phone',kind:'video',src:'https://cdn.spottedinprod.com/community-clips/17951/1038/1791054739369-bd629eb2-7382-436b-981b-38bf12f44851-transcoded.mp4',poster:'https://cdn.spottedinprod.com/community-clips/17951/1038/1791054739369-bd629eb2-7382-436b-981b-38bf12f44851-poster.webp',single:true,cap:'Folio, a home artists want to belong to'}],
+   quote:'Give the power back to the creators.',outHead:'',
+   stats:[["Winter '21",'Launch House Web3 LA'],['Artists first','built for'],['Formichetti','featured digital twin']],
+   appUrl:'https://apps.apple.com/us/app/folio-nft-browser/id1564799115',appLabel:'Download Folio',next:'loop'},
+
+ 'loop':{name:'Loop',cat:'Concept · Agentic Coding · 2026',role:'Creator',platform:'Concept · iOS',
+   h:['Keep a human<br>in the ','loop','.'],sub:'Your coding agents, in your pocket. Approve actions, review changes, and stay in control from anywhere.',
+   blocks:[{t:'phone',kind:'video',single:true,src:'loop-screen.mp4',poster:'loop-screen-poster.jpg',cap:'Loop, approve your agents from anywhere'}],
+   quote:'A coding agent is only as useful as the human who can trust it.',outHead:'Judgment, made fast, informed and <em>trusted</em>.',
+   stats:[],
+   appUrl:'https://loop-5qv.pages.dev',appLabel:'Open the live prototype',next:'googlex'},
+};
+
+const ORDER=['googlex','january','linkedin','cortex','entangled','studio-xo','littlemonsters','flow-wallet','folio','loop'];
+const NEXTNAME={}; ORDER.forEach(s=>NEXTNAME[s]=CASES[s].name);
+
+function framed(media,zoom){
+  return `<div class="frame"><div class="clip"${zoom?` style="--zoom:${zoom}"`:''}>${media}</div><img class="bezel" src="${A}iphone17-frame.png" alt="" aria-hidden="true"></div>`;
+}
+function phoneItem(it){
+  if(it[0]==='device') return `<div class="phone"><img class="framed" loading="lazy" src="${A}${it[1]}" alt=""></div>`;
+  const m = it[0]==='video'
+    ? `<video src="${A}${it[1]}" autoplay muted loop playsinline preload="auto" poster="${A}${it[2]||''}"></video>`
+    : `<img loading="lazy" src="${A}${it[1]}" alt="">`;
+  return `<div class="phone">${framed(m)}</div>`;
+}
+function block(b){
+  if(b.t==='phones') return `<section><div class="phones ${b.layout||''}">${b.items.map(phoneItem).join('')}</div>${b.cap?`<div class="cap-c">${b.cap}</div>`:''}</section>`;
+  if(b.t==='phone'){
+    const m = b.kind==='video' ? `<video src="${U(b.src)}" autoplay muted loop playsinline preload="auto" poster="${b.poster?U(b.poster):''}"></video>` : `<img loading="lazy" src="${U(b.src)}" alt="">`;
+    return `<section><div class="phones"><div class="phone ${b.single?'single':''}">${framed(m,b.zoom)}</div></div>${b.cap?`<div class="cap-c">${b.cap}</div>`:''}</section>`;
+  }
+  if(b.t==='portrait') return `<section style="padding-top:clamp(28px,4vw,48px)"><div class="portrait"><video src="${A}${b.src}" autoplay muted loop playsinline preload="auto" poster="${A}${b.poster||''}"></video></div>${b.cap?`<div class="cap-c">${b.cap}</div>`:''}</section>`;
+  if(b.t==='reel'){const inner=/\.(mp4|webm)$/i.test(b.src)?`<video src="${U(b.src)}" autoplay muted loop playsinline preload="auto" poster="${b.poster?U(b.poster):''}"></video>`:`<img loading="lazy" src="${U(b.src)}" alt="">`;return `<section style="padding-top:clamp(28px,4vw,48px)"><div class="reel">${inner}</div>${b.cap?`<div class="cap-c">${b.cap}</div>`:''}</section>`;}
+  if(b.t==='img') return `<section style="padding-top:clamp(28px,4vw,48px)"><div class="fullimg"><img loading="lazy" src="${U(b.src)}" alt=""></div>${b.cap?`<div class="cap-c">${b.cap}</div>`:''}</section>`;
+  if(b.t==='grid') return `<section style="padding-top:clamp(28px,4vw,48px)"><div class="imgrid" style="--cols:${b.cols||b.items.length}">${b.items.map(it=>`<div class="gcell"><img loading="lazy" src="${A}${it[0]}" alt="">${it[1]?`<div class="cap-c" style="padding-top:10px">${it[1]}</div>`:''}</div>`).join('')}</div>${b.cap?`<div class="cap-c">${b.cap}</div>`:''}</section>`;
+  if(b.t==='press') return `<section class="band tight" style="padding-top:clamp(44px,6vw,84px)"><div class="label">${b.label||'Press'}</div></section><section><div class="presslogos">${b.items.map(it=>`<a class="plogo" href="${it[2]}" target="_blank" rel="noopener">${it[0]}</a>`).join('')}</div>${b.cap?`<div class="cap-c" style="padding-top:26px">${b.cap}</div>`:''}</section>`;
+  if(b.t==='wide'){
+    const m = b.kind==='video' ? `<video src="${U(b.src)}" autoplay muted loop playsinline preload="auto" poster="${b.poster?U(b.poster):''}"></video>` : `<img loading="lazy" src="${U(b.src)}" alt="">`;
+    const ws=`${b.bg?`background:${b.bg};`:''}${b.fit?`--wfit:${b.fit};`:''}`;
+    return `<section style="padding-top:clamp(28px,4vw,48px)"><div class="wide"${ws?` style="${ws}"`:''}>${m}</div>${b.cap?`<div class="cap-c">${b.cap}</div>`:''}</section>`;
+  }
+  if(b.t==='videos') return `<section style="padding-top:clamp(40px,6vw,72px)"><div class="vidrow">${b.items.map(it=>{const id=typeof it==='string'?it:it.id;const cap=typeof it==='string'?'':(it.cap||'');return `<div class="vidcell"><div class="ytwrap"><iframe src="https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&rel=0&playsinline=1" title="video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>${cap?`<div class="cap-c">${cap}</div>`:''}</div>`;}).join('')}</div>${b.cap?`<div class="cap-c">${b.cap}</div>`:''}</section>`;
+  if(b.t==='embed'){
+    const inner=`<iframe src="${b.src}" loading="lazy" style="width:100%;height:100%;border:0;display:block;"></iframe>`;
+    if(b.bare) return `<section style="padding-top:clamp(28px,4vw,48px)"><div class="protoframe tipwrap"${b.zoom?` style="--zoom:${b.zoom}"`:''}>${inner}${b.tip?`<span class="tip">${b.tip}</span>`:''}</div>${b.cap?`<div class="cap-c">${b.cap}</div>`:''}</section>`;
+    return `<section><div class="phones"><div class="phone tipwrap ${b.single?'single':''}">${framed(inner,b.zoom)}${b.tip?`<span class="tip">${b.tip}</span>`:''}</div></div>${b.cap?`<div class="cap-c">${b.cap}</div>`:''}</section>`;
+  }
+  if(b.t==='band') return `<section class="band"><div class="label">${b.label}</div><h2 class="serif">${b.h2}</h2></section>`;
+  if(b.t==='duo') return `<section><div class="duo">${b.cells.map(c=>`<div class="cell"><img loading="lazy" src="${A}${c[0]}" alt=""><div class="cc">${c[1]}</div></div>`).join('')}</div></section>`;
+  if(b.t==='decisions') return `<section class="band tight" style="padding-top:clamp(44px,6vw,84px)"><div class="label">Decisions</div></section><section><div class="trio">${b.items.map((d,i)=>`<div class="d"><div class="n serif">0${i+1}</div><p class="serif">${d}</p></div>`).join('')}</div></section>`;
+  return '';
+}
+function setMeta(n,c){let e=document.querySelector(`meta[name="${n}"]`);if(!e){e=document.createElement("meta");e.setAttribute("name",n);document.head.appendChild(e);}e.setAttribute("content",c);}
+function setProp(p,c){let e=document.querySelector(`meta[property="${p}"]`);if(!e){e=document.createElement("meta");e.setAttribute("property",p);document.head.appendChild(e);}e.setAttribute("content",c);}
+function setLink(r,h){let e=document.querySelector(`link[rel="${r}"]`);if(!e){e=document.createElement("link");e.setAttribute("rel",r);document.head.appendChild(e);}e.setAttribute("href",h);}
+function setJsonLd(o){let e=document.getElementById("ldjson");if(!e){e=document.createElement("script");e.type="application/ld+json";e.id="ldjson";document.head.appendChild(e);}e.textContent=JSON.stringify(o);}
+function caseSEO(slug,c){
+  const desc=(c.sub||"").replace(/<[^>]+>/g,"");
+  const title=c.name+" · Joey Primiani";
+  const url="https://www.joeyprimiani.com/"+slug;
+  let firstImg=(c.blocks||[]).map(b=>b.poster||((b.t==="wide"||b.t==="portrait"||b.t==="reel")&&b.kind!=="video"?b.src:0)||(b.cells&&b.cells[0]&&b.cells[0][0])||(b.t==="phones"&&b.items&&b.items[0]&&b.items[0][1])||(b.t==="grid"&&b.items&&b.items[0]&&b.items[0][0])).find(x=>x&&/\.(jpg|jpeg|png|webp)$/i.test(x));
+  const ogImg=firstImg?(/^https?:/.test(firstImg)?firstImg:A+firstImg):"https://officialjp.com/work/apple-touch-icon.png";
+  setMeta("description",desc);
+  setLink("canonical",url);
+  setProp("og:title",title);setProp("og:description",desc);setProp("og:type","article");setProp("og:url",url);setProp("og:site_name","Joey Primiani");setProp("og:image",ogImg);
+  setMeta("twitter:card","summary_large_image");setMeta("twitter:title",title);setMeta("twitter:description",desc);setMeta("twitter:image",ogImg);
+  setJsonLd({"@context":"https://schema.org","@type":"CreativeWork",name:c.name,headline:(c.h||[]).join(""),description:desc,url:url,image:ogImg,dateCreated:(c.cat||"").match(/\d{4}/)?((c.cat.match(/\d{4}/)||[])[0]):undefined,author:{"@type":"Person",name:"Joey Primiani",url:"https://www.joeyprimiani.com"},creator:{"@type":"Person",name:"Joey Primiani"},publisher:{"@type":"Person",name:"Joey Primiani"},mainEntityOfPage:url});
+}
+function render(slug){
+  const c=CASES[slug]||CASES['googlex'];
+  document.getElementById('navName').textContent=c.name;
+  document.title=c.name+' · Joey Primiani';
+  caseSEO(slug,c);
+  let h=`<section class="hero"><div class="eyebrow">${c.cat}</div><h1 class="serif">${c.h[0]}<em>${c.h[1]}</em>${c.h[2]||''}</h1><p class="sub">${c.sub}</p><div class="facts"><span><b>${c.role}</b></span><span class="sep">·</span><span>${c.platform}</span>${(c.heroStats||[]).map(x=>`<span class="sep">·</span><span><b>${x[0]}</b> ${x[1]}</span>`).join('')}</div></section>`;
+  h+=(c.blocks||[]).map(block).join('');
+  if(c.quote) h+=`<section><div class="cine"><div class="q"><p class="serif">${c.quote}</p><div class="by">${c.name}</div></div></div></section>`;
+  if(c.outHead||(c.stats&&c.stats.length)) h+=`<section class="band after"><div class="label">Outcomes</div>${c.outHead?`<h2 class="serif">${c.outHead}</h2>`:''}</section>`;
+  if(c.stats&&c.stats.length) h+=`<section><div class="trio">${c.stats.map(s=>`<div class="d"><div class="big serif">${s[0]}</div><div class="k">${s[1]}</div></div>`).join('')}</div></section>`;
+  const cta = c.appUrl ? `<a class="cta" href="${c.appUrl}" target="_blank" rel="noopener"><div><div class="lbl">Try it</div><div class="big serif">${c.appLabel}</div></div><div class="arrow">↗</div></a>` : '';
+  h+=`<section class="foot ${cta?'':'one'}">${cta}<a href="/${c.next}"><div><div class="lbl">Next</div><div class="big serif">${NEXTNAME[c.next]}</div></div><div class="arrow">→</div></a></section>`;
+  h+=`<footer class="sitefoot"><div class="links"><a href="https://x.com/jp" target="_blank" rel="noopener">Twitter</a><a href="https://www.linkedin.com/in/jprim" target="_blank" rel="noopener">LinkedIn</a><a href="https://instagram.com/officialjp" target="_blank" rel="noopener">IG</a><a href="https://www.figma.com/@jprimiani" target="_blank" rel="noopener">Figma</a><a href="https://dribbble.com/jprimiani" target="_blank" rel="noopener">Dribbble</a><a href="https://github.com/superfuture" target="_blank" rel="noopener">GitHub</a></div><div class="copy">© <span data-yyyy>2027</span> Joey Primiani</div></footer>`;
+  document.getElementById('app').innerHTML=h;
+  // shared-element image morph: tag the hero media so it transitions from the work-grid tile
+  const hero=document.querySelector('#app .frame, #app .wide, #app .phones .phone');
+  if(hero) hero.style.viewTransitionName='vt-'+slug;
+  document.querySelectorAll('[data-yyyy]').forEach(el=>el.textContent=new Date().getFullYear());
+  // skeletons
+  document.querySelectorAll('.frame .clip,.ytwrap,.portrait,.wide,.duo .cell').forEach(el=>el.classList.add('skel'));
+  document.querySelectorAll('.frame .clip img,.frame .clip video,.ytwrap iframe,.portrait video,.wide img,.wide video,.duo img').forEach(m=>{
+    m.classList.add('fade');
+    const done=()=>{m.classList.add('loaded');const p=m.closest('.skel');if(p)setTimeout(()=>p.classList.remove('skel'),450);};
+    if(m.tagName==='IMG'){ m.complete&&m.naturalWidth?done():m.addEventListener('load',done,{once:true}); }
+    else if(m.tagName==='VIDEO'){ m.readyState>=2?done():m.addEventListener('loadeddata',done,{once:true}); }
+    else { setTimeout(done,2200); }
+  });
+}
+
+// router
+function slugFromURL(){ const seg=location.pathname.replace(/^\/+|\/+$/g,'').split('/')[0].replace(/\.html$/,''); if(CASES[seg])return seg; const p=new URLSearchParams(location.search).get('p'); return CASES[p]?p:'googlex'; }
+render(slugFromURL());
+window.addEventListener('popstate',()=>render(slugFromURL()));
+
+// theme
+const SUN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+const themeBtn=document.getElementById('themeBtn');
+function setTheme(light){document.body.classList.toggle('light',light);themeBtn.innerHTML=light?MOON:SUN;try{localStorage.setItem('jpwb-theme',light?'light':'dark');}catch(e){}}
+let saved='dark';try{saved=localStorage.getItem('jpwb-theme')||'dark';}catch(e){}
+setTheme(saved==='light');
+themeBtn.addEventListener('click',()=>setTheme(!document.body.classList.contains('light')));
+/* command palette (search) */
+const cmdk=document.getElementById('cmdk'),cmdkInput=document.getElementById('cmdkInput'),cmdkList=document.getElementById('cmdkList');
+let cmdkItems=[],cmdkSel=0;
+function cmdkData(){return [...ORDER.map(sg=>({name:CASES[sg].name,sub:CASES[sg].cat,go:()=>{location.href='/'+sg;}})),{name:'All work',sub:'Index',go:()=>{location.href='https://officialjp.com/work/';}},{name:'Say hi',sub:'Email',go:()=>{location.href='mailto:jprimiani@gmail.com';}}];}
+function cmdkRender(q){const all=cmdkData();const qq=q.trim().toLowerCase();cmdkItems=qq?all.filter(i=>(i.name+' '+i.sub).toLowerCase().includes(qq)):all;cmdkSel=0;cmdkList.innerHTML=cmdkItems.length?cmdkItems.map((i,ix)=>`<div class="cmdk-item ${ix===0?'sel':''}" data-ix="${ix}"><span class="c-name">${i.name}</span><span class="c-sub">${i.sub}</span></div>`).join(''):'<div class="cmdk-item"><span class="c-sub">No results</span></div>';}
+function cmdkOpen(){cmdk.classList.add('open');cmdk.setAttribute('aria-hidden','false');cmdkInput.value='';cmdkRender('');setTimeout(()=>cmdkInput.focus(),30);}
+function cmdkClose(){cmdk.classList.remove('open');cmdk.setAttribute('aria-hidden','true');}
+function cmdkSelUpdate(){[...cmdkList.querySelectorAll('.cmdk-item')].forEach((el,ix)=>el.classList.toggle('sel',ix===cmdkSel));const sel=cmdkList.querySelectorAll('.cmdk-item')[cmdkSel];if(sel)sel.scrollIntoView({block:'nearest'});}
+cmdkInput.addEventListener('input',()=>cmdkRender(cmdkInput.value));
+cmdkList.addEventListener('click',e=>{const el=e.target.closest('.cmdk-item');if(!el||el.dataset.ix===undefined)return;const it=cmdkItems[+el.dataset.ix];if(it)it.go();});
+cmdk.addEventListener('click',e=>{if(e.target===cmdk)cmdkClose();});
+document.querySelector('.searchbtn').addEventListener('click',cmdkOpen);
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cmdk.classList.contains('open')?cmdkClose():cmdkOpen();return;}
+  if(!cmdk.classList.contains('open'))return;
+  if(e.key==='Escape'){e.preventDefault();cmdkClose();}
+  else if(e.key==='ArrowDown'){e.preventDefault();cmdkSel=Math.min(cmdkSel+1,cmdkItems.length-1);cmdkSelUpdate();}
+  else if(e.key==='ArrowUp'){e.preventDefault();cmdkSel=Math.max(cmdkSel-1,0);cmdkSelUpdate();}
+  else if(e.key==='Enter'){e.preventDefault();const it=cmdkItems[cmdkSel];if(it)it.go();}
+});
+</script>
+</body>
+</html>
