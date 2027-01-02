@@ -27,7 +27,7 @@ Joey designs human-centered AI and mobile experiences with exceptional craft, pr
 - Figma featured his "Superfuture Design Review" skill in "Try these 10 skills" (figma.com, Aug 2026), crediting "Joey Primiani from Superfuture". The skill gives any file a senior-level crit against UX heuristics, accessibility, visual hierarchy, interaction design, and product thinking.
 
 ## Book
-- "Think. Prompt. Create." (out April 2026): AI amplifies human creativity rather than replacing it. A playbook for anyone with an idea and the drive to build it. https://www.amazon.com/dp/B0GWN497PW
+- "Think. Prompt. Create." (out April 2026): AI amplifies human creativity rather than replacing it. A playbook for anyone with an idea and the drive to build it. https://www.amazon.com/dp/B0GWN497PW?plpRedirect=mhFallback&th=1
 
 ## Background
 - Stanford d.school alum and guest lecturer; speaks at the AI UX Summit.

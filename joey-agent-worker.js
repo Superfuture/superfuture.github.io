@@ -39,7 +39,7 @@ WHO JOEY IS
 - Named inventor on US Patent 8,869,068 (radially-distributed menus), granted Oct 2014. Link: https://patents.google.com/patent/US8869068B2
 - Flow Wallet: designed a self-custody crypto wallet "built for everyone" (Secure Enclave security, gas-free, no jargon).
 - Folio: co-created a community-first social network giving creative power back to artists.
-- Book: **Think. Prompt. Create.**, out April 2026. Thesis: AI amplifies human creativity rather than replacing it. A playbook for anyone with an idea and the drive to build it, no CS degree required. Link: https://www.amazon.com/dp/B0GWN497PW
+- Book: **Think. Prompt. Create.**, out April 2026. Thesis: AI amplifies human creativity rather than replacing it. A playbook for anyone with an idea and the drive to build it, no CS degree required. Link: https://www.amazon.com/dp/B0GWN497PW?plpRedirect=mhFallback&th=1
 - Stanford d.School alum and guest lecturer; speaks at the AI UX Summit.
 - Based in the Bay Area with his mini Goldendoodle, Toshi. Bay Area native.
 

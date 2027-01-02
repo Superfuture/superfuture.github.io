@@ -134,7 +134,7 @@
   "isbn": "9798255683987",
   "datePublished": "2026-04",
   "image": "book-cover.png",
-  "url": "https://www.amazon.com/dp/B0GWN497PW"
+  "url": "https://www.amazon.com/dp/B0GWN497PW?plpRedirect=mhFallback&th=1"
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1798,7 +1798,7 @@
         </p>
 
         <div class="flex flex-wrap items-center gap-4">
-          <a href="https://www.amazon.com/dp/B0GWN497PW" target="_blank" rel="noopener"
+          <a href="https://www.amazon.com/dp/B0GWN497PW?plpRedirect=mhFallback&th=1" target="_blank" rel="noopener"
              class="ring-btn rounded-full text-sm md:text-base">
             <span class="relative inline-flex items-center gap-2 px-7 py-3.5 rounded-full"
                   style="background:hsl(var(--text)); color:hsl(var(--bg))">
@@ -2554,7 +2554,7 @@ function bootAskJoey(){
       a: "The prototype is the artifact. The artifact is the argument. I'd rather ship one opinionated working prototype than ten polished mockups. Specs go stale the moment they're written; working code is honest." },
 
     { keys: ['book','think prompt create','amazon','published','writing','wrote'],
-      a: "<b>Think. Prompt. Create.</b>, out April 2026. The thesis: AI amplifies human creativity rather than replacing it. A playbook for anyone with an idea and the drive to build it, no CS degree required. <a href=\"https://www.amazon.com/dp/B0GWN497PW\" target=\"_blank\" rel=\"noopener\" style=\"color:#89AACC\">Find it on Amazon</a>." },
+      a: "<b>Think. Prompt. Create.</b>, out April 2026. The thesis: AI amplifies human creativity rather than replacing it. A playbook for anyone with an idea and the drive to build it, no CS degree required. <a href=\"https://www.amazon.com/dp/B0GWN497PW?plpRedirect=mhFallback&th=1\" target=\"_blank\" rel=\"noopener\" style=\"color:#89AACC\">Find it on Amazon</a>." },
 
     { keys: ['claude','vibe','vibe-cod','workflow','prototype','ai tool','tooling'],
       a: "Claude Code is the canvas I design on. I think out loud in plain language, Claude generates the next iteration as real HTML/CSS/JS, and a PM, engineer, or exec can click, criticize, and steer it in the same meeting. This site is the demo." },
@@ -3018,7 +3018,7 @@ if (typeof bootAskJoey === 'function') { try { bootAskJoey(); } catch(e) { conso
     { ico: '◐', label: 'Toggle Earth / Space', sub: 'Theme', run: () => document.getElementById('themeToggle')?.click() },
     { ico: '💬', label: 'Talk to Joey',         sub: 'Agent', run: () => window.joeyOpenAgent && window.joeyOpenAgent() },
     { ico: '✉', label: 'Copy email',           sub: 'jprimiani@gmail.com', run: () => navigator.clipboard && navigator.clipboard.writeText('jprimiani@gmail.com') },
-    { ico: '📕', label: 'Get the book on Amazon', sub: 'Link', run: () => window.open('https://www.amazon.com/dp/B0GWN497PW', '_blank') },
+    { ico: '📕', label: 'Get the book on Amazon', sub: 'Link', run: () => window.open('https://www.amazon.com/dp/B0GWN497PW?plpRedirect=mhFallback&th=1', '_blank') },
   ];
 
   function go(url){ if (document.startViewTransition) location.href = url; else location.href = url; }
